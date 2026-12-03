@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-hero="1">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -27,8 +27,8 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap&text=%E4%BD%BF%E3%81%86%E6%94%BF%E6%B2%BB%E3%81%8B%E3%82%89%E3%80%81%E7%94%9F%E3%81%BF%E5%87%BA%E3%81%99%E3%81%B8%E5%A4%A7%E9%98%AA%E5%B8%82%E8%A5%BF%E5%8C%BA%E3%81%A7%E6%B4%BB%E5%8B%95%E3%82%8B%E5%85%90%E7%8E%89%E3%82%86%E3%81%8D%E6%AC%A1%E3%81%AE%E4%B8%96%E4%BB%A3%E3%81%AB%E6%AE%8B%E3%81%9B%E5%AD%98%E7%B6%9A%E6%B4%BE%E3%80%82%E3%81%93%E3%81%A0%E3%81%BE" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap&text=%E4%BD%BF%E3%81%86%E6%94%BF%E6%B2%BB%E3%81%8B%E3%82%89%E3%80%81%E7%94%9F%E3%81%BF%E5%87%BA%E3%81%99%E3%81%B8%E5%A4%A7%E9%98%AA%E5%B8%82%E8%A5%BF%E5%8C%BA%E3%81%A7%E6%B4%BB%E5%8B%95%E3%82%8B%E5%85%90%E7%8E%89%E3%82%86%E3%81%8D%E6%AC%A1%E3%81%AE%E4%B8%96%E4%BB%A3%E3%81%AB%E6%AE%8B%E3%81%9B%E5%AD%98%E7%B6%9A%E6%B4%BE%E3%80%82%E3%81%93%E3%81%A0%E3%81%BE"></noscript>
 <!-- ヒーローの縦書きキャッチだけ Shippori Mincho B1 800（使う字だけ読む） -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&display=swap&text=%E4%BD%BF%E3%81%86%E6%94%BF%E6%B2%BB%E3%81%8B%E3%82%89%E3%80%81%E7%94%9F%E3%81%BF%E5%87%BA%E3%81%99%E6%94%BF%E6%B2%BB%E3%81%B8" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&display=swap&text=%E4%BD%BF%E3%81%86%E6%94%BF%E6%B2%BB%E3%81%8B%E3%82%89%E3%80%81%E7%94%9F%E3%81%BF%E5%87%BA%E3%81%99%E6%94%BF%E6%B2%BB%E3%81%B8"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&display=swap&text=%E4%BD%BF%E3%81%86%E6%94%BF%E6%B2%BB%E3%81%8B%E3%82%89%E3%80%81%E7%94%9F%E3%81%BF%E5%87%BA%E3%81%99%E6%94%BF%E6%B2%BB%E3%81%B8%E3%81%93%E3%81%A0%E3%81%BE%E3%82%86%E3%81%8D" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&display=swap&text=%E4%BD%BF%E3%81%86%E6%94%BF%E6%B2%BB%E3%81%8B%E3%82%89%E3%80%81%E7%94%9F%E3%81%BF%E5%87%BA%E3%81%99%E6%94%BF%E6%B2%BB%E3%81%B8%E3%81%93%E3%81%A0%E3%81%BE%E3%82%86%E3%81%8D"></noscript>
 <link rel="preload" as="image" href="/assets/top/img/hero-person.webp" imagesrcset="/assets/top/img/hero-person-sm.webp 640w, /assets/top/img/hero-person.webp 1200w" imagesizes="(min-width: 900px) 52vw, 140vw" fetchpriority="high">
 <link rel="stylesheet" href="/assets/top/top.css">
 <script type="application/ld+json">
@@ -92,7 +92,7 @@
 
 <main id="main">
 
-<!-- ========== ヒーロー（ポスター型：由井・しかたの構図。縦書きのキャッチ、右に人物、下に名前） ========== -->
+<!-- ========== ヒーロー（ポスター型。確認用で2案：由井さん型・しかたさん型） ========== -->
 <section class="hero" aria-labelledby="hero-name">
   <div class="hero__poster">
     <div class="hero__bg" aria-hidden="true">
@@ -124,7 +124,7 @@
     </div>
     <div class="hero__shade" aria-hidden="true"></div>
     <div class="hero__body">
-      <p class="hero__catch"><span class="hero__col">使う政治から、</span><span class="hero__col hero__col--accent">生み出す政治へ</span></p>
+      <p class="hero__catch"><span class="hero__col">使う政治から、</span><span class="hero__col"><em class="hero__em">生み出す</em>政治へ</span></p>
       <div class="hero__id">
         <p class="hero__lead"><span>一時のにぎわいより、</span><span>次の世代に残るものへ。</span><br><span>大阪市存続派として、</span><span>大阪市の力で西区を伸ばします。</span></p>
         <h1 class="hero__name" id="hero-name"><span class="hero__area">大阪市西区で活動する</span><span class="hero__fullname">こだまゆうき</span></h1>
