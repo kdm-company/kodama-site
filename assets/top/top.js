@@ -216,8 +216,8 @@
         pop.style.animation = 'none'; void pop.offsetWidth; pop.style.animation = '';
         place(d);
       };
-      // 案3：建物が起き上がるのを見せてから、説明の窓を出す
-      if (doc.getAttribute('data-map') === '3' && !reduce && $('.m-bld[data-bld="' + id + '"]', stage)) { pop.hidden = true; popT = setTimeout(show, 650); } else show();
+      // 建物が起き上がるのを見せてから、説明の窓を出す
+      if (!reduce && $('.m-bld[data-bld="' + id + '"]', stage)) { pop.hidden = true; popT = setTimeout(show, 650); } else show();
       lastBtn = btn || $('[data-area-btn="' + id + '"]', stage);
     }
     atlasClose = function () { if (current) { select(null); if (lastBtn) lastBtn.focus({ preventScroll: true }); } };
@@ -236,7 +236,7 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') atlasClose(); });
     window.addEventListener('resize', function () { if (current) place(byId[current]); });
 
-    /* 小さな建物（案2・案3）。東は高層の住まいと商業地、西はものづくりの企業と商店街（本文の説明に合わせた形だけ） */
+    /* 小さな建物。東は高層の住まいと商業地、西はものづくりの企業と商店街（本文の説明に合わせた形だけ） */
     var NS = 'http://www.w3.org/2000/svg';
     var SHAPES = {
       tower: '<rect class="b-wall" x="-8" y="-44" width="16" height="44" rx="2"/><path class="b-win" d="M-3.5 -37v3M3.5 -37v3M-3.5 -28v3M3.5 -28v3M-3.5 -19v3M3.5 -19v3M-3.5 -10v3M3.5 -10v3"/>',
@@ -258,8 +258,6 @@
     $$('.m-side path', stage).forEach(function (s) { s.style.setProperty('--i', ORDER.indexOf(s.getAttribute('data-side'))); });
     function buildTown() {
       var old = $('.m-blds', svgEl); if (old) old.parentNode.removeChild(old);
-      var v = doc.getAttribute('data-map');
-      if (v !== '2' && v !== '3') return;
       var all = document.createElementNS(NS, 'g'); all.setAttribute('class', 'm-blds');
       Object.keys(SETS).forEach(function (id) {
         var list = SETS[id].list, step = 23, x0 = SETS[id].at[0], base = SETS[id].at[1];
@@ -275,11 +273,10 @@
       });
       svgEl.appendChild(all);
     }
-    // 最初に見えたとき（案2・案3）：地域が順に降りてきて、建物が立つ
+    // 最初に見えたとき：地域が順に降りてくる
     var introDone = false;
     function intro() {
-      var v = doc.getAttribute('data-map');
-      if (reduce || (v !== '2' && v !== '3')) return;
+      if (reduce) return;
       atlas.classList.remove('is-intro'); void atlas.offsetWidth; atlas.classList.add('is-intro');
       setTimeout(function () { atlas.classList.remove('is-intro'); }, 2200);
     }
@@ -309,29 +306,16 @@
     var src = $('[data-src-words]'); if (src) src.hidden = false;
   }
 
-  // 言葉のまとまり（words.js の pillar の番号から。柱が無いものは「そのほか」）
-  var GROUPS = [
-    { id: 'kosodate', label: '子育て' },
-    { id: 'chusho', label: '中小企業' },
-    { id: 'osakashi', label: '大阪市存続' },
-    { id: 'other', label: 'その他' }
-  ];
-  function groupOf(w) { var n = (w.pillar || '').charAt(0); return n === '1' ? 'kosodate' : n === '2' ? 'chusho' : n === '3' ? 'osakashi' : 'other'; }
-
   function renderWords() {
     stopWords();
     if (!pond || !shown.length) return;
-    var variant = doc.getAttribute('data-words') || '1';
     var box = $('[data-pond-items]', pond);
     var card = $('[data-pond-card]', pond);
     var veil = $('[data-pond-veil]', pond);
-    var tools = $('[data-pond-tools]');
     var pc = mq('(min-width: 900px)');
     var k = pc ? 1.32 : 1;
     var openItem = null, running = true, visible = true, raf = 0;
     box.textContent = '';
-    if (tools) { tools.textContent = ''; tools.hidden = true; }
-    pond.removeAttribute('data-focus');
     pond.classList.remove('is-still');
     closeCard(true);
 
@@ -342,7 +326,6 @@
       var t = document.createElement('span'); t.className = 'w-item__t'; t.textContent = w.word; b.appendChild(t);
       b.setAttribute('role', 'listitem');
       b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-haspopup', 'dialog');
-      b.setAttribute('data-g', groupOf(w));
       b._w = w;
       return b;
     }
@@ -354,55 +337,28 @@
       var pl = w.pillar ? w.pillar.replace(/^\d\s*/, '') : '';
       $('[data-pond-pillar]', card).textContent = pl ? '3つの柱：' + pl : '';
       $('[data-pond-badge]', card).hidden = !!w.approved;
-      card.setAttribute('data-g', groupOf(w));
       card.hidden = false; veil.hidden = false;
       card.style.animation = 'none'; void card.offsetWidth; card.style.animation = '';
-      if (morph && !reduce && card.animate) {
-        // 案2：押した泡が、そのまま大きくなって考えの窓になる（iPhone のアプリを開くときの動き）
-        card.style.animation = 'none';
-        var br = el.getBoundingClientRect(), cr = card.getBoundingClientRect();
-        var dx = (br.left + br.width / 2) - (cr.left + cr.width / 2), dy = (br.top + br.height / 2) - (cr.top + cr.height / 2);
-        var sc = br.width / cr.width;
-        card.animate([
-          { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sc + ',' + (br.height / cr.height) + ')', borderRadius: '999px', opacity: .55 },
-          { transform: 'none', borderRadius: '28px', opacity: 1 }
-        ], { duration: 520, easing: 'cubic-bezier(.2,.9,.22,1.06)' });
-        el.classList.add('is-gone');
-      }
       pond.classList.add('is-still');
       $('[data-pond-close]', card).focus({ preventScroll: true });
       if (onOpen) onOpen(el);
     }
     function closeCard(silent) {
       if (!card) return;
-      var item = openItem;
-      var done = function () {
-        card.hidden = true; veil.hidden = true;
-        if (item) { item.classList.remove('is-gone'); item.setAttribute('aria-expanded', 'false'); if (!silent) item.focus({ preventScroll: true }); }
-      };
-      if (!silent && morph && item && !reduce && card.animate && !card.hidden) {
-        var br = item.getBoundingClientRect(), cr = card.getBoundingClientRect();
-        var dx = (br.left + br.width / 2) - (cr.left + cr.width / 2), dy = (br.top + br.height / 2) - (cr.top + cr.height / 2);
-        var an = card.animate([
-          { transform: 'none', borderRadius: '28px', opacity: 1 },
-          { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + (br.width / cr.width) + ',' + (br.height / cr.height) + ')', borderRadius: '999px', opacity: .2 }
-        ], { duration: 320, easing: 'cubic-bezier(.4,0,.6,1)' });
-        veil.hidden = true;
-        an.onfinish = done;
-      } else done();
+      card.hidden = true; veil.hidden = true;
+      if (openItem) { openItem.setAttribute('aria-expanded', 'false'); if (!silent) openItem.focus({ preventScroll: true }); }
       openItem = null;
       pond.classList.remove('is-still');
       if (onClose) onClose();
     }
     var onOpen = null, onClose = null;
-    var morph = variant === '2';
     $('[data-pond-close]', card).onclick = function () { closeCard(); };
     veil.onclick = function () { closeCard(); };
     pond.onkeydown = function (e) { if (e.key === 'Escape' && openItem) closeCard(); };
 
     var W = pond.clientWidth, H = pond.clientHeight;
 
-    /* 泡（3案とも）：真ん中に集まって漂う。指で動かせる。押すと大きくなる */
+    /* 泡：真ん中に集まって漂う。指で動かせる。押すと大きくなる */
     var bs = shown.map(function (w, i) {
       var f = fs(w);
       var base = ({ l: 108, m: 92, s: 82 })[w.size] * k;
@@ -412,17 +368,16 @@
       el.style.setProperty('--i', i);
       box.appendChild(el);
       var a = i / shown.length * Math.PI * 2;
-      return { el: el, w: w, g: groupOf(w), r0: r0, r: r0, rt: r0, x: W / 2 + Math.cos(a) * W * .3, y: H / 2 + Math.sin(a) * H * .3, vx: 0, vy: 0, i: i, tx: null, ty: null, a: a };
+      return { el: el, w: w, r0: r0, r: r0, rt: r0, x: W / 2 + Math.cos(a) * W * .3, y: H / 2 + Math.sin(a) * H * .3, vx: 0, vy: 0, i: i };
     });
-    var drag = null, focus = null;
+    var drag = null;
     function step(t) {
       var cx = W / 2, cy = H / 2;
       bs.forEach(function (b) {
         b.r += (b.rt - b.r) * .18;
         if (b === (drag && drag.b)) return;
-        var gx = b.tx == null ? cx : b.tx, gy = b.ty == null ? cy : b.ty, pull = b.tx == null ? 1 : 2.4;
-        var fx = (gx - b.x) * .0011 * pull + Math.sin(t * .0006 + b.i * 1.7) * .14;
-        var fy = (gy - b.y) * .0014 * pull + Math.cos(t * .00052 + b.i * 2.3) * .14;
+        var fx = (cx - b.x) * .0011 + Math.sin(t * .0006 + b.i * 1.7) * .14;
+        var fy = (cy - b.y) * .0014 + Math.cos(t * .00052 + b.i * 2.3) * .14;
         b.vx = (b.vx + fx) * .9; b.vy = (b.vy + fy) * .9;
         b.x += b.vx; b.y += b.vy;
       });
@@ -446,7 +401,7 @@
     function loop(t) {
       if (!running || !visible) { raf = 0; return; }
       step(t); draw();
-      // 動きを減らす設定：まとまりを選び直したときだけ、落ち着くまで動かして止める
+      // 動きを減らす設定：落ち着くまで動かして止める
       if (reduce && ++settle > 90) { raf = 0; return; }
       raf = requestAnimationFrame(loop);
     }
@@ -457,7 +412,7 @@
       b.el.addEventListener('pointerdown', function (e) {
         if (reduce) return;
         drag = { b: b, sx: e.clientX, sy: e.clientY, ox: b.x - e.clientX, oy: b.y - e.clientY, moved: 0 };
-        if (!openItem) b.rt = b.r0 * 1.1 * (b.dim ? .86 : 1);
+        if (!openItem) b.rt = b.r0 * 1.1;
         b.el.setPointerCapture(e.pointerId); kick();
       });
       b.el.addEventListener('pointermove', function (e) {
@@ -469,78 +424,39 @@
       function end() {
         if (!drag || drag.b !== b) return;
         var tap = drag.moved < 8; drag = null;
-        if (tap) { b.rt = b.r0 * 1.3; kick(); setTimeout(function () { openCard(b.w, b.el); }, morph ? 160 : 260); }
-        else if (!openItem) b.rt = b.r0 * (b.dim ? .86 : 1);
+        if (tap) { b.rt = b.r0 * 1.3; kick(); setTimeout(function () { openCard(b.w, b.el); }, 260); }
+        else if (!openItem) b.rt = b.r0;
       }
       b.el.addEventListener('pointerup', end);
-      b.el.addEventListener('pointercancel', function () { drag = null; if (!openItem) b.rt = b.r0 * (b.dim ? .86 : 1); });
+      b.el.addEventListener('pointercancel', function () { drag = null; if (!openItem) b.rt = b.r0; });
       // キーボードと「動きを減らす」設定では、押したらそのまま開く
       b.el.addEventListener('click', function (e) { if (e.detail === 0 || reduce) openCard(b.w, b.el); });
     });
-    function rest(b) { return b.r0 * (b.dim ? .86 : (b.hot ? 1.12 : 1)); }
+    function rest(b) { return b.r0; }
     onOpen = function (el) { bs.forEach(function (b) { b.rt = b.el === el ? b.r0 * 1.3 : rest(b); b.el.classList.toggle('is-sel', b.el === el); }); kick(); };
     onClose = function () { bs.forEach(function (b) { b.rt = rest(b); b.el.classList.remove('is-sel'); }); kick(); };
 
-    /* 案2・案3：まとまりの色の見本／案3はまとまりを選ぶ（iPhone の切り替えボタンの形） */
-    if (tools && variant !== '1') {
-      tools.hidden = false;
-      tools.setAttribute('data-kind', variant === '3' ? 'seg' : 'legend');
-      var list = (variant === '3' ? [{ id: '', label: 'すべて' }] : []).concat(GROUPS.filter(function (g) { return bs.some(function (b) { return b.g === g.id; }); }));
-      list.forEach(function (g) {
-        var el = document.createElement(variant === '3' ? 'button' : 'span');
-        el.className = 'pond__chip';
-        if (g.id) el.setAttribute('data-g', g.id);
-        el.innerHTML = (g.id ? '<i aria-hidden="true"></i>' : '') + g.label;
-        if (variant === '3') {
-          el.type = 'button';
-          el.setAttribute('aria-pressed', g.id ? 'false' : 'true');
-          el.addEventListener('click', function () { setFocus(g.id || null); });
-        }
-        tools.appendChild(el);
-      });
-    }
-    function setFocus(id) {
-      if (openItem) closeCard(true);
-      focus = id;
-      if (id) pond.setAttribute('data-focus', id); else pond.removeAttribute('data-focus');
-      $$('.pond__chip', tools).forEach(function (c) { c.setAttribute('aria-pressed', (c.getAttribute('data-g') || null) === id ? 'true' : 'false'); });
-      var others = bs.filter(function (b) { return id && b.g !== id; });
-      bs.forEach(function (b) {
-        b.hot = !!id && b.g === id; b.dim = !!id && b.g !== id;
-        b.el.classList.toggle('is-dim', b.dim);
-        b.el.tabIndex = b.dim ? -1 : 0;
-        if (b.dim) {
-          // 選ばれなかった言葉は、外側の輪へよける
-          var a = others.indexOf(b) / others.length * Math.PI * 2 - Math.PI / 2;
-          b.tx = W / 2 + Math.cos(a) * (W / 2 - 34); b.ty = H / 2 + Math.sin(a) * (H / 2 - 34);
-        } else { b.tx = null; b.ty = null; }
-        b.rt = rest(b);
-      });
-      kick();
-    }
-
     var io = new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (!reduce) kick(); });
     io.observe(pond);
-    var onResize = function () { W = pond.clientWidth; H = pond.clientHeight; if (focus) setFocus(focus); kick(); };
+    var onResize = function () { W = pond.clientWidth; H = pond.clientHeight; kick(); };
     window.addEventListener('resize', onResize);
     if (!reduce) kick();
     stopWords = function () { running = false; cancelAnimationFrame(raf); raf = 0; io.disconnect(); window.removeEventListener('resize', onResize); };
   }
   renderWords();
 
-  /* ---------- プロフィール（案3：名刺をめくる） ---------- */
+  /* ---------- プロフィール（名刺をめくる） ---------- */
   var pcard = $('[data-pcard]');
-  // 案3：見えている面の高さに合わせる（裏の長さで表の下が空かないように）
+  // 見えている面の高さに合わせる（裏の長さで表の下が空かないように）
   function fitCard() {
     if (!pcard) return;
-    if (doc.getAttribute('data-profile') !== '3') { pcard.style.height = ''; return; }
     var face = $('[data-pcard-face="' + (pcard.classList.contains('is-flipped') ? 'back' : 'front') + '"]', pcard);
     pcard.style.height = face.offsetHeight + 'px';
   }
   window.addEventListener('resize', function () { fitCard(); });
   function setProfile() {
     if (!pcard) return;
-    var v3 = doc.getAttribute('data-profile') === '3';
+    var v3 = true;
     var career = $('[data-career]', pcard);
     pcard.classList.remove('is-flipped');
     if (career) career.open = v3;
@@ -615,15 +531,6 @@
       li.appendChild(el); snsBox.appendChild(li);
     });
     if (pending) $('[data-sns-note]').hidden = false;
-  }
-
-  /* ---------- 境目の案2：奥の街並みをスクロールに合わせてゆっくり動かす ---------- */
-  if (!reduce) {
-    var parT = 0;
-    window.addEventListener('scroll', function () {
-      if (parT || doc.getAttribute('data-edge') !== '2') return;
-      parT = requestAnimationFrame(function () { parT = 0; doc.style.setProperty('--par', (window.scrollY * .08).toFixed(1)); });
-    }, { passive: true });
   }
 
   /* ---------- 案の切り替え（確認用 URL の切り替えボタンから呼ぶ） ---------- */
