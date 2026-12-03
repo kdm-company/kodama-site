@@ -15,7 +15,7 @@
       { name: 'YouTube', url: '' },
       { name: 'LINE', url: '' }
     ],
-    // 新着記事の一覧（kdm-seo-ops などが書き出す）。無い・空なら枠ごと出さない
+    // 新着記事の一覧。無い・空なら枠ごと出さない
     newsUrl: '/news/index.json',
     newsCount: 3
   };
@@ -172,6 +172,7 @@
     var current = null;
     var wide = window.matchMedia('(min-width: 900px)');
     var shown = WORDS.filter(function (w) { return w.approved || isPreview; });
+    if (!shown.length) { var sec = document.getElementById('words'); if (sec) sec.hidden = true; var nav = document.querySelector('#gnav a[href="#words"]'); if (nav) nav.parentNode.hidden = true; }
     shown.forEach(function (w, i) {
       var li = document.createElement('li');
       var b = document.createElement('button');

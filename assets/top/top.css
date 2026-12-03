@@ -1,5 +1,4 @@
 /* 児玉ゆうき トップページ（2026-12 刷新）
-   決まりの正本：_docs/renewal-2026-12/設計書.md
    色は紺（ベース）・朱（「ここを見て」だけ）・クリーム（補助）。緑は使わない */
 
 :root {
@@ -260,7 +259,7 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .flow__step b { display: block; font-size: 17px; line-height: 1.55; color: var(--navy); padding-top: 6px; }
 .flow__step > span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.8; color: var(--g1); }
 @media (min-width: 900px) {
-  .vision__in { grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+  .vision__in { grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
   .flow { background: #fff; padding: 36px 36px 32px; box-shadow: var(--paper-shadow); border: 1px solid var(--line); transform: rotate(.4deg); }
 }
 
@@ -268,6 +267,7 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .pillars { padding: var(--sec) 0; }
 .ledger { margin-top: 24px; border-top: 2px solid var(--navy); }
 .ledger__row { padding: 22px 0 24px; border-bottom: 1px solid var(--line); }
+.ledger__h span:not(.ledger__no) { display: inline-block; }
 .ledger__h {
   display: flex; align-items: baseline; gap: 12px;
   font-size: 21px; line-height: 1.45; font-weight: 700; color: var(--navy); letter-spacing: .04em; font-feature-settings: "palt";
@@ -281,7 +281,8 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 @media (max-width: 899px) { .ledger__body { padding-left: 0; } }
 @media (min-width: 900px) {
   .ledger__row { display: grid; grid-template-columns: 400px 1fr; gap: 40px; padding: 30px 0; }
-  .ledger__h { font-size: 24px; }
+  .ledger__h span:not(.ledger__no) { display: inline-block; }
+.ledger__h { font-size: 24px; }
   .ledger__no { font-size: 36px; }
   .ledger__body { margin-top: 0; padding-left: 0; }
   .ledger__list li { font-size: 17px; }
