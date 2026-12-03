@@ -60,7 +60,7 @@
         var next = parts[i + 1];
         // 助詞・句読点・記号は前の語にくっつける
         if (next && p.isWordLike && !/^[ぁ-んー、。，．）」』！？・]/.test(next.segment)) { f.appendChild(document.createTextNode(buf)); f.appendChild(document.createElement('wbr')); buf = ''; }
-        else if (next && !p.isWordLike && /[、。）」』]$/.test(p.segment)) { f.appendChild(document.createTextNode(buf)); f.appendChild(document.createElement('wbr')); buf = ''; }
+        else if (next && !p.isWordLike && /[、。）」』]$/.test(p.segment) && !/^[、。，．）」』！？]/.test(next.segment)) { f.appendChild(document.createTextNode(buf)); f.appendChild(document.createElement('wbr')); buf = ''; }
       });
       if (buf) f.appendChild(document.createTextNode(buf));
       n.parentNode.replaceChild(f, n);
@@ -167,8 +167,9 @@
       var ax = d.x / 100 * W, ay = d.y / 100 * H;
       pop.style.left = '0px'; pop.style.top = '0px';
       var w = pop.offsetWidth, h = pop.offsetHeight;
-      var above = ay - 24 - h >= -r.top + 80 || ay - 24 - h >= -40;
-      if (ay + 24 + h > H + 120) above = true;
+      // 上の説明文に重ならない範囲で、地域の上に出す。入らなければ下に出す
+      var above = ay - 24 - h >= -4;
+      if (!above && ay + 24 + h > H + 140) above = true;
       var top = above ? ay - 24 - h : ay + 24;
       var minL = 12 - r.left, maxL = vw - 12 - w - r.left;
       var left = Math.max(minL, Math.min(maxL, ax - w / 2));
@@ -221,6 +222,7 @@
   if (!shown.length) {
     // 本番で確認済みの言葉が1つも無いときは、欄ごと出さない
     if (words) words.hidden = true;
+    doc.classList.add('no-words');
     $$('a[href="#words"]').forEach(function (a) { a.parentNode.hidden = true; });
   } else {
     var src = $('[data-src-words]'); if (src) src.hidden = false;
