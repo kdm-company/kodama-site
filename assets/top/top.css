@@ -116,84 +116,84 @@ html.no-glass .gnav, html.no-glass .gnav__panel { -webkit-backdrop-filter: none;
 html.no-glass .gnav { background: rgba(17,28,51,.62); }
 html.no-glass .gnav__panel { background: #fff; }
 
-/* ---------- ヒーロー（ポスター型。キャッチは由井さん型、名前と肩書きはしかたさん型） ---------- */
+/* ---------- ヒーロー（由井さんのトップと同じ構図と釣り合い。2026-12-04 実測で合わせた） ----------
+   スマホ（390×844 で実測）：人物は画面いっぱい（顔が画面幅の約半分、頭はヘッダーのすぐ下、顔は右寄り）。
+     キャッチは左上に縦書き2列（左の列を少し下げる）。肩書きと名前は左寄せで、下から約2割の高さに画面幅いっぱい。
+   PC（1440×900 で実測）：人物は右（顔の中心が横の約70%、頭は上の端の近く、腰は画面の下で切れる）。
+     キャッチは左（約8%）に大きく横書き2行。肩書きと名前は画面の真ん中、人物の胸に重ねる。添える文・暗幕・帯は無し */
 .hero { position: relative; margin-top: var(--head); color: #fff; background: var(--navy-deep); }
-.hero__poster { position: relative; height: calc(100svh - var(--head)); min-height: 560px; max-height: 900px; overflow: hidden; isolation: isolate; }
+.hero__poster { position: relative; height: calc(100svh - var(--head)); min-height: 600px; max-height: 900px; overflow: hidden; isolation: isolate; }
 @supports not (height: 100svh) { .hero__poster { height: calc(100vh - var(--head)); } }
 .hero__bg { position: absolute; inset: 0; z-index: -2; }
 .hero__sky { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero__city { position: absolute; left: -2%; right: -2%; bottom: 0; width: 104%; height: 34%; }
+.hero__city { position: absolute; left: -2%; right: -2%; bottom: 0; width: 104%; height: 30%; }
 .hero__city-far { fill: #BCCDE2; stroke: #fff; stroke-width: 3; stroke-linejoin: round; paint-order: stroke; }
 .hero__city-mid { fill: #8DA8CA; stroke: #fff; stroke-width: 3; stroke-linejoin: round; paint-order: stroke; }
 .hero__river { fill: #5F82B2; }
 .hero__river-line { fill: none; stroke: rgba(255,255,255,.55); stroke-width: 3; stroke-linecap: round; }
 .hero__city path[data-par] { transition: transform .8s cubic-bezier(.2,.7,.3,1); }
-.hero__band { display: none; position: absolute; z-index: -1; pointer-events: none; }
-.hero__photo { position: absolute; z-index: 0; right: -40vw; bottom: 0; width: 140vw; pointer-events: none; }
-.hero__photo img { width: 100%; }
-.hero__shade { position: absolute; z-index: 0; left: 0; right: 0; bottom: 0; height: 42%; background: linear-gradient(rgba(17,28,51,0), rgba(17,28,51,.28) 45%, rgba(17,28,51,.62)); pointer-events: none; }
+.hero__photo { position: absolute; z-index: 0; bottom: 0; right: -44vw; width: 156vw; pointer-events: none; }
+.hero__photo img { width: 100%; max-width: none; }
 .hero__body { position: relative; z-index: 1; height: 100%; }
-.hero__catch { position: absolute; font-family: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; font-weight: 800; white-space: nowrap; font-feature-settings: "palt"; }
+
+/* キャッチ：紺の明朝。スマホは縦書き2列（左の列を少し下げる） */
+.hero__catch {
+  position: absolute; left: var(--gutter); top: 7%; display: flex; flex-direction: column;
+  writing-mode: vertical-rl; -webkit-writing-mode: vertical-rl; text-orientation: mixed;
+  font-family: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; font-weight: 800;
+  font-size: clamp(40px, 12.4vw, 56px); line-height: 1.3; letter-spacing: .06em; color: var(--navy); white-space: nowrap; font-feature-settings: "palt";
+  text-shadow: 0 0 2px #fff, 0 0 12px rgba(255,255,255,.85), 0 0 26px rgba(255,255,255,.6);
+}
 .hero__col { display: block; }
-.hero__em { font-style: normal; }
-.hero__id { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 40px; }
-.hero__name { display: flex; flex-direction: column; }
-.hero__area { font-size: 15px; font-weight: 700; letter-spacing: .14em; text-shadow: 0 1px 2px rgba(8,14,30,.9), 0 0 10px rgba(8,14,30,.7); }
-.hero__fullname { font-family: var(--display); font-weight: 900; line-height: 1.12; letter-spacing: .05em; font-feature-settings: "palt"; white-space: nowrap; color: #fff; }
+.hero__col + .hero__col { padding-top: 1.4em; }
+/* 要の言葉に淡い黄色の蛍光ペン（縦書きは文字の左側、横書きは下側。赤い文字は決まりで使わない） */
+.hero__em { font-style: normal; background: linear-gradient(90deg, transparent 8%, rgba(246,214,110,.92) 8% 46%, transparent 46%); }
+
+/* 肩書きと名前：白い明朝に朱のふち。スマホは左寄せで画面幅いっぱい */
+.hero__id { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 19%; }
+.hero__name { display: flex; flex-direction: column; align-items: flex-start; }
+.hero__area { font-size: 16px; font-weight: 700; letter-spacing: .1em; text-shadow: 0 1px 2px rgba(8,14,30,.9), 0 0 10px rgba(8,14,30,.75); }
+.hero__fullname {
+  margin-top: 2px; font-family: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif; font-weight: 800;
+  font-size: min(14.4vw, 66px); line-height: 1.15; letter-spacing: .02em; font-feature-settings: "palt"; white-space: nowrap; color: #fff;
+  text-shadow: 2px 0 0 var(--shu), -2px 0 0 var(--shu), 0 2px 0 var(--shu), 0 -2px 0 var(--shu), 1.5px 1.5px 0 var(--shu), -1.5px 1.5px 0 var(--shu), 1.5px -1.5px 0 var(--shu), -1.5px -1.5px 0 var(--shu), 0 6px 20px rgba(8,14,30,.55);
+}
 .hero__endorse { margin-top: 6px; font-size: 14px; font-weight: 700; }
-.hero__lead { margin-bottom: 10px; font-size: 14px; line-height: 1.75; font-weight: 700; letter-spacing: .04em; text-shadow: 0 1px 2px rgba(8,14,30,.9), 0 0 12px rgba(8,14,30,.75); }
-.hero__lead span { display: inline-block; }
-@media (min-width: 900px) {
-  .hero { --hx: max(var(--gutter), calc((100% - 1280px) / 2)); }
-  .hero__poster { min-height: 640px; max-height: 860px; }
-  .hero__city { height: 40%; }
-  .hero__photo { width: auto; height: 97%; right: max(0px, calc(50% - 600px)); }
+
+/* タブレット（縦長）：人物は高さに合わせ、頭が切れないように */
+@media (min-width: 600px) and (max-width: 899px) {
+  .hero__photo { right: auto; bottom: auto; top: 4%; left: 62%; translate: -50% 0; height: 110%; width: auto; }
   .hero__photo img { height: 100%; width: auto; }
-  .hero__shade { height: 40%; background: linear-gradient(rgba(17,28,51,0), rgba(17,28,51,.4)); }
-  .hero__lead { font-size: 17px; margin-bottom: 14px; }
+  .hero__fullname { font-size: 84px; }
   .hero__area { font-size: 20px; }
 }
-@media (min-width: 600px) and (max-width: 899px) { .hero__photo { width: 92vw; right: -14vw; } }
-
-/* ===== キャッチ（由井さん型）：帯なし。空の上に紺の明朝。スマホは縦書き、PC は横書き。要の言葉に淡い黄色の蛍光ペン ===== */
-.hero__catch {
-  left: 16px; top: 26px; display: flex; flex-direction: column;
-  writing-mode: vertical-rl; -webkit-writing-mode: vertical-rl; text-orientation: mixed;
-  font-size: clamp(42px, 12.6vw, 56px); line-height: 1.24; letter-spacing: .08em; color: var(--navy);
-  text-shadow: 0 0 2px #fff, 0 0 12px rgba(255,255,255,.9), 0 0 26px rgba(255,255,255,.7);
-}
-/* 縦書きは文字の左側、横書きは下側に蛍光ペン（赤い文字は決まりで使わない） */
-.hero__em { background: linear-gradient(90deg, transparent 8%, rgba(246,214,110,.92) 8% 46%, transparent 46%); }
-
-/* ===== 名前と肩書き（しかたさん型）：スマホは下の真ん中に白い明朝の名前（朱のふち）。PC は左下に肩書きと大きな明朝の名前 ===== */
-.hero__lead { display: none; }
-.hero__id { text-align: center; bottom: 34px; }
-.hero__name { align-items: center; }
-.hero__fullname {
-  font-family: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif; font-weight: 800; font-size: min(13.4vw, 62px); letter-spacing: .06em;
-  text-shadow: 2px 0 0 var(--shu), -2px 0 0 var(--shu), 0 2px 0 var(--shu), 0 -2px 0 var(--shu), 1.5px 1.5px 0 var(--shu), -1.5px 1.5px 0 var(--shu), 1.5px -1.5px 0 var(--shu), -1.5px -1.5px 0 var(--shu), 0 6px 18px rgba(8,14,30,.5);
-}
 @media (min-width: 900px) {
+  .hero__poster { min-height: 640px; }
+  .hero__city { height: 36%; }
+  .hero__photo { right: auto; bottom: auto; top: -6%; left: 69%; translate: -50% 0; height: 135%; width: auto; }
+  .hero__photo img { height: 100%; width: auto; }
   .hero__catch {
-    left: var(--hx); top: 13%; display: block; writing-mode: horizontal-tb; -webkit-writing-mode: horizontal-tb;
-    font-size: clamp(54px, 4.8vw, 72px); line-height: 1.35; letter-spacing: .04em;
+    left: 8.3%; top: 21%; display: block; writing-mode: horizontal-tb; -webkit-writing-mode: horizontal-tb;
+    font-size: clamp(64px, 6.6vw, 104px); line-height: 1.36; letter-spacing: .02em;
   }
-  .hero__em { background: linear-gradient(transparent 58%, rgba(246,214,110,.92) 58% 92%, transparent 92%); }
-  .hero__id { left: var(--hx); right: auto; bottom: 60px; text-align: left; }
-  .hero__name { align-items: flex-start; }
-  .hero__lead { display: block; }
-  .hero__fullname { font-size: clamp(96px, 8.8vw, 128px); line-height: 1.15; text-shadow: 0 4px 22px rgba(8,14,30,.55); }
-  .hero__area { letter-spacing: .16em; }
-  /* 名前と添える文の後ろだけ、左下からやわらかく暗く（空の明るい所に重なるため） */
-  .hero__id::before { content: ""; position: absolute; z-index: -1; inset: -80px -120px -40px -200px; background: linear-gradient(90deg, rgba(17,28,51,0) 0, rgba(17,28,51,.72) 22%, rgba(17,28,51,.62) 66%, rgba(17,28,51,0) 92%); -webkit-mask: linear-gradient(transparent, #000 22%, #000 82%, transparent); mask: linear-gradient(transparent, #000 22%, #000 82%, transparent); pointer-events: none; }
+  .hero__col + .hero__col { padding-top: 0; }
+  .hero__em { background: linear-gradient(transparent 60%, rgba(246,214,110,.92) 60% 92%, transparent 92%); }
+  .hero__id { left: 50%; right: auto; bottom: 8%; translate: -50% 0; text-align: center; }
+  .hero__name { align-items: center; }
+  .hero__area { font-size: clamp(20px, 1.8vw, 28px); letter-spacing: .14em; }
+  .hero__fullname { font-size: clamp(88px, 7.6vw, 118px); text-shadow: 3px 0 0 var(--shu), -3px 0 0 var(--shu), 0 3px 0 var(--shu), 0 -3px 0 var(--shu), 2px 2px 0 var(--shu), -2px 2px 0 var(--shu), 2px -2px 0 var(--shu), -2px -2px 0 var(--shu), 0 0 28px rgba(17,28,51,.55), 0 8px 24px rgba(8,14,30,.5); }
+}
+
+/* タブレット・PC：名前の左側が明るい空にかかるので、名前の後ろだけやわらかく暗く（人物の顔にはかけない） */
+@media (min-width: 600px) {
+  .hero__id::before { content: ""; position: absolute; z-index: -1; inset: -110px -160px -50px; background: radial-gradient(ellipse 50% 50% at 50% 58%, rgba(17,28,51,.7) 0 52%, rgba(17,28,51,0) 100%); pointer-events: none; }
 }
 
 /* 最初の1回だけ：キャッチと名前が順に出る */
 @media (prefers-reduced-motion: no-preference) {
   .hero__catch { animation: riseIn .9s .3s cubic-bezier(.2,.7,.2,1) both; }
   .hero__name { animation: riseIn .9s .7s cubic-bezier(.2,.7,.2,1) both; }
-  .hero__lead { animation: riseIn .9s .9s cubic-bezier(.2,.7,.2,1) both; }
-  .hero__photo { animation: fadeIn 1s .1s both; }
+  .hero__photo img { animation: fadeIn 1s .1s both; }
 }
 @keyframes riseIn { from { opacity: 0; transform: translateY(14px); } }
 
