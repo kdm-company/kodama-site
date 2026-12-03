@@ -10,3 +10,10 @@ CNAME
 *.md
 wrangler.jsonc
 .assetsignore
+旧comバックアップ
+_モック
+_確認用スクリーンショット
+_preview
+assets/top/src
+*.py
+*.sh
