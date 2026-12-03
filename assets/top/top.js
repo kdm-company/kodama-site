@@ -4,11 +4,10 @@
   'use strict';
 
   var SETTINGS = {
-    // 「自民党推薦」などの表示。正式に決まるまでは空のまま（空なら何も出ない）
+    // 推薦などの表示。正式に決まるまでは空のまま（空なら何も出ない）
     endorsement: '',
-    // プロフィールの【要確認】項目（本人の確認が取れたら true）
-    showPastElection2023: false,
-    showPressWork2024: false,
+    // プロフィールの経歴に足す項目（本人が確認したものだけ入れる）。例：{ year: '2024年', date: '2024-04', text: '…' }
+    profileExtra: [],
     // SNS。url を入れると本物のリンクになる。空のあいだは「開設準備中」の仮の形
     sns: [
       { name: 'Instagram', url: '', main: true },
@@ -28,19 +27,32 @@
   var isPreview = !!window.KODAMA_PREVIEW;
 
   function $(s, r) { return (r || document).querySelector(s); }
+  // 文の中の {…} を、途中で改行しないまとまり（span.nw）にして el に入れる
+  function setText(el, str) {
+    el.textContent = '';
+    String(str).split(/(\{[^}]*\})/).forEach(function (part) {
+      if (!part) return;
+      if (part.charAt(0) === '{') { var sp = document.createElement('span'); sp.className = 'nw'; sp.textContent = part.slice(1, -1); el.appendChild(sp); }
+      else el.appendChild(document.createTextNode(part));
+    });
+  }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 
   /* ---------- 推薦の表示枠 ---------- */
   var endorse = $('[data-slot="endorsement"]');
   if (endorse && SETTINGS.endorsement) { endorse.textContent = SETTINGS.endorsement; endorse.hidden = false; }
 
-  /* ---------- プロフィールの切り替え項目 ---------- */
+  /* ---------- プロフィールの経歴に足す項目 ---------- */
+  // 確認用 URL では ?opt=all で本人確認待ちの項目（window.KODAMA_PREVIEW_PROFILE）も出す。本番には入っていない
   var anchor = $('[data-opt-anchor="after2021"]');
-  [['pastElection2023', SETTINGS.showPastElection2023 || params.get('opt') === 'all'],
-   ['pressWork2024', SETTINGS.showPressWork2024 || params.get('opt') === 'all']].forEach(function (o) {
-    if (!o[1] || !anchor) return;
-    var t = $('template[data-optional="' + o[0] + '"]');
-    if (t) anchor.parentNode.insertBefore(t.content.cloneNode(true), anchor);
+  var extra = SETTINGS.profileExtra.slice();
+  if (isPreview && params.get('opt') === 'all' && window.KODAMA_PREVIEW_PROFILE) extra = extra.concat(window.KODAMA_PREVIEW_PROFILE);
+  extra.forEach(function (it) {
+    if (!anchor) return;
+    var li = document.createElement('li');
+    var t = document.createElement('time'); t.dateTime = it.date; t.textContent = it.year;
+    li.appendChild(t); li.appendChild(document.createTextNode(it.text));
+    anchor.parentNode.insertBefore(li, anchor);
   });
 
   /* ---------- ヘッダー：ヒーローを過ぎたら白地に ---------- */
@@ -106,31 +118,6 @@
     mark();
   });
 
-  /* ---------- 3つの柱：切り替え ---------- */
-  $$('[data-switch]').forEach(function (box) {
-    var tabs = $$('[role="tab"]', box);
-    function select(t, focus) {
-      tabs.forEach(function (x) {
-        var on = x === t;
-        x.setAttribute('aria-selected', on ? 'true' : 'false');
-        x.tabIndex = on ? 0 : -1;
-        document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
-      });
-      if (focus) t.focus();
-    }
-    tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { select(t); });
-      t.addEventListener('keydown', function (e) {
-        var k = e.key, n = null;
-        if (k === 'ArrowDown' || k === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
-        if (k === 'ArrowUp' || k === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
-        if (k === 'Home') n = tabs[0];
-        if (k === 'End') n = tabs[tabs.length - 1];
-        if (n) { e.preventDefault(); select(n, true); }
-      });
-    });
-  });
-
   /* ---------- 西区の地図 ---------- */
   var atlas = $('[data-atlas]');
   var atlasData = $('#atlas-data');
@@ -150,7 +137,7 @@
         '<p class="atlas__card-name">' + esc(item.name) + '</p>' +
         (st ? '<ul class="atlas__card-st" aria-label="最寄り駅">' + st + '</ul>' : '') +
         (item.towns ? '<p class="atlas__card-towns">' + esc(item.towns.join('・')) + '</p>' : '') +
-        '<p class="atlas__card-text">' + esc(item.text) + '</p>' +
+        '<p class="atlas__card-text">' + esc(item.text).replace(/\{([^}]*)\}/g, '<span class="nw">$1</span>') + '</p>' +
         (src ? '<p class="atlas__card-src">出典：' + src + '</p>' : '');
     }
     function selectArea(id) {
@@ -233,7 +220,7 @@
       if (!w.approved) {
         var d = document.createElement('span'); d.className = 'pond__card-draft'; d.textContent = '確認前の案'; $('[data-pond-word]', pcard).appendChild(d);
       }
-      $('[data-pond-text]', pcard).textContent = w.text;
+      setText($('[data-pond-text]', pcard), w.text);
       $('[data-pond-pillar]', pcard).textContent = w.pillar ? '関係する柱：' + w.pillar : '';
       var pr = pond.getBoundingClientRect();
       pcard.style.setProperty('--ox', ((r.left + r.width / 2 - pr.left) / pr.width * 100) + '%');
@@ -324,7 +311,7 @@
 
   /* ---------- 1回だけ現れる ---------- */
   if (!reduce && 'IntersectionObserver' in window) {
-    var targets = $$('.h2, .lead, .flow, .switch, .atlas, .profile__photo, .profile__body, .sns__list').filter(function (el) { return !el.closest('.hero'); });
+    var targets = $$('.h2, .lead, .flow, .ledger, .atlas, .profile__photo, .profile__body, .sns__list').filter(function (el) { return !el.closest('.hero'); });
     var ro = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); ro.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px' });

@@ -21,11 +21,11 @@
 <link rel="icon" href="/assets/top/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap"></noscript>
+<!-- 本文の Noto Sans JP は PC の幅だけ読む（スマホは端末の日本語書体：iPhone ヒラギノ、Android Noto） -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" media="(min-width: 900px)">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap&text=%E4%BD%BF%E3%81%86%E6%94%BF%E6%B2%BB%E3%81%8B%E3%82%89%E3%80%81%E7%94%9F%E3%81%BF%E5%87%BA%E3%81%99%E3%81%B8%E6%AC%A1%E3%81%AE%E4%B8%96%E4%BB%A3%E3%81%AB%E6%AE%8B%E3%81%9B%E3%82%8B%E5%A4%A7%E9%98%AA%E5%B8%82%E5%AD%98%E7%B6%9A%E6%B4%BE%E3%81%A7%E3%81%99%E3%80%82" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap&text=%E4%BD%BF%E3%81%86%E6%94%BF%E6%B2%BB%E3%81%8B%E3%82%89%E3%80%81%E7%94%9F%E3%81%BF%E5%87%BA%E3%81%99%E3%81%B8%E6%AC%A1%E3%81%AE%E4%B8%96%E4%BB%A3%E3%81%AB%E6%AE%8B%E3%81%9B%E3%82%8B%E5%A4%A7%E9%98%AA%E5%B8%82%E5%AD%98%E7%B6%9A%E6%B4%BE%E3%81%A7%E3%81%99%E3%80%82"></noscript>
-<link rel="preload" as="image" href="/assets/top/img/hero-person.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/top/img/hero-person.webp" imagesrcset="/assets/top/img/hero-person-sm.webp 640w, /assets/top/img/hero-person.webp 1200w" imagesizes="(min-width: 900px) 44vw, 124vw" fetchpriority="high">
 <link rel="stylesheet" href="/assets/top/top.css">
 <script type="application/ld+json">
 {
@@ -103,7 +103,7 @@
     <span class="hero__ripple hero__ripple--2"></span>
   </div>
   <div class="hero__photo">
-    <img src="/assets/top/img/hero-person.webp" width="1200" height="1500" alt="スーツ姿の児玉ゆうき" fetchpriority="high" decoding="async" data-photo="hero">
+    <img src="/assets/top/img/hero-person.webp" srcset="/assets/top/img/hero-person-sm.webp 640w, /assets/top/img/hero-person.webp 1200w" sizes="(min-width: 900px) 44vw, 124vw" width="1200" height="1500" alt="スーツ姿の児玉ゆうき" fetchpriority="high" decoding="async" data-photo="hero">
   </div>
   <div class="hero__body">
     <p class="hero__catch"><span class="hero__line">使う政治から、</span><span class="hero__line hero__line--accent">生み出す政治へ</span></p>
@@ -125,25 +125,25 @@
     <ol class="reel__track" data-reel-track tabindex="0" aria-label="これまでの歩み（横にスワイプ）">
       <li class="reel__item">
         <figure class="snap">
-          <img src="/assets/top/img/intro-1.webp" width="900" height="1200" alt="" loading="lazy" decoding="async" data-photo="intro-1">
+          <img src="/assets/top/img/intro-1.webp" srcset="/assets/top/img/intro-1-sm.webp 480w, /assets/top/img/intro-1.webp 900w" sizes="(min-width: 900px) 260px, 72vw" width="900" height="1200" alt="" loading="lazy" decoding="async" data-photo="intro-1">
           <figcaption><b>設備の仕事から</b>2018年から2020年まで、中央監視設備の新設と保守を担当。在学中に第二種電気工事士を取りました。</figcaption>
         </figure>
       </li>
       <li class="reel__item">
         <figure class="snap snap--tilt">
-          <img src="/assets/top/img/intro-2.webp" width="900" height="1200" alt="" loading="lazy" decoding="async" data-photo="intro-2">
+          <img src="/assets/top/img/intro-2.webp" srcset="/assets/top/img/intro-2-sm.webp 480w, /assets/top/img/intro-2.webp 900w" sizes="(min-width: 900px) 260px, 72vw" width="900" height="1200" alt="" loading="lazy" decoding="async" data-photo="intro-2">
           <figcaption><b>会社を興す</b>2025年に株式会社KDMを設立。動画とホームページの制作を手がけています。</figcaption>
         </figure>
       </li>
       <li class="reel__item">
         <figure class="snap">
-          <img src="/assets/top/img/intro-3.webp" width="900" height="1200" alt="" loading="lazy" decoding="async" data-photo="intro-3">
+          <img src="/assets/top/img/intro-3.webp" srcset="/assets/top/img/intro-3-sm.webp 480w, /assets/top/img/intro-3.webp 900w" sizes="(min-width: 900px) 260px, 72vw" width="900" height="1200" alt="" loading="lazy" decoding="async" data-photo="intro-3">
           <figcaption><b>工場に入って聞く</b>取引先の中心は大阪の製造業。人手や後継ぎの悩みを、社長や職人さんから直接聞いています。</figcaption>
         </figure>
       </li>
       <li class="reel__item">
         <figure class="snap snap--tilt">
-          <img src="/assets/top/img/intro-4.webp" width="900" height="1200" alt="" loading="lazy" decoding="async" data-photo="intro-4">
+          <img src="/assets/top/img/intro-4.webp" srcset="/assets/top/img/intro-4-sm.webp 480w, /assets/top/img/intro-4.webp 900w" sizes="(min-width: 900px) 260px, 72vw" width="900" height="1200" alt="" loading="lazy" decoding="async" data-photo="intro-4">
           <figcaption><b>空手の黒帯</b>学生時代、大阪府警の青年向け道場で空手を続け、黒帯を取りました。一度決めたことは、最後までやり切ります。</figcaption>
         </figure>
       </li>
@@ -157,14 +157,14 @@
   <div class="wrap vision__in">
     <div class="vision__msg">
       <h2 class="h2 h2--display" id="vision-h">次の世代に残せる政治</h2>
-      <p class="lead">一時的なイベントより、水道や防災、医療や介護のように、ずっと残るものにお金を使うべきです。企業と仕事が大阪に戻り、一人ひとりが稼げるまちを目指します。それが「生み出す政治」です。</p>
+      <p class="lead">一時的なイベントより、水道や防災、医療や介護のように、ずっと残るものにお金を使うべきです。企業と仕事が大阪に戻り、<span class="nw">一人ひとり</span>が稼げるまちを目指します。それが「生み出す政治」です。</p>
     </div>
     <div class="flow" aria-labelledby="flow-h">
       <h3 class="flow__h" id="flow-h"><span class="mark">大阪市存続派です。</span></h3>
       <ol class="flow__steps">
         <li class="flow__step">
           <b><span>人が増えた西区には、</span><span>整備が欠かせない</span></b>
-          <span>西区の人口は、2020年からの5年で約9％増えました。西区の中で集まる税金だけでは、インフラや福祉、教育の整備が追いつかないと考えます。</span>
+          <span>西区の人口は、2020年からの5年で<span class="nw">約9％</span>増えました。西区の中で集まる税金だけでは、インフラや福祉、教育の整備が追いつかないと考えます。</span>
         </li>
         <li class="flow__step">
           <b><span>大阪市全体の財政力で、</span><span>西区を支える</span></b>
@@ -183,34 +183,38 @@
 <section class="pillars" id="pillars" aria-labelledby="pillars-h">
   <div class="wrap">
     <h2 class="h2" id="pillars-h">3つの柱</h2>
-    <div class="switch" data-switch>
-      <div class="switch__tabs" role="tablist" aria-label="3つの柱">
-        <button class="switch__tab" role="tab" id="pt-1" aria-controls="pp-1" aria-selected="true" type="button"><span class="switch__no" aria-hidden="true">1</span>子育てを、まちの力に。</button>
-        <button class="switch__tab" role="tab" id="pt-2" aria-controls="pp-2" aria-selected="false" tabindex="-1" type="button"><span class="switch__no" aria-hidden="true">2</span>中小企業を、大阪の柱に。</button>
-        <button class="switch__tab" role="tab" id="pt-3" aria-controls="pp-3" aria-selected="false" tabindex="-1" type="button"><span class="switch__no" aria-hidden="true">3</span>大阪市存続で、西区を伸ばす。</button>
-      </div>
-      <div class="switch__panel" role="tabpanel" id="pp-1" aria-labelledby="pt-1" tabindex="0">
-        <p class="switch__why">高齢化が進む今こそ、次の世代を支える子育ての政策が必要です。</p>
-        <ul class="switch__list">
-          <li>府の予算で、子育て支援の拠点が増えるよう後押しします。</li>
-          <li>府立高校の学びの選択肢を広げます。</li>
-        </ul>
-      </div>
-      <div class="switch__panel" role="tabpanel" id="pp-2" aria-labelledby="pt-2" tabindex="0" hidden>
-        <p class="switch__why">仕事と賃上げの土台は、まちの中小企業にあります。</p>
-        <ul class="switch__list">
-          <li>国民健康保険料など、個人事業主や経営者の負担を軽くするよう、府に働きかけます。</li>
-          <li>府の制度融資や人手不足への支援を、西区の事業者が使いやすくします。</li>
-        </ul>
-      </div>
-      <div class="switch__panel" role="tabpanel" id="pp-3" aria-labelledby="pt-3" tabindex="0" hidden>
-        <p class="switch__why">大阪市の力を生かして、西区の暮らしの土台を強くします。</p>
-        <ul class="switch__list">
-          <li>大阪市全体の財政力で西区を支え、水道や防災のように次の世代に残るものに投資するよう、府と市に働きかけます。</li>
-          <li>府と市が役割を分けて連携し、むだな重なりをなくします。</li>
-        </ul>
-      </div>
-    </div>
+    <ol class="ledger">
+      <li class="ledger__row">
+        <h3 class="ledger__h"><span class="ledger__no" aria-hidden="true">1</span>子育てを、まちの力に。</h3>
+        <div class="ledger__body">
+          <p class="ledger__why">高齢化が進む今こそ、次の世代を支える子育ての政策が必要です。</p>
+          <ul class="ledger__list">
+            <li>府の予算で、子育て支援の拠点が増えるよう後押しします。</li>
+            <li>府立高校の学びの選択肢が広がるよう、府に働きかけます。</li>
+          </ul>
+        </div>
+      </li>
+      <li class="ledger__row">
+        <h3 class="ledger__h"><span class="ledger__no" aria-hidden="true">2</span>中小企業を、大阪の柱に。</h3>
+        <div class="ledger__body">
+          <p class="ledger__why">仕事と賃上げの土台は、まちの中小企業にあります。</p>
+          <ul class="ledger__list">
+            <li>国民健康保険料など、個人事業主や経営者の負担を軽くするよう、府に働きかけます。</li>
+            <li>府の制度融資や人手不足への支援が、西区の事業者にとって使いやすくなるよう働きかけます。</li>
+          </ul>
+        </div>
+      </li>
+      <li class="ledger__row">
+        <h3 class="ledger__h"><span class="ledger__no" aria-hidden="true">3</span>大阪市存続で、西区を伸ばす。</h3>
+        <div class="ledger__body">
+          <p class="ledger__why">大阪市の力で、西区の暮らしの土台を強くする道を選びます。</p>
+          <ul class="ledger__list">
+            <li>大阪市全体の財政力で西区を支え、水道や防災のように次の世代に残るものに投資するよう、府と市に働きかけます。</li>
+            <li>府と市が役割を分けて連携し、むだな重なりをなくすよう求めます。</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -259,7 +263,7 @@
 <span class="lb lb--st lb--end" style="left:32.74%;top:70.81%;--dx:-8px;--dy:-9px">九条</span>
 <span class="lb lb--st lb--start" style="left:44.46%;top:80.15%;--dx:8px;--dy:9px">ドーム前千代崎</span>
 <span class="lb lb--st lb--end" style="left:35.48%;top:81.55%;--dx:-8px;--dy:9px">ドーム前</span>
-<span class="lb lb--area lb--middle" style="left:76.09%;top:37.05%;--dx:0px;--dy:0px">靱公園・阿波座</span>
+<span class="lb lb--area lb--middle" style="left:69.98%;top:39.99%;--dx:0px;--dy:0px">靱公園・阿波座</span>
 <span class="lb lb--area lb--middle" style="left:70.50%;top:59.58%;--dx:0px;--dy:0px">新町・西長堀</span>
 <span class="lb lb--area lb--middle" style="left:66.77%;top:75.01%;--dx:0px;--dy:0px">堀江</span>
 <span class="lb lb--area lb--middle" style="left:36.84%;top:75.37%;--dx:0px;--dy:0px">九条・ドーム前</span>
@@ -270,15 +274,15 @@
 <span class="lb lb--water lb--middle" style="left:22.58%;top:28.44%;--dx:0px;--dy:0px">安治川</span>
 <span class="lb lb--compass">↑北</span>
 </div>
-<div class="chara chara--map" aria-hidden="true"><img class="chara__face" src="/assets/top/img/chara-face.webp" width="400" height="400" alt="" loading="lazy" decoding="async" data-photo="chara-face"><svg class="chara__body" viewBox="0 0 120 120" focusable="false"><use href="#chara-point"/></svg></div>
+<div class="chara chara--map" aria-hidden="true"><img class="chara__face" src="/assets/top/img/chara-face.webp" width="200" height="200" alt="" loading="lazy" decoding="async" data-photo="chara-face"><svg class="chara__body" viewBox="0 0 120 120" focusable="false"><use href="#chara-point"/></svg></div>
 </div>
 <p class="atlas__note"><small>国土地理院の位置情報をもとに作った模式図です。地域の形は町名の範囲をもとにした目安で、路線は駅どうしを結んだ線です。</small></p>
 </div>
 <div class="atlas__side">
 <div class="atlas__card" data-atlas-card aria-live="polite"></div>
-<button class="atlas__all" type="button" data-atlas-all aria-pressed="true">西区全体を見る</button>
-<h3 class="sr">西区の地域と最寄り駅</h3>
+<h3 class="sr">西区の地域と町名</h3>
 <ul class="atlas__list">
+<li><button class="atlas__area-btn atlas__area-btn--all" type="button" data-atlas-all aria-pressed="true"><b>西区全体を見る</b></button></li>
 <li><button class="atlas__area-btn" type="button" data-area-btn="utsubo" aria-pressed="false"><b>靱公園・阿波座</b><span><i>土佐堀・</i><i>江戸堀・</i><i>京町堀・</i><i>靱本町・</i><i>西本町・</i><i>阿波座・</i><i>立売堀</i></span></button></li>
 <li><button class="atlas__area-btn" type="button" data-area-btn="shinmachi" aria-pressed="false"><b>新町・西長堀</b><span><i>新町</i></span></button></li>
 <li><button class="atlas__area-btn" type="button" data-area-btn="horie" aria-pressed="false"><b>堀江</b><span><i>北堀江・</i><i>南堀江</i></span></button></li>
@@ -286,7 +290,7 @@
 <li><button class="atlas__area-btn" type="button" data-area-btn="honden" aria-pressed="false"><b>本田・川口</b><span><i>本田・</i><i>川口・</i><i>江之子島</i></span></button></li>
 </ul>
 </div>
-<script type="application/json" id="atlas-data">{"ward": {"name": "大阪市西区", "stations": [], "text": "人口116,417人・74,917世帯（2026年11月1日現在の推計）。人口密度は大阪市の24区でいちばん高い区です。木津川をはさんで、東は商業地と高層の住まい、西はものづくりの企業や商店街が多いまちです。", "sources": [{"name": "大阪市 推計人口", "url": "https://www.city.osaka.lg.jp/hodoshiryo/cmsfiles/contents/0000690/690835/R8_11_suikei.pdf"}, {"name": "西区将来ビジョン（案）", "url": "https://www.city.osaka.lg.jp/nishi/cmsfiles/contents/0000684/684539/2.pdf"}]}, "areas": [{"id": "utsubo", "name": "靱公園・阿波座", "towns": ["土佐堀", "江戸堀", "京町堀", "靱本町", "西本町", "阿波座", "立売堀"], "stations": ["肥後橋", "本町（区境）", "阿波座"], "text": "なにわ筋をはさんで東西に広がる靱公園は、1955年の開園。東側にバラ園とケヤキ並木、西側に靱テニスセンターがあります。北の端を土佐堀川が流れます。", "sources": [{"name": "大阪市 都市景観資源（西区）", "url": "https://www.city.osaka.lg.jp/toshikeikaku/cmsfiles/contents/0000129/129607/0_nishi-sigen.pdf"}], "pin": [542.2, 209.8]}, {"id": "shinmachi", "name": "新町・西長堀", "towns": ["新町"], "stations": ["西長堀", "西大橋", "四ツ橋"], "text": "西区役所がある地域です。新町1丁目には、1928年に建てられた長瀬産業の建物が残ります。", "sources": [{"name": "大阪市 都市景観資源（西区）", "url": "https://www.city.osaka.lg.jp/toshikeikaku/cmsfiles/contents/0000129/129607/0_nishi-sigen.pdf"}], "pin": [505.5, 332.5]}, {"id": "horie", "name": "堀江", "towns": ["北堀江", "南堀江"], "stations": ["西大橋", "西長堀", "四ツ橋"], "text": "立花通り（オレンジストリート）は、もとは家具の店が集まった通り。今は家具に加えて、服やカフェの店も並びます。", "sources": [{"name": "大阪観光局", "url": "https://osaka-info.jp/spot/tachibana-dori-orange-street/"}], "pin": [481.1, 416.4]}, {"id": "kujo", "name": "九条・ドーム前", "towns": ["九条", "九条南", "境川", "安治川", "千代崎"], "stations": ["九条", "ドーム前千代崎", "ドーム前"], "text": "キララ九条商店街やナインモール九条商店街など、商店街が集まる地域。千代崎には1997年開業の京セラドーム大阪があります。", "sources": [{"name": "西区役所 構成団体の状況", "url": "https://www.city.osaka.lg.jp/nishi/cmsfiles/contents/0000311/311411/03kouseidanntai.pdf"}, {"name": "大阪市 都市景観資源（西区）", "url": "https://www.city.osaka.lg.jp/toshikeikaku/cmsfiles/contents/0000129/129607/0_nishi-sigen.pdf"}], "pin": [284.9, 418.4]}, {"id": "honden", "name": "本田・川口", "towns": ["本田", "川口", "江之子島"], "stations": ["阿波座", "九条"], "text": "明治のはじめ、川口には外国人の居留地が置かれました。1920年に建てられた日本聖公会川口基督教会が今も残ります。", "sources": [{"name": "大阪市 都市景観資源（西区）", "url": "https://www.city.osaka.lg.jp/toshikeikaku/cmsfiles/contents/0000129/129607/0_nishi-sigen.pdf"}, {"name": "国土交通省", "url": "https://www.kkr.mlit.go.jp/biwako/aquabiwa/biwazu/24/biwas24-6.pdf"}], "pin": [309.4, 281.8]}]}</script>
+<script type="application/json" id="atlas-data">{"ward": {"name": "大阪市西区", "stations": [], "text": "人口116,417人・74,917世帯（2026年11月1日現在の推計）。人口密度は大阪市の24区でいちばん高い区です。木津川をはさんで、東は商業地と高層の住まい、西は{ものづくり}の企業や商店街が多いまちです。", "sources": [{"name": "大阪市 推計人口", "url": "https://www.city.osaka.lg.jp/hodoshiryo/cmsfiles/contents/0000690/690835/R8_11_suikei.pdf"}, {"name": "西区将来ビジョン（案）", "url": "https://www.city.osaka.lg.jp/nishi/cmsfiles/contents/0000684/684539/2.pdf"}]}, "areas": [{"id": "utsubo", "name": "靱公園・阿波座", "towns": ["土佐堀", "江戸堀", "京町堀", "靱本町", "西本町", "阿波座", "立売堀"], "stations": ["肥後橋", "本町（区境）", "阿波座"], "text": "なにわ筋をはさんで東西に広がる靱公園は、1955年の開園。東側にバラ園とケヤキ並木、西側に靱テニスセンターがあります。北の端を土佐堀川が流れます。", "sources": [{"name": "大阪市 都市景観資源（西区）", "url": "https://www.city.osaka.lg.jp/toshikeikaku/cmsfiles/contents/0000129/129607/0_nishi-sigen.pdf"}], "pin": [502.2, 225.8]}, {"id": "shinmachi", "name": "新町・西長堀", "towns": ["新町"], "stations": ["西長堀", "西大橋", "四ツ橋"], "text": "西区役所がある地域です。新町1丁目には、1928年に建てられた長瀬産業の建物が残ります。", "sources": [{"name": "大阪市 都市景観資源（西区）", "url": "https://www.city.osaka.lg.jp/toshikeikaku/cmsfiles/contents/0000129/129607/0_nishi-sigen.pdf"}], "pin": [505.5, 332.5]}, {"id": "horie", "name": "堀江", "towns": ["北堀江", "南堀江"], "stations": ["西大橋", "西長堀", "四ツ橋"], "text": "立花通り（オレンジストリート）は、もとは家具の店が集まった通り。今は家具に加えて、服やカフェの店も並びます。", "sources": [{"name": "大阪観光局", "url": "https://osaka-info.jp/spot/tachibana-dori-orange-street/"}], "pin": [481.1, 416.4]}, {"id": "kujo", "name": "九条・ドーム前", "towns": ["九条", "九条南", "境川", "安治川", "千代崎"], "stations": ["九条", "ドーム前千代崎", "ドーム前"], "text": "キララ九条商店街やナインモール九条商店街など、商店街が集まる地域。千代崎には1997年開業の京セラドーム大阪があります。", "sources": [{"name": "西区役所 構成団体の状況", "url": "https://www.city.osaka.lg.jp/nishi/cmsfiles/contents/0000311/311411/03kouseidanntai.pdf"}, {"name": "大阪市 都市景観資源（西区）", "url": "https://www.city.osaka.lg.jp/toshikeikaku/cmsfiles/contents/0000129/129607/0_nishi-sigen.pdf"}], "pin": [284.9, 418.4]}, {"id": "honden", "name": "本田・川口", "towns": ["本田", "川口", "江之子島"], "stations": ["阿波座", "九条"], "text": "明治のはじめ、川口には外国人の居留地が置かれました。1920年に建てられた日本聖公会川口基督教会が今も残ります。", "sources": [{"name": "大阪市 都市景観資源（西区）", "url": "https://www.city.osaka.lg.jp/toshikeikaku/cmsfiles/contents/0000129/129607/0_nishi-sigen.pdf"}, {"name": "国土交通省", "url": "https://www.kkr.mlit.go.jp/biwako/aquabiwa/biwazu/24/biwas24-6.pdf"}], "pin": [309.4, 281.8]}]}</script>
 <!--MAP:END-->
     </div>
   </div>
@@ -329,7 +333,7 @@
 <section class="profile" id="profile" aria-labelledby="profile-h">
   <div class="wrap profile__in">
     <figure class="profile__photo">
-      <img src="/assets/top/img/profile.webp" width="900" height="1125" alt="襟付きシャツ姿の児玉ゆうき" loading="lazy" decoding="async" data-photo="profile">
+      <img src="/assets/top/img/profile.webp" srcset="/assets/top/img/profile-sm.webp 480w, /assets/top/img/profile.webp 900w" sizes="(min-width: 900px) 340px, 300px" width="900" height="1125" alt="襟付きシャツ姿の児玉ゆうき" loading="lazy" decoding="async" data-photo="profile">
     </figure>
     <div class="profile__body">
       <h2 class="h2" id="profile-h">プロフィール</h2>
@@ -352,8 +356,6 @@
       </details>
     </div>
   </div>
-  <template data-optional="pastElection2023"><li><time datetime="2023-09">2023年</time>東大阪市議会議員選挙に挑戦（2,128票）</li></template>
-  <template data-optional="pressWork2024"><li><time datetime="2024-04">2024年</time>大阪府議会議員 由井聖太事務所の広報を担当（業務委託）</li></template>
 </section>
 
 <!-- ========== SNS ========== -->
@@ -362,12 +364,13 @@
     <div class="sns__text">
       <h2 class="h2 h2--on-dark" id="sns-h">日々の動きは、SNSで。</h2>
       <p class="lead lead--on-dark">活動の様子や、西区の暮らしの情報を発信していきます。</p>
-    </div>
-    <ul class="sns__list" data-sns></ul>
-    <div class="chara chara--sns" aria-hidden="true">
-      <img class="chara__face" src="/assets/top/img/chara-face.webp" width="400" height="400" alt="" loading="lazy" decoding="async" data-photo="chara-face">
+      <div class="chara chara--sns" aria-hidden="true">
+      <img class="chara__face" src="/assets/top/img/chara-face.webp" width="200" height="200" alt="" loading="lazy" decoding="async" data-photo="chara-face">
       <svg class="chara__body" viewBox="0 0 120 120" focusable="false"><use href="#chara-wave"/></svg>
     </div>
+    </div>
+    <ul class="sns__list" data-sns></ul>
+
   </div>
 </section>
 

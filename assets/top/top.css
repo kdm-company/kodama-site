@@ -22,7 +22,7 @@
   --white: #fff;
   --skin: #F2D9C2;
 
-  --font: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --font: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", "Yu Gothic", sans-serif;
   --font-display: "Zen Kaku Gothic New", "Noto Sans JP", "Hiragino Sans", sans-serif;
 
   --wrap: 1120px;
@@ -256,46 +256,40 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
   font-variant-numeric: tabular-nums;
 }
 .flow__step b span, .phr { display: inline-block; }
+.nw { white-space: nowrap; }
 .flow__step b { display: block; font-size: 17px; line-height: 1.55; color: var(--navy); padding-top: 6px; }
-.flow__step span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.8; color: var(--g1); }
+.flow__step > span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.8; color: var(--g1); }
 @media (min-width: 900px) {
   .vision__in { grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
   .flow { background: #fff; padding: 36px 36px 32px; box-shadow: var(--paper-shadow); border: 1px solid var(--line); transform: rotate(.4deg); }
 }
 
-/* ---------- 3つの柱（切り替え） ---------- */
+/* ---------- 3つの柱（罫線の表。押さなくても全部読める） ---------- */
 .pillars { padding: var(--sec) 0; }
-.switch { margin-top: 28px; display: grid; gap: 0; }
-.switch__tabs { display: grid; gap: 8px; }
-.switch__tab {
-  display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; padding: 10px 16px; text-align: left;
-  background: #fff; border: 1.5px solid var(--line); border-radius: var(--radius);
-  font-size: 17px; font-weight: 700; line-height: 1.45; color: var(--navy); letter-spacing: .04em; font-feature-settings: "palt";
-  transition: background-color .25s var(--ease), border-color .25s var(--ease), color .25s var(--ease);
+.ledger { margin-top: 24px; border-top: 2px solid var(--navy); }
+.ledger__row { padding: 22px 0 24px; border-bottom: 1px solid var(--line); }
+.ledger__h {
+  display: flex; align-items: baseline; gap: 12px;
+  font-size: 21px; line-height: 1.45; font-weight: 700; color: var(--navy); letter-spacing: .04em; font-feature-settings: "palt";
 }
-.switch__no { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid currentColor; font-size: 15px; font-variant-numeric: tabular-nums; }
-.switch__tab:hover { border-color: var(--navy); }
-.switch__tab[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
-.switch__panel {
-  margin-top: 12px; padding: 22px 20px 24px; background: var(--cream); border-radius: var(--radius); position: relative;
-  animation: panelIn .4s var(--ease);
-}
-@keyframes panelIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.switch__why { font-size: 16px; font-weight: 700; color: var(--navy); line-height: 1.75; }
-.switch__list { margin-top: 12px; display: grid; gap: 10px; }
-.switch__list li { position: relative; padding-left: 22px; font-size: 16px; line-height: 1.8; color: var(--ink); }
-.switch__list li::before { content: ""; position: absolute; left: 2px; top: .72em; width: 9px; height: 9px; border-radius: 50%; background: var(--navy); }
+.ledger__no { flex: none; font-size: 30px; line-height: 1; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; width: 1.1em; }
+.ledger__body { margin-top: 10px; padding-left: calc(1.1em * 30 / 16 + 12px); }
+.ledger__why { font-size: 15px; line-height: 1.8; color: var(--g1); }
+.ledger__list { margin-top: 8px; display: grid; gap: 6px; }
+.ledger__list li { position: relative; padding-left: 20px; font-size: 16px; line-height: 1.8; }
+.ledger__list li::before { content: ""; position: absolute; left: 2px; top: .72em; width: 8px; height: 8px; border-radius: 50%; background: var(--navy); }
+@media (max-width: 899px) { .ledger__body { padding-left: 0; } }
 @media (min-width: 900px) {
-  .switch { grid-template-columns: 1fr 1.15fr; gap: 32px; align-items: stretch; }
-  .switch__tab { min-height: 76px; font-size: 20px; padding: 14px 22px; }
-  .switch__panel { margin-top: 0; padding: 36px 40px; display: flex; flex-direction: column; justify-content: center; }
-  .switch__why { font-size: 19px; }
-  .switch__list li { font-size: 17px; }
+  .ledger__row { display: grid; grid-template-columns: 400px 1fr; gap: 40px; padding: 30px 0; }
+  .ledger__h { font-size: 24px; }
+  .ledger__no { font-size: 36px; }
+  .ledger__body { margin-top: 0; padding-left: 0; }
+  .ledger__list li { font-size: 17px; }
 }
 
 /* ---------- 西区の地図 ---------- */
 .nishiku { padding: var(--sec) 0; background: var(--cream); }
-.atlas { margin-top: 28px; display: grid; gap: 20px; }
+.atlas { margin-top: 24px; display: grid; gap: 16px; }
 .atlas__map { position: relative; }
 .atlas__canvas { position: relative; border: 1px solid rgba(27, 43, 75, .12); }
 .atlas__canvas.paper::after { opacity: .08; }
@@ -338,8 +332,8 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .atlas__note small { font-size: 12px; }
 
 .atlas__card {
-  background: #fff; border: 1px solid var(--line); box-shadow: var(--paper-shadow); padding: 20px 20px 18px; border-radius: 2px;
-  min-height: 210px;
+  background: #fff; border: 1px solid var(--line); box-shadow: var(--paper-shadow); padding: 18px 20px 16px; border-radius: 2px;
+  margin-bottom: 14px;
 }
 .atlas__card-label { font-size: 13px; color: var(--g1); letter-spacing: .1em; }
 .atlas__card-name { margin-top: 2px; font-size: 24px; font-weight: 700; color: var(--navy); letter-spacing: .08em; line-height: 1.4; }
@@ -350,17 +344,20 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .atlas__card-src { margin-top: 10px; font-size: 14px; color: var(--g1); line-height: 1.7; }
 .atlas__card-src a { color: var(--g1); display: inline-block; }
 .atlas__card-src span { margin: 0 .3em; }
-.atlas__all {
-  margin-top: 14px; min-height: 48px; padding: 10px 18px; border: 1.5px solid var(--navy); border-radius: var(--radius);
-  background: #fff; color: var(--navy); font-weight: 700; font-size: 15px; white-space: nowrap;
-}
-.atlas__all:hover, .atlas__all[aria-pressed="true"] { background: var(--navy); color: #fff; }
 
-.atlas__list { display: grid; gap: 6px; margin-top: 4px; }
+.atlas__list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.atlas__area-btn--all { background: #fff; }
+.atlas__area-btn--all b { font-size: 15px; }
 .atlas__list li { min-width: 0; }
 .atlas__area-btn {
-  width: 100%; min-height: 52px; text-align: left; padding: 8px 14px; background: rgba(255,255,255,.7); border: 1px solid var(--line); border-radius: var(--radius);
-  display: grid; grid-template-columns: 8.2em 1fr; gap: 10px; align-items: center; transition: border-color .25s, background-color .25s;
+  min-height: 48px; text-align: left; padding: 8px 14px; background: rgba(255,255,255,.7); border: 1px solid var(--line); border-radius: var(--radius);
+  display: grid; gap: 10px; align-items: center; transition: border-color .25s, background-color .25s;
+}
+.atlas__area-btn b { white-space: nowrap; }
+@media (max-width: 899px) { .atlas__area-btn span { display: none; } }
+@media (min-width: 900px) {
+  .atlas__list { display: grid; gap: 6px; }
+  .atlas__area-btn { width: 100%; grid-template-columns: 8.2em 1fr; }
 }
 .atlas__area-btn b { font-size: 16px; color: var(--navy); letter-spacing: .06em; }
 .atlas__area-btn span { font-size: 14px; color: var(--g1); line-height: 1.55; }
@@ -498,11 +495,11 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .sns__btn--main small { color: #fff; }
 .sns__note { grid-column: 1 / -1; color: rgba(255, 255, 255, .78); }
 .sns__note small { font-size: 12px; }
-.chara--sns { right: calc(var(--gutter) - 4px); top: calc(var(--sec) - 30px); width: 72px; }
+.chara--sns { position: relative; display: block; width: 76px; height: 96px; margin: 18px 0 0 auto; }
 @media (min-width: 900px) {
   .sns__in { grid-template-columns: 1fr 1fr; align-items: center; gap: 48px; }
   .sns__list { grid-template-columns: repeat(2, 1fr); }
-  .chara--sns { right: auto; left: 46%; top: auto; bottom: -70px; width: 110px; }
+  .chara--sns { width: 96px; height: 120px; margin: 24px 0 0; }
 }
 
 /* ---------- フッター ---------- */
