@@ -116,7 +116,7 @@ html.no-glass .gnav, html.no-glass .gnav__panel { -webkit-backdrop-filter: none;
 html.no-glass .gnav { background: rgba(17,28,51,.62); }
 html.no-glass .gnav__panel { background: #fff; }
 
-/* ---------- ヒーロー（ポスター型。2案：data-hero="1" 由井さん型／"2" しかたさん型） ---------- */
+/* ---------- ヒーロー（ポスター型。キャッチは由井さん型、名前と肩書きはしかたさん型） ---------- */
 .hero { position: relative; margin-top: var(--head); color: #fff; background: var(--navy-deep); }
 .hero__poster { position: relative; height: calc(100svh - var(--head)); min-height: 560px; max-height: 900px; overflow: hidden; isolation: isolate; }
 @supports not (height: 100svh) { .hero__poster { height: calc(100vh - var(--head)); } }
@@ -155,55 +155,37 @@ html.no-glass .gnav__panel { background: #fff; }
 }
 @media (min-width: 600px) and (max-width: 899px) { .hero__photo { width: 92vw; right: -14vw; } }
 
-/* ===== 由井さん型：帯なし。空の上に紺の縦書き（キャッチの要の言葉だけ朱）。下に白く大きな名前 ===== */
-[data-hero="1"] .hero__catch {
+/* ===== キャッチ（由井さん型）：帯なし。空の上に紺の明朝。スマホは縦書き、PC は横書き。要の言葉に淡い黄色の蛍光ペン ===== */
+.hero__catch {
   left: 16px; top: 26px; display: flex; flex-direction: column;
   writing-mode: vertical-rl; -webkit-writing-mode: vertical-rl; text-orientation: mixed;
-  font-size: clamp(40px, 12vw, 54px); line-height: 1.24; letter-spacing: .06em; color: var(--navy);
+  font-size: clamp(42px, 12.6vw, 56px); line-height: 1.24; letter-spacing: .08em; color: var(--navy);
   text-shadow: 0 0 2px #fff, 0 0 12px rgba(255,255,255,.9), 0 0 26px rgba(255,255,255,.7);
 }
-/* 要の言葉は、赤い文字にせず淡い黄色の蛍光ペン（縦書きは右側、横書きは下側） */
-[data-hero="1"] .hero__em { background: linear-gradient(90deg, transparent 8%, rgba(246,214,110,.92) 8% 46%, transparent 46%); }
-@media (min-width: 900px) { [data-hero="1"] .hero__em { background: linear-gradient(transparent 58%, rgba(246,214,110,.92) 58% 92%, transparent 92%); } }
-[data-hero="1"] .hero__fullname { font-size: min(14.4vw, 70px); text-shadow: 0 2px 3px rgba(8,14,30,.35), 0 6px 20px rgba(8,14,30,.55); }
-[data-hero="1"] .hero__id::before { content: ""; position: absolute; z-index: -1; inset: -70px 0 -30px -200px; background: linear-gradient(90deg, rgba(17,28,51,0) 0, rgba(17,28,51,.62) 22%, rgba(17,28,51,.52) 64%, rgba(17,28,51,0) 90%); -webkit-mask: linear-gradient(transparent, #000 22%, #000 80%, transparent); mask: linear-gradient(transparent, #000 22%, #000 80%, transparent); pointer-events: none; }
-@media (min-width: 900px) {
-  /* PC：大きな横書きのキャッチを左上に、名前は人物の胸元に重ねて大きく */
-  [data-hero="1"] .hero__catch {
-    left: var(--hx); top: 15%; display: block; writing-mode: horizontal-tb; -webkit-writing-mode: horizontal-tb;
-    font-size: clamp(66px, 6.4vw, 96px); line-height: 1.3; letter-spacing: .04em;
-  }
-  [data-hero="1"] .hero__id { left: calc(var(--hx) + 22%); right: auto; bottom: 56px; }
-  [data-hero="1"] .hero__fullname { font-size: clamp(96px, 8.6vw, 124px); }
-}
+/* 縦書きは文字の左側、横書きは下側に蛍光ペン（赤い文字は決まりで使わない） */
+.hero__em { background: linear-gradient(90deg, transparent 8%, rgba(246,214,110,.92) 8% 46%, transparent 46%); }
 
-/* ===== しかたさん型：スマホは左に半透明の紺の帯と白い縦書き1列、下の真ん中に白い明朝の名前（朱のふち）。PC は左に肩書き・名前・キャッチの順 ===== */
-[data-hero="2"] .hero__band { display: block; left: 0; top: 0; bottom: 0; width: 28%; background: rgba(29,47,90,.72); }
-[data-hero="2"] .hero__catch {
-  left: 0; width: 28%; top: 26px; display: block; text-align: center;
-  writing-mode: vertical-rl; -webkit-writing-mode: vertical-rl; text-orientation: mixed;
-  font-size: clamp(30px, 8.8vw, 38px); line-height: 1; letter-spacing: .06em; color: #fff;
-  text-shadow: 0 2px 10px rgba(8,14,30,.45);
-}
-[data-hero="2"] .hero__col { display: inline; }
-[data-hero="2"] .hero__lead { display: none; }
-[data-hero="2"] .hero__id { text-align: center; bottom: 34px; }
-[data-hero="2"] .hero__name { align-items: center; }
-[data-hero="2"] .hero__fullname {
+/* ===== 名前と肩書き（しかたさん型）：スマホは下の真ん中に白い明朝の名前（朱のふち）。PC は左下に肩書きと大きな明朝の名前 ===== */
+.hero__lead { display: none; }
+.hero__id { text-align: center; bottom: 34px; }
+.hero__name { align-items: center; }
+.hero__fullname {
   font-family: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif; font-weight: 800; font-size: min(13.4vw, 62px); letter-spacing: .06em;
   text-shadow: 2px 0 0 var(--shu), -2px 0 0 var(--shu), 0 2px 0 var(--shu), 0 -2px 0 var(--shu), 1.5px 1.5px 0 var(--shu), -1.5px 1.5px 0 var(--shu), 1.5px -1.5px 0 var(--shu), -1.5px -1.5px 0 var(--shu), 0 6px 18px rgba(8,14,30,.5);
 }
 @media (min-width: 900px) {
-  /* PC：左から暗くした空に、肩書き → 名前（大きな明朝）→ キャッチ → 添える文。右に人物 */
-  [data-hero="2"] .hero__band { width: 78%; background: linear-gradient(90deg, rgba(17,28,51,.76), rgba(17,28,51,.6) 55%, rgba(17,28,51,0) 92%); }
-  [data-hero="2"] .hero__body { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 0 0 4% var(--hx); }
-  [data-hero="2"] .hero__id { display: contents; text-align: left; }
-  [data-hero="2"] .hero__name { order: 1; align-items: flex-start; }
-  [data-hero="2"] .hero__catch { order: 2; position: static; width: auto; margin-top: 18px; writing-mode: horizontal-tb; -webkit-writing-mode: horizontal-tb; text-align: left; font-size: clamp(36px, 3.3vw, 48px); line-height: 1.3; letter-spacing: .12em; }
-  [data-hero="2"] .hero__lead { order: 3; display: block; margin: 22px 0 0; }
-  [data-hero="2"] .hero__endorse { order: 4; }
-  [data-hero="2"] .hero__fullname { font-size: clamp(96px, 8.8vw, 128px); line-height: 1.15; text-shadow: 0 4px 22px rgba(8,14,30,.5); }
-  [data-hero="2"] .hero__area { font-size: 20px; letter-spacing: .16em; }
+  .hero__catch {
+    left: var(--hx); top: 13%; display: block; writing-mode: horizontal-tb; -webkit-writing-mode: horizontal-tb;
+    font-size: clamp(54px, 4.8vw, 72px); line-height: 1.35; letter-spacing: .04em;
+  }
+  .hero__em { background: linear-gradient(transparent 58%, rgba(246,214,110,.92) 58% 92%, transparent 92%); }
+  .hero__id { left: var(--hx); right: auto; bottom: 60px; text-align: left; }
+  .hero__name { align-items: flex-start; }
+  .hero__lead { display: block; }
+  .hero__fullname { font-size: clamp(96px, 8.8vw, 128px); line-height: 1.15; text-shadow: 0 4px 22px rgba(8,14,30,.55); }
+  .hero__area { letter-spacing: .16em; }
+  /* 名前と添える文の後ろだけ、左下からやわらかく暗く（空の明るい所に重なるため） */
+  .hero__id::before { content: ""; position: absolute; z-index: -1; inset: -80px -120px -40px -200px; background: linear-gradient(90deg, rgba(17,28,51,0) 0, rgba(17,28,51,.72) 22%, rgba(17,28,51,.62) 66%, rgba(17,28,51,0) 92%); -webkit-mask: linear-gradient(transparent, #000 22%, #000 82%, transparent); mask: linear-gradient(transparent, #000 22%, #000 82%, transparent); pointer-events: none; }
 }
 
 /* 最初の1回だけ：キャッチと名前が順に出る */
