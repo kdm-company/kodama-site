@@ -45,33 +45,55 @@ ul, ol { list-style: none; }
   .lead { font-size: 16px; margin-top: 20px; }
 }
 
-/* ---------- セクションと境目（窓のある街並み。色が変わる境目だけ。白どうしは形なし。ヒーローの下はなだらかな丸） ---------- */
+/* ---------- セクションと境目（2026-12-04 作り直し）
+   由井・しかたのサイトと同じく、色の切り替わりは基本まっすぐ。
+   街並みの切り絵は章の入口の3か所だけ（「考え」の入口・「西区」の入口・フッター）。
+   手前と奥の2列を重ねて奥行きを出し、見えたときに1回だけ立ち上がる。奥の列はスクロールに合わせてわずかに横へずれる ---------- */
 .sec { position: relative; padding: var(--sec) 0; background: var(--bg, #fff); }
 .sec--white { --bg: #fff; }
 .sec--cream { --bg: var(--cream); }
 .sec--water { --bg: var(--water); }
-/* 建物に窓を切り抜き（前のセクションの色が窓から見える）、すき間に丸い木。
-   絵は2種類をつないだ 1440 幅（PC で同じ丸屋根と橋が2回並ばないように）。
-   --mx は絵の中の位置（1440 のうちどこから見せるか）で決め、左の端で丸屋根や橋が半分に切れないようにする */
 :root { --eh: 40px; }
 @media (min-width: 900px) { :root { --eh: 64px; } }
-.edge {
-  position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: var(--eh); background: var(--bg, #fff); pointer-events: none; z-index: 2;
-  --m: url(/assets/top/img/edge-wide-1.svg); --at: 0;
-  -webkit-mask: var(--m) repeat-x calc(var(--eh) * var(--at) / -64) 100% / auto 100%; mask: var(--m) repeat-x calc(var(--eh) * var(--at) / -64) 100% / auto 100%;
+.edge { display: none; }
+.vision .edge, .nishiku .edge, .site-foot .edge {
+  display: block; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: calc(var(--eh) * 1.32);
+  overflow: hidden; pointer-events: none; z-index: 2;
+  --near: url(/assets/top/img/edge-wide-1.svg); --far: url(/assets/top/img/edge-wide-3.svg); --at: 0; --at-far: 380; --far-op: .5;
 }
-.news .edge, .profile .edge { display: none; }
-.pillars .edge { --m: url(/assets/top/img/edge-wide-2.svg); }
-.nishiku .edge { --m: url(/assets/top/img/edge-wide-3.svg); }
-.words .edge { --at: 600; }
-.sns .edge { --m: url(/assets/top/img/edge-wide-2.svg); --at: 400; }
-.site-foot .edge { --m: url(/assets/top/img/edge-wide-3.svg); --at: 720; }
-/* 地図の水玉を、街並みの形の中にも続ける（境目の所で水玉が急に始まらないように） */
-.nishiku .edge { background: inherit; background-position: 0 calc(var(--eh) - 1px); }
-.about .edge { height: 30px; -webkit-mask: url(img/edge-round.svg) no-repeat 50% 100% / 100% 100%; mask: url(img/edge-round.svg) no-repeat 50% 100% / 100% 100%; }
-/* 次のセクションの街並みは、このセクションの下の余白に重なる。重なる分の半分を下の余白に足し、
-   中身（地図・名刺の影など）と街並みがくっつかないように */
-.about, .vision, .pillars, .nishiku, .profile, .sns { padding-bottom: calc(var(--sec) + var(--eh) / 2); }
+.edge::after, .edge::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; background: var(--bg, #fff); }
+/* 手前の列：次のセクションと同じ色。窓から前のセクションの色が見える */
+.edge::after {
+  height: var(--eh);
+  -webkit-mask: var(--near) repeat-x calc(var(--eh) * var(--at) / -64) 100% / auto 100%; mask: var(--near) repeat-x calc(var(--eh) * var(--at) / -64) 100% / auto 100%;
+}
+/* 奥の列：同じ色を薄く、少し大きく。手前の列のすき間と上から見える */
+.edge::before {
+  height: 100%; opacity: var(--far-op); left: -24px; right: -24px; translate: calc(var(--px, 0) * 1px) 0;
+  -webkit-mask: var(--far) repeat-x calc(var(--eh) * 1.32 * var(--at-far) / -64) 100% / auto 100%; mask: var(--far) repeat-x calc(var(--eh) * 1.32 * var(--at-far) / -64) 100% / auto 100%;
+}
+.nishiku .edge { --at: 760; --at-far: 300; }
+.site-foot .edge { --near: url(/assets/top/img/edge-wide-3.svg); --far: url(/assets/top/img/edge-wide-2.svg); --at: 720; --at-far: 900; --far-op: 1; }
+/* フッターの奥の列は、紺を薄めると灰色に濁るので、ヒーローの街並みと同じ青みの色にする（ページの最初と最後を同じ街でそろえる） */
+.site-foot .edge::before { background: #8FA3C6; }
+/* 地図の水玉を、手前の列の中にも続ける */
+.nishiku .edge::after { background-color: var(--water); background-image: radial-gradient(rgba(27,43,75,.10) 1.4px, transparent 1.5px); background-size: 18px 18px; background-position: 0 calc(var(--eh) - 1px); }
+/* 見えたときに1回だけ、奥・手前の順に地面から立ち上がる（動きを減らす設定では最初から立っている） */
+.rv-on .edge::before, .rv-on .edge::after { transform: translateY(101%); transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
+.rv-on .edge::after { transition-delay: .14s; }
+.rv-on .edge.is-in::before, .rv-on .edge.is-in::after { transform: none; }
+/* ヒーローの下はなだらかな丸 */
+.about .edge { display: block; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 30px; background: #fff; pointer-events: none; z-index: 2; -webkit-mask: url(img/edge-round.svg) no-repeat 50% 100% / 100% 100%; mask: url(img/edge-round.svg) no-repeat 50% 100% / 100% 100%; }
+.about .edge::before, .about .edge::after { content: none; }
+/* 街並みは前のセクションの下の余白に重なるので、重なる分を下の余白に足す（中身と街並みがくっつかないように） */
+.about, .pillars, .sns { padding-bottom: calc(var(--sec) + var(--eh) * .8); }
+/* 名刺の影が下へ広がるので、まっすぐの境目との間を少しあける */
+.profile { padding-bottom: calc(var(--sec) + 24px); }
+
+/* ---------- 中身の出方（由井さんのサイトと同じ型：見出し・文・中身の順に、16px 下から 0.8 秒で1回だけ） ---------- */
+.rv-on [data-rv]:not(.is-in) { opacity: 0; }
+.rv-on [data-rv].is-in { animation: rvIn .8s calc(var(--rv, 0) * 90ms) cubic-bezier(.2,.7,.2,1) both; }
+@keyframes rvIn { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
 
 /* ---------- ヘッダー（白地。由井・しかたと同じく肩書きと名前のロゴ） ---------- */
 .site-head { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--head); background: #fff; color: var(--navy); box-shadow: 0 1px 0 var(--line); }

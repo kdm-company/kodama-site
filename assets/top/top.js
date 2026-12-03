@@ -533,6 +533,54 @@
     if (pending) $('[data-sns-note]').hidden = false;
   }
 
+  /* ---------- 境目と中身の出方 ----------
+     中身：見出し・文・中身の順に1回だけ浮かび上がる。境目の街並み：見えたら1回だけ立ち上がり、奥の列はスクロールでわずかに横へ */
+  if (!reduce && 'IntersectionObserver' in window) {
+    var RV = [
+      ['#about', '.about__head > *, .reel'],
+      ['#vision', '.vision__msg > *, .flow'],
+      ['#pillars', '#pillars-h, .pillar'],
+      ['#nishiku', '.nishiku__head > *'],
+      ['#words', '.words__head > *'],
+      ['#news', '#news-h, .news__list'],
+      ['#profile', '#profile-h, .pcard'],
+      ['#sns', '.sns__text > *, .sns__list > li, .sns__note']
+    ];
+    var rvEls = [];
+    RV.forEach(function (r) {
+      var sec = document.querySelector(r[0]); if (!sec) return;
+      var list = Array.prototype.slice.call(sec.querySelectorAll(r[1]));
+      list.forEach(function (el) { el.setAttribute('data-rv', ''); el.rvList = list; rvEls.push(el); });
+    });
+    // ある中身が見えたら、それより前（見出し・文）のまだ出ていないものも一緒に、前から順に出す（PC で右の枠が見出しより先に出ないように）
+    var showUpTo = function (el) {
+      var list = el.rvList, n = 0;
+      for (var i = 0; i <= list.indexOf(el); i++) {
+        if (list[i].classList.contains('is-in')) continue;
+        list[i].style.setProperty('--rv', Math.min(n++, 6)); list[i].classList.add('is-in'); rvIO.unobserve(list[i]);
+      }
+    };
+    var edges = Array.prototype.slice.call(document.querySelectorAll('.vision > .edge, .nishiku > .edge, .site-foot > .edge'));
+    doc.classList.add('rv-on');
+    var rvIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (!e.isIntersecting) return; if (e.target.rvList) showUpTo(e.target); else { e.target.classList.add('is-in'); rvIO.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    rvEls.concat(edges).forEach(function (el) { rvIO.observe(el); });
+    // 奥の列：画面の下から上へ通り過ぎる間に、右から左へ 36px だけずれる
+    var edgeT = 0;
+    var moveFar = function () {
+      edgeT = 0;
+      var vh = window.innerHeight;
+      edges.forEach(function (el) {
+        var r = el.getBoundingClientRect(); if (r.bottom < -80 || r.top > vh + 80) return;
+        var k = Math.max(-1, Math.min(1, (r.top + r.height / 2) / vh * 2 - 1));
+        el.style.setProperty('--px', (k * 18).toFixed(1));
+      });
+    };
+    window.addEventListener('scroll', function () { if (!edgeT) edgeT = window.requestAnimationFrame(moveFar); }, { passive: true });
+    moveFar();
+  }
+
   /* ---------- 案の切り替え（確認用 URL の切り替えボタンから呼ぶ） ---------- */
   window.KODAMA_VARIANT = function () { atlasClose(); renderWords(); setProfile(); if (window.KODAMA_MAP) window.KODAMA_MAP(); };
   var rT;
