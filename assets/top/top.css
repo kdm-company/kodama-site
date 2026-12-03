@@ -1,5 +1,5 @@
-/* 児玉ゆうき トップページ（2026-12 作り直し）
-   モチーフ：夜明け前の紺の川辺と、切り抜いた紙
+/* 児玉ゆうき トップページ（2026-12 作り直し・作り込み）
+   モチーフ：朝の水辺の街と、切り抜いた紙
    複数案は <html> の data-map / data-words / data-profile / data-edge で切り替える */
 
 :root {
@@ -45,99 +45,159 @@ ul, ol { list-style: none; }
   .lead { font-size: 16px; margin-top: 20px; }
 }
 
-/* ---------- セクションと境目 ---------- */
+/* ---------- セクションと境目（3案とも街並み。色が変わる境目だけ。白どうしは形なし。ヒーローの下はなだらかな丸） ---------- */
 .sec { position: relative; padding: var(--sec) 0; background: var(--bg, #fff); }
 .sec--white { --bg: #fff; }
 .sec--cream { --bg: var(--cream); }
 .sec--water { --bg: var(--water); }
-.edge { position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: var(--eh, 40px); background: var(--bg, #fff); pointer-events: none; z-index: 2; }
-[data-edge="1"] .edge {
-  --eh: 40px;
-  -webkit-mask: url(img/edge-city.svg) repeat-x 0 100% / auto 100%; mask: url(img/edge-city.svg) repeat-x 0 100% / auto 100%;
-}
-[data-edge="1"] .news .edge, [data-edge="1"] .profile .edge { display: none; }
-[data-edge="1"] .pillars .edge, [data-edge="1"] .sns .edge { -webkit-mask-image: url(img/edge-city-2.svg); mask-image: url(img/edge-city-2.svg); }
-[data-edge="1"] .nishiku .edge, [data-edge="1"] .site-foot .edge { -webkit-mask-image: url(img/edge-city-3.svg); mask-image: url(img/edge-city-3.svg); -webkit-mask-position: -260px 100%; mask-position: -260px 100%; }
-[data-edge="1"] .words .edge { -webkit-mask-position: -420px 100%; mask-position: -420px 100%; }
-[data-edge="1"] .about .edge { --eh: 30px; -webkit-mask: url(img/edge-round.svg) no-repeat 50% 100% / 100% 100%; mask: url(img/edge-round.svg) no-repeat 50% 100% / 100% 100%; }
-[data-edge="2"] .edge {
-  --eh: 48px;
-  -webkit-mask: url(img/edge-round.svg) no-repeat 50% 100% / 100% 100%; mask: url(img/edge-round.svg) no-repeat 50% 100% / 100% 100%;
-}
-@media (min-width: 900px) {
-  [data-edge="1"] .edge { --eh: 56px; }
-  [data-edge="2"] .edge { --eh: 88px; }
-}
+.edge { position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: var(--eh, 40px); background: var(--bg, #fff); pointer-events: none; z-index: 2; --eh: 40px; --m: url(/assets/top/img/edge-city.svg); --m2: url(/assets/top/img/edge-city-3.svg); --mx: 0px; }
+.news .edge, .profile .edge { display: none; }
+.pillars .edge, .sns .edge { --m: url(/assets/top/img/edge-city-2.svg); --m2: url(/assets/top/img/edge-city.svg); }
+.nishiku .edge { --m: url(/assets/top/img/edge-city-3.svg); --m2: url(/assets/top/img/edge-city-2.svg); --mx: -260px; }
+.site-foot .edge { --m: url(/assets/top/img/edge-city.svg); --m2: url(/assets/top/img/edge-city-3.svg); --mx: -140px; }
+.words .edge { --mx: -420px; }
+@media (min-width: 900px) { .edge { --eh: 56px; } }
+/* 案1 街並み（元の形） */
+[data-edge="1"] .edge { -webkit-mask: var(--m) repeat-x var(--mx) 100% / auto 100%; mask: var(--m) repeat-x var(--mx) 100% / auto 100%; }
+/* 案2 重なる街並み：奥にもう一層（薄い色・別の形）。スクロールに合わせて奥の層だけゆっくり横に動く */
+[data-edge="2"] .edge { background: none; height: calc(var(--eh) * 1.5); }
+[data-edge="2"] .edge::before, [data-edge="2"] .edge::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; background: var(--bg, #fff); }
+[data-edge="2"] .edge::before { height: 100%; opacity: .75; background: color-mix(in srgb, var(--bg, #fff) 93%, #000); -webkit-mask: var(--m2) repeat-x calc(var(--mx) - 180px - var(--par, 0) * 1px) 100% / auto 100%; mask: var(--m2) repeat-x calc(var(--mx) - 180px - var(--par, 0) * 1px) 100% / auto 100%; }
+[data-edge="2"] .edge::after { height: calc(100% / 1.5); -webkit-mask: var(--m) repeat-x var(--mx) 100% / auto 100%; mask: var(--m) repeat-x var(--mx) 100% / auto 100%; }
+/* 案3 窓のある街並み：建物に窓を切り抜き（前のセクションの色が窓から見える）、すき間に丸い木 */
+[data-edge="3"] .edge { --m: url(/assets/top/img/edge-city-w.svg); -webkit-mask: var(--m) repeat-x var(--mx) 100% / auto 100%; mask: var(--m) repeat-x var(--mx) 100% / auto 100%; }
+[data-edge="3"] .pillars .edge, [data-edge="3"] .sns .edge { --m: url(/assets/top/img/edge-city-w2.svg); }
+[data-edge="3"] .nishiku .edge { --m: url(/assets/top/img/edge-city-w3.svg); }
+@media (min-width: 900px) { [data-edge="3"] .edge { --eh: 64px; } }
+/* ヒーローの下は3案とも、人物にかぶらないなだらかな丸 */
+.about .edge, [data-edge] .about .edge { --eh: 30px; height: 30px; background: var(--bg, #fff); -webkit-mask: url(img/edge-round.svg) no-repeat 50% 100% / 100% 100%; mask: url(img/edge-round.svg) no-repeat 50% 100% / 100% 100%; }
+[data-edge="2"] .about .edge::before, [data-edge="2"] .about .edge::after { display: none; }
 
-/* ---------- ヘッダー ---------- */
-.site-head { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--head); color: #fff; transition: background-color .3s, color .3s, box-shadow .3s; }
-.site-head.is-solid, .site-head.is-menu { background: #fff; color: var(--navy); box-shadow: 0 1px 0 var(--line); }
+/* ---------- ヘッダー（白地。由井・しかたと同じく肩書きと名前のロゴ） ---------- */
+.site-head { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--head); background: #fff; color: var(--navy); box-shadow: 0 1px 0 var(--line); }
 .site-head__in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: calc(1280px + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); }
-.logo { display: block; text-decoration: none; }
-.logo__svg { width: 128px; height: auto; overflow: visible; }
-.logo__ja { font-family: var(--display); font-weight: 900; font-size: 27px; fill: currentColor; letter-spacing: .06em; }
+.logo { display: flex; flex-direction: column; text-decoration: none; color: var(--navy); line-height: 1.15; }
+.logo__sub { font-size: 11.5px; font-weight: 700; letter-spacing: .14em; color: var(--g1); white-space: nowrap; }
+.logo__ja { font-family: var(--display); font-weight: 900; font-size: 25px; letter-spacing: .06em; white-space: nowrap; }
+@media (min-width: 900px) { .logo__sub { font-size: 12px; } .logo__ja { font-size: 28px; } }
 .gnav__list { display: flex; gap: 4px; }
 .gnav a { display: block; padding: 10px 12px; text-decoration: none; font-size: 15px; font-weight: 700; white-space: nowrap; position: relative; }
 .gnav a[aria-current="true"]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; background: var(--shu); }
+.gnav__title, .gnav__close { display: none; }
 .menu-btn { display: none; width: 48px; height: 48px; margin-right: -10px; border: 0; background: none; cursor: pointer; position: relative; }
 .menu-btn__bar, .menu-btn__bar::before, .menu-btn__bar::after { position: absolute; left: 12px; width: 24px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .3s, opacity .3s; }
 .menu-btn__bar { top: 23px; }
 .menu-btn__bar::before, .menu-btn__bar::after { content: ""; left: 0; }
 .menu-btn__bar::before { top: -8px; } .menu-btn__bar::after { top: 8px; }
-.menu-btn[aria-expanded="true"] .menu-btn__bar { background: transparent; }
-.menu-btn[aria-expanded="true"] .menu-btn__bar::before { transform: translateY(8px) rotate(45deg); }
-.menu-btn[aria-expanded="true"] .menu-btn__bar::after { transform: translateY(-8px) rotate(-45deg); }
+
+/* スマホのメニュー：iPhone の純正の画面のように、画面の真ん中にすりガラスの板を出す（文字は中央揃え） */
 @media (max-width: 1039px) {
   .menu-btn { display: block; }
-  .gnav { position: fixed; inset: var(--head) 0 auto; background: #fff; color: var(--navy); padding: 8px var(--gutter) 24px; box-shadow: 0 12px 24px rgba(17,28,51,.12); visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity .25s, transform .25s, visibility 0s .25s; }
-  .gnav.is-open { visibility: visible; opacity: 1; transform: none; transition: opacity .25s, transform .25s; }
+  .gnav {
+    position: fixed; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    padding: 24px max(24px, env(safe-area-inset-left)) calc(24px + env(safe-area-inset-bottom));
+    background: rgba(17,28,51,.32); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
+    visibility: hidden; opacity: 0; transition: opacity .28s ease, visibility 0s .28s;
+  }
+  .gnav.is-open { visibility: visible; opacity: 1; transition: opacity .28s ease; }
+  .gnav__panel, .gnav__close { width: min(320px, 100%); border-radius: 22px; transform: scale(.92); opacity: 0; transition: transform .45s var(--ease-pop), opacity .25s; }
+  .gnav.is-open .gnav__panel, .gnav.is-open .gnav__close { transform: none; opacity: 1; }
+  .gnav.is-open .gnav__close { transition-delay: .05s; }
+  .gnav__panel {
+    background: rgba(250,251,253,.82); -webkit-backdrop-filter: blur(30px) saturate(1.8); backdrop-filter: blur(30px) saturate(1.8);
+    box-shadow: 0 24px 60px rgba(5,10,24,.28), inset 0 1px 0 rgba(255,255,255,.9); overflow: hidden;
+  }
+  .gnav__title { display: block; padding: 14px 16px 10px; text-align: center; font-size: 13px; font-weight: 700; color: #6B7486; letter-spacing: .08em; border-bottom: .5px solid rgba(60,60,67,.24); }
   .gnav__list { flex-direction: column; gap: 0; }
-  .gnav a { padding: 14px 4px; font-size: 16px; border-bottom: 1px solid var(--line); }
+  .gnav__list li + li { border-top: .5px solid rgba(60,60,67,.24); }
+  .gnav a { display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 8px 16px; font-size: 17px; font-weight: 600; color: var(--navy); letter-spacing: .04em; -webkit-tap-highlight-color: transparent; transition: background-color .15s; }
+  .gnav a:active { background: rgba(60,60,67,.12); }
+  .gnav a[aria-current="true"] { color: var(--shu-deep); }
   .gnav a[aria-current="true"]::after { display: none; }
+  .gnav__close {
+    display: block; min-height: 56px; border: 0; cursor: pointer; font-size: 17px; font-weight: 700; color: var(--navy); letter-spacing: .06em;
+    background: rgba(255,255,255,.94); box-shadow: 0 16px 40px rgba(5,10,24,.22); -webkit-tap-highlight-color: transparent;
+  }
+  .gnav__close:active { background: #E8EBF0; }
+  html.is-menu-open { overflow: hidden; }
 }
+html.no-glass .gnav, html.no-glass .gnav__panel { -webkit-backdrop-filter: none; backdrop-filter: none; }
+html.no-glass .gnav { background: rgba(17,28,51,.62); }
+html.no-glass .gnav__panel { background: #fff; }
 
 /* ---------- ヒーロー（ポスター型） ---------- */
-.hero { position: relative; min-height: 100svh; height: 100svh; max-height: 940px; overflow: hidden; color: #fff; background: var(--navy-deep); isolation: isolate; }
-@supports not (height: 100svh) { .hero { height: 100vh; min-height: 100vh; } }
-.hero__bg { position: absolute; inset: 0; z-index: -1; }
+.hero { position: relative; margin-top: var(--head); color: #fff; background: var(--navy-deep); }
+.hero__poster { position: relative; height: calc(100svh - var(--head)); min-height: 560px; max-height: 900px; overflow: hidden; isolation: isolate; }
+@supports not (height: 100svh) { .hero__poster { height: calc(100vh - var(--head)); } }
+.hero__bg { position: absolute; inset: 0; z-index: -2; }
 .hero__sky { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero__sun {
-  position: absolute; width: 66vw; aspect-ratio: 1; left: 72%; top: 70%; translate: -50% -50%; border-radius: 50%;
-  background: #FBEBC4;
-}
-.hero__city { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 32%; }
-.hero__city-far { fill: #22365E; }
-.hero__city-near { fill: #2A4170; }
-.hero__river { fill: #3A5689; }
-.hero__photo { position: absolute; z-index: 1; right: -16vw; bottom: 0; width: 108vw; pointer-events: none; }
+.hero__city { position: absolute; left: -2%; right: -2%; bottom: 0; width: 104%; height: 34%; }
+.hero__city-far { fill: #BCCDE2; stroke: #fff; stroke-width: 3; stroke-linejoin: round; paint-order: stroke; }
+.hero__city-mid { fill: #8DA8CA; stroke: #fff; stroke-width: 3; stroke-linejoin: round; paint-order: stroke; }
+.hero__river { fill: #5F82B2; }
+.hero__river-line { fill: none; stroke: rgba(255,255,255,.55); stroke-width: 3; stroke-linecap: round; }
+.hero__city path[data-par] { transition: transform .8s cubic-bezier(.2,.7,.3,1); }
+/* 左の紺の帯（キャッチの台） */
+.hero__band { position: absolute; z-index: -1; left: 0; top: 0; bottom: 0; width: 34%; background: rgba(17,28,51,.62); transform-origin: 50% 0; }
+.hero__photo { position: absolute; z-index: 0; right: -40vw; bottom: 0; width: 140vw; pointer-events: none; }
 .hero__photo img { width: 100%; }
-.hero__body { position: relative; z-index: 2; height: 100%; padding: calc(var(--head) + 20px) var(--gutter) 60px; display: flex; flex-direction: column; }
-.hero__catch { font-family: var(--display); font-weight: 900; font-size: clamp(36px, 10.4vw, 52px); line-height: 1.24; letter-spacing: .02em; font-feature-settings: "palt"; text-shadow: 0 2px 16px rgba(14,24,48,.5); }
-.hero__line { display: block; white-space: nowrap; }
-.hero__line--accent { color: var(--cream-light); }
-.hero__lead { margin-top: 14px; font-size: 14.5px; line-height: 1.85; font-weight: 700; letter-spacing: .04em; color: rgba(255,255,255,.94); text-shadow: 0 1px 10px rgba(14,24,48,.7); max-width: 22em; }
+.hero__shade { position: absolute; z-index: 0; left: 0; right: 0; bottom: 0; height: 42%; background: linear-gradient(rgba(17,28,51,0), rgba(17,28,51,.28) 45%, rgba(17,28,51,.62)); pointer-events: none; }
+.hero__body { position: relative; z-index: 1; height: 100%; }
+.hero__catch {
+  position: absolute; left: 0; top: 28px; width: 34%; display: flex; flex-direction: column; justify-content: center;
+  writing-mode: vertical-rl; -webkit-writing-mode: vertical-rl; text-orientation: mixed;
+  font-family: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; font-weight: 800;
+  font-size: clamp(38px, 11.4vw, 50px); line-height: 1.22; letter-spacing: .08em; white-space: nowrap;
+  text-shadow: 0 2px 14px rgba(8,14,30,.45);
+}
+.hero__col { display: block; }
+.hero__col--accent { color: var(--cream-light); }
+.hero__id { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 40px; }
+.hero__name { display: flex; flex-direction: column; }
+/* 名前と添える文の後ろだけ、やわらかく暗くして読みやすく（空の明るい所に重なるため） */
+.hero__id::before { content: ""; position: absolute; z-index: -1; inset: -70px 0 -30px -200px; background: linear-gradient(90deg, rgba(17,28,51,0) 0, rgba(17,28,51,.72) 22%, rgba(17,28,51,.64) 64%, rgba(17,28,51,0) 90%); -webkit-mask: linear-gradient(transparent, #000 22%, #000 80%, transparent); mask: linear-gradient(transparent, #000 22%, #000 80%, transparent); pointer-events: none; }
+.hero__area { font-size: 15px; font-weight: 700; letter-spacing: .14em; text-shadow: 1.5px 0 0 var(--navy), -1.5px 0 0 var(--navy), 0 1.5px 0 var(--navy), 0 -1.5px 0 var(--navy), 1px 1px 0 var(--navy), -1px 1px 0 var(--navy), 1px -1px 0 var(--navy), -1px -1px 0 var(--navy), 0 2px 10px rgba(8,14,30,.6); }
+.hero__fullname {
+  font-family: var(--display); font-weight: 900; font-size: min(17.6vw, 80px); line-height: 1.12; letter-spacing: .05em; font-feature-settings: "palt"; white-space: nowrap; color: #fff;
+  text-shadow: 2px 0 0 var(--navy), -2px 0 0 var(--navy), 0 2px 0 var(--navy), 0 -2px 0 var(--navy), 1.5px 1.5px 0 var(--navy), -1.5px 1.5px 0 var(--navy), 1.5px -1.5px 0 var(--navy), -1.5px -1.5px 0 var(--navy), 0 6px 18px rgba(8,14,30,.45);
+}
+.hero__endorse { margin-top: 6px; font-size: 14px; font-weight: 700; }
+.hero__lead { margin-bottom: 10px; font-size: 14px; line-height: 1.75; font-weight: 700; letter-spacing: .04em; text-shadow: 0 1px 2px rgba(8,14,30,.9), 0 0 12px rgba(8,14,30,.75); }
 .hero__lead span { display: inline-block; }
-.hero__name { margin-top: auto; display: flex; flex-direction: column; text-shadow: 0 2px 12px rgba(14,24,48,.55), 0 0 1px rgba(14,24,48,.5); }
-.hero__area { font-size: 15px; font-weight: 700; letter-spacing: .14em; }
-.hero__fullname { color: var(--cream-light); font-family: var(--display); font-weight: 900; font-size: clamp(54px, 15.4vw, 72px); line-height: 1.12; letter-spacing: .06em; font-feature-settings: "palt"; white-space: nowrap; }
-.hero__endorse { margin-top: 8px; font-size: 14px; font-weight: 700; }
+/* 最初の1回だけ：帯が下り、キャッチ・名前が順に出る */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__band { animation: bandIn .9s cubic-bezier(.2,.7,.2,1) both; }
+  .hero__col { animation: riseIn .9s .35s cubic-bezier(.2,.7,.2,1) both; }
+  .hero__col--accent { animation-delay: .55s; }
+  .hero__id { animation: riseIn .9s .8s cubic-bezier(.2,.7,.2,1) both; }
+  .hero__photo { animation: fadeIn 1s .1s both; }
+}
+@keyframes bandIn { from { transform: scaleY(0); } }
+@keyframes riseIn { from { opacity: 0; transform: translateY(14px); } }
 @media (min-width: 600px) and (max-width: 899px) {
-  .hero__photo { width: 76vw; right: -6vw; }
-  .hero__sun { width: 50vw; left: 74%; top: 70%; }
+  .hero__photo { width: 92vw; right: -14vw; }
+  .hero__band { width: 30%; }
+  .hero__catch { width: 30%; font-size: 56px; }
 }
 @media (min-width: 900px) {
-  .hero { min-height: 720px; }
+  .hero { --hx: max(var(--gutter), calc((100% - 1280px) / 2)); }
+  .hero__poster { min-height: 640px; max-height: 860px; }
   .hero__city { height: 40%; }
-  .hero__sun { width: min(34vw, 480px); left: min(78%, calc(50% + 480px)); top: 74%; }
-  .hero__photo { width: auto; height: 90%; right: max(4vw, calc(50% - 640px)); }
+  .hero__band { display: none; }
+  .hero__catch {
+    left: var(--hx); top: 0; width: auto; padding: 44px 34px 48px; font-size: clamp(64px, 5.6vw, 80px);
+    background: rgba(17,28,51,.64); border-radius: 0 0 6px 6px; transform-origin: 50% 0;
+  }
+  .hero__photo { width: auto; height: 97%; right: max(0px, calc(50% - 600px)); }
   .hero__photo img { height: 100%; width: auto; }
-  .hero__body { max-width: calc(1280px + var(--gutter) * 2); margin: 0 auto; padding: calc(var(--head) + 64px) var(--gutter) 108px; justify-content: flex-start; }
-  .hero__catch { font-size: clamp(56px, 5.4vw, 80px); line-height: 1.2; }
-  .hero__lead { margin-top: 24px; font-size: 17px; max-width: none; }
-  .hero__area { font-size: 18px; }
-  .hero__fullname { font-size: clamp(88px, 8.2vw, 120px); }
+  .hero__id { left: calc(var(--hx) + 300px); right: auto; bottom: 64px; }
+  .hero__lead { font-size: 17px; margin-bottom: 14px; }
+  .hero__area { font-size: 20px; }
+  .hero__fullname { font-size: clamp(100px, 9.2vw, 132px); text-shadow: 3px 0 0 var(--navy), -3px 0 0 var(--navy), 0 3px 0 var(--navy), 0 -3px 0 var(--navy), 2px 2px 0 var(--navy), -2px 2px 0 var(--navy), 2px -2px 0 var(--navy), -2px -2px 0 var(--navy), 0 8px 24px rgba(8,14,30,.45); }
+  .hero__shade { height: 40%; background: linear-gradient(rgba(17,28,51,0), rgba(17,28,51,.4)); }
 }
-@media (min-width: 900px) and (max-height: 760px) { .hero__body { padding-top: calc(var(--head) + 36px); } }
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) { .hero__catch { animation: bandIn .9s cubic-bezier(.2,.7,.2,1) both; } }
+@media (min-width: 900px) and (max-height: 760px) { .hero__catch { padding-top: 32px; padding-bottom: 36px; font-size: 58px; } }
 
 /* ---------- 人となり ---------- */
 .about__in { position: relative; }
@@ -207,7 +267,6 @@ ul, ol { list-style: none; }
 
 /* ---------- 西区のこと（地図） ---------- */
 .nishiku { background-color: var(--water); background-image: radial-gradient(rgba(27,43,75,.10) 1.4px, transparent 1.5px); background-size: 18px 18px; }
-.nishiku .edge { background: var(--water); }
 .nishiku__hint { margin-top: 10px; font-size: 14px; font-weight: 700; color: var(--navy-mid); }
 .atlas { margin-top: 20px; }
 .atlas__stage { position: relative; width: calc(100% + 16px); margin: 0 -8px; aspect-ratio: var(--ar); }
@@ -215,42 +274,74 @@ ul, ol { list-style: none; }
 .atlas__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .m-river { fill: none; stroke: var(--river); stroke-width: 18; stroke-linecap: round; stroke-linejoin: round; }
 .m-kizu { fill: none; stroke: var(--river); stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
-[data-area="utsubo"], [data-side="utsubo"], [data-tiles="utsubo"] { --c: #CDE0F4; --c2: #8FBBEA; --cs: #9DB9D9; }
-[data-area="shinmachi"], [data-side="shinmachi"], [data-tiles="shinmachi"] { --c: #F7E6AE; --c2: #F2CF62; --cs: #D9C27C; }
-[data-area="horie"], [data-side="horie"], [data-tiles="horie"] { --c: #F9D3C4; --c2: #F3A386; --cs: #DDAA97; }
-[data-area="kujo"], [data-side="kujo"], [data-tiles="kujo"] { --c: #D9DFEA; --c2: #A3B2CD; --cs: #B2BCCF; }
-[data-area="honden"], [data-side="honden"], [data-tiles="honden"] { --c: #EBDCC2; --c2: #D8B67C; --cs: #C7B38F; }
+[data-area="utsubo"], [data-side="utsubo"], [data-tiles="utsubo"], [data-bld="utsubo"] { --c: #CDE0F4; --c2: #8FBBEA; --cs: #9DB9D9; }
+[data-area="shinmachi"], [data-side="shinmachi"], [data-tiles="shinmachi"], [data-bld="shinmachi"] { --c: #F7E6AE; --c2: #F2CF62; --cs: #D9C27C; }
+[data-area="horie"], [data-side="horie"], [data-tiles="horie"], [data-bld="horie"] { --c: #F9D3C4; --c2: #F3A386; --cs: #DDAA97; }
+[data-area="kujo"], [data-side="kujo"], [data-tiles="kujo"], [data-bld="kujo"] { --c: #D9DFEA; --c2: #A3B2CD; --cs: #B2BCCF; }
+[data-area="honden"], [data-side="honden"], [data-tiles="honden"], [data-bld="honden"] { --c: #EBDCC2; --c2: #D8B67C; --cs: #C7B38F; }
 .m-area { fill: var(--c); stroke: #fff; stroke-width: 3; stroke-linejoin: round; paint-order: stroke; cursor: pointer; transform-box: fill-box; transform-origin: 50% 60%; transition: transform .45s var(--ease-pop), fill .25s, opacity .25s; -webkit-tap-highlight-color: transparent; }
 .m-side path { fill: var(--cs); stroke: #fff; stroke-width: 6; stroke-linejoin: round; paint-order: stroke; }
-.m-side, .m-tiles { display: none; }
+.m-tiles { display: none; }
 .m-tree { fill: #6F95C9; }
 .m-trunk { fill: #2E4570; }
 .m-dome { fill: #fff; stroke: #2E4570; stroke-width: 3; }
 .m-dome-base { stroke: #2E4570; stroke-width: 3; }
 .m-icon { pointer-events: none; }
-/* 案1 ころころ：押すと沈んでから浮き、色が濃くなる */
-[data-map="1"] .m-area.is-press { transform: scale(.95) translateY(3px); transition-duration: .12s; }
-[data-map="1"] .m-area.is-on { fill: var(--c2); transform: translateY(-6px) scale(1.03); filter: drop-shadow(0 8px 0 rgba(27,43,75,.14)); }
-[data-map="1"] .atlas.has-on .m-area:not(.is-on) { opacity: .72; }
-/* 案2 とびだす：厚みがあり、押すとボタンのように持ち上がる */
-[data-map="2"] .m-side { display: block; transform: translateY(12px); }
-[data-map="2"] .m-area.is-press { transform: translateY(9px); transition-duration: .1s; }
-[data-map="2"] .m-area.is-on { fill: var(--c2); transform: translateY(-10px); }
-[data-map="2"] .atlas.has-on .m-area:not(.is-on) { transform: translateY(5px); }
-[data-map="2"] .m-river { stroke-width: 20; transform: translateY(12px); }
-/* 案3 タイル：丸い四角のタイル。押すとタイルが波のように跳ねる */
-[data-map="3"] .m-areas { opacity: 0; }
-[data-map="3"] .m-area { fill: transparent; stroke: transparent; }
-[data-map="3"] .m-tiles { display: block; }
-.m-tiles rect { fill: var(--c); transition: fill .3s; transform-box: fill-box; transform-origin: 50% 100%; }
-.m-tiles g.is-on rect { fill: var(--c2); animation: hop .55s var(--d) var(--ease-pop) both; }
-.m-tiles g.is-press rect { transform: scale(.86); transition: transform .1s; }
-.atlas.has-on .m-tiles g:not(.is-on) rect { opacity: .6; }
-@keyframes hop { 0% { transform: translateY(0) scale(1); } 40% { transform: translateY(-9px) scale(1.08); } 100% { transform: translateY(0) scale(1); } }
+/* 3案とも「とびだす」：地域に厚みがあり、押すとボタンのように持ち上がる。ほかの地域は少し沈む */
+.m-side { transform: translateY(12px); }
+.m-river { stroke-width: 20; transform: translateY(12px); }
+.m-area.is-press { transform: translateY(9px); transition-duration: .1s; }
+.m-area.is-on { fill: var(--c2); transform: translateY(-10px); }
+.atlas.has-on .m-area:not(.is-on) { transform: translateY(5px); }
+
+/* 小さな建物（案2・案3）。東は高層の住まいと商業地、西はものづくりの企業と商店街（本文の説明に合わせた形だけ。特定の建物ではない） */
+.m-bld { display: none; pointer-events: none; }
+.m-bld .b-wall { fill: #4A6797; }
+.m-bld .b-wall2 { fill: var(--c2); }
+.m-bld .b-roof { fill: #2E4570; }
+.m-bld .b-awn { fill: #fff; }
+.m-bld .b-tree { fill: #6F95C9; }
+.m-bld .b-trunk { fill: #2E4570; }
+.m-bld .b-wall, .m-bld .b-wall2, .m-bld .b-roof, .m-bld .b-tree { stroke: #fff; stroke-width: 2.5; stroke-linejoin: round; paint-order: stroke; }
+.m-bld .b-win { stroke: rgba(255,255,255,.85); stroke-width: 2; stroke-linecap: round; fill: none; }
+.b-lift { transition: transform .45s var(--ease-pop); }
+.b-pop { transform-box: fill-box; transform-origin: 50% 100%; }
+.m-bld.is-on .b-lift { transform: translateY(-10px); }
+.atlas.has-on .m-bld:not(.is-on) .b-lift { transform: translateY(5px); }
+
+/* 案2 まちの模型：建物がいつも立っている。押した地域の建物は、跳ねて持ち上がる */
+[data-map="2"] .m-bld { display: inline; }
+[data-map="2"] .m-bld.is-on .b-pop { animation: bHop .6s calc(var(--k) * 70ms) var(--ease-pop) both; }
+[data-map="2"] .atlas.has-on .m-bld:not(.is-on) { opacity: .55; transition: opacity .3s; }
+@keyframes bHop { 0% { transform: scaleY(1); } 30% { transform: scale(1.08, .82); } 65% { transform: scale(.96, 1.12); } 100% { transform: none; } }
+
+/* 案3 飛び出す絵本：開いた本の上の地図。押すと、その地域の建物が起き上がる */
+[data-map="3"] .atlas__stage::before {
+  content: ""; position: absolute; z-index: -1; inset: 2% -2% -6%; border-radius: 18px;
+  background:
+    linear-gradient(90deg, rgba(27,43,75,0) 48.5%, rgba(27,43,75,.05) 49.8%, rgba(27,43,75,0) 51%),
+    #FFFDF6;
+  box-shadow: 0 2px 0 #EDE4CC, 0 6px 0 #E3D7B8, 0 18px 30px rgba(27,43,75,.16);
+}
+[data-map="3"] .atlas__stage { isolation: isolate; }
+[data-map="3"] .m-bld { display: inline; }
+[data-map="3"] .m-bld .b-pop { transform: scaleY(0); opacity: 0; transition: transform .25s ease-in, opacity .2s; }
+[data-map="3"] .m-bld.is-on .b-pop { transform: none; opacity: 1; transition: transform .6s calc(120ms + var(--k) * 110ms) cubic-bezier(.25,1.6,.45,1), opacity .15s calc(120ms + var(--k) * 110ms); }
+[data-map="3"] .m-area.is-on { transform: translateY(-14px); filter: drop-shadow(0 10px 0 rgba(27,43,75,.12)); }
+[data-map="3"] .m-bld.is-on .b-lift { transform: translateY(-14px); }
+[data-map="3"] .atlas.has-on .m-area:not(.is-on) { opacity: .7; }
+
+/* 案2・案3：最初に見えたとき、地域が順に降りてくる */
+.atlas.is-intro .m-area, .atlas.is-intro .m-side path { animation: mDrop .7s calc(var(--i, 0) * 110ms) cubic-bezier(.25,1.4,.45,1) backwards; }
+.atlas.is-intro .m-bld .b-pop { animation: bRise .55s calc(500ms + var(--i, 0) * 110ms + var(--k) * 60ms) cubic-bezier(.25,1.6,.45,1) backwards; }
+[data-map="3"] .atlas.is-intro .m-bld .b-pop { animation: none; }
+@keyframes mDrop { from { transform: translateY(-26px); opacity: 0; } }
+@keyframes bRise { from { transform: scaleY(0); } }
 /* 地図の文字 */
 .atlas__labels { position: absolute; inset: 0; pointer-events: none; }
 .atlas__lb { position: absolute; translate: -50% -50%; pointer-events: auto; cursor: pointer; white-space: nowrap; min-height: 32px; padding: 3px 9px; border-radius: 999px; border: 2px solid var(--navy); background: #fff; color: var(--navy); font-size: 14px; font-weight: 700; letter-spacing: .04em; line-height: 1.3; box-shadow: 0 3px 0 var(--navy); transition: transform .3s var(--ease-pop), background-color .2s, color .2s, box-shadow .2s; -webkit-tap-highlight-color: transparent; }
 .atlas__lb:active { transform: translateY(3px); box-shadow: 0 0 0 var(--navy); }
+.atlas.has-on .atlas__lb:not([aria-pressed="true"]), .atlas.has-on .atlas__water, .atlas.has-on .atlas__spot, .atlas.has-on .atlas__north { opacity: .35; transition: opacity .25s; }
 .atlas__lb[aria-pressed="true"] { background: var(--navy); color: #fff; box-shadow: 0 3px 0 var(--navy-deep); }
 .atlas__lb::before { content: ""; position: absolute; inset: -6px -4px; }
 .atlas__water { position: absolute; translate: -50% -50%; font-size: 11px; font-weight: 700; color: #1A4A78; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 4px #fff, 0 0 6px #fff; letter-spacing: .08em; white-space: nowrap; }
@@ -286,14 +377,15 @@ ul, ol { list-style: none; }
 .atlas__pop[data-side="above"] .atlas__pop-tail { bottom: -10px; border-top: 0; border-left: 0; }
 .atlas__pop[data-side="below"] .atlas__pop-tail { top: -10px; border-bottom: 0; border-right: 0; }
 
-/* ---------- 暮らしの気になる ---------- */
-.words { --bg: #E6F0FA; }
+/* ---------- 暮らしの気になる（泡。3案とも同じ動き。見た目と仕掛けが違う） ---------- */
+.words { --bg: #fff; }
 .words__head { position: relative; z-index: 1; }
-.pond { position: relative; height: 480px; margin: 24px auto 0; max-width: 1120px; overflow: hidden; touch-action: pan-y; }
+.pond { position: relative; height: 480px; margin: 24px 12px 0; overflow: hidden; overflow: clip; touch-action: pan-y; border-radius: 28px; isolation: isolate; }
+.pond::before { content: ""; position: absolute; inset: 0; z-index: 0; opacity: 0; transition: opacity .5s, background .5s; pointer-events: none; }
 .pond__bg { position: absolute; inset: 0; pointer-events: none; }
 .pond__bg i { position: absolute; display: block; border-radius: 50%; }
-.pond__items { position: absolute; inset: 0; }
-@media (min-width: 900px) { .pond { height: 500px; margin-top: 36px; } }
+.pond__items { position: absolute; inset: 0; z-index: 1; }
+@media (min-width: 900px) { .pond { height: 500px; margin: 36px auto 0; max-width: 1120px; } }
 /* すりガラス（共通） */
 .gl {
   background: rgba(255,255,255,.38); -webkit-backdrop-filter: blur(12px) saturate(1.8); backdrop-filter: blur(12px) saturate(1.8);
@@ -302,63 +394,76 @@ ul, ol { list-style: none; }
   color: var(--navy); font-weight: 700; letter-spacing: .04em; cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
 .w-item { position: absolute; left: 0; top: 0; border-radius: 999px; padding: 0; display: grid; place-items: center; text-align: center; line-height: 1.3; white-space: nowrap; user-select: none; -webkit-user-select: none; }
-.w-item::before { content: ""; position: absolute; inset: 2px 16% auto; height: 26%; border-radius: 999px; background: linear-gradient(rgba(255,255,255,.42), rgba(255,255,255,0)); pointer-events: none; }
+.w-item__t { position: relative; z-index: 1; }
+/* 泡の上の光。円の中だけに描く（前は横長の光の帯の両端が円の外にはみ出し、「耳」に見えていた） */
+.w-item::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(ellipse 60% 28% at 50% 12%, rgba(255,255,255,.5), rgba(255,255,255,0) 72%); pointer-events: none; }
 .w-item[aria-expanded="true"] { background: rgba(255,255,255,.62); }
-/* 案1 泡 */
-[data-words="1"] .words { --bg: #fff; }
-[data-words="1"] .pond { background: linear-gradient(#DCEAF8, #EAF2FB); border-radius: 28px; }
-@media (max-width: 899px) { [data-words="1"] .pond { margin-left: 12px; margin-right: 12px; } }
-[data-words="1"] .pond__bg i:nth-child(1) { width: 190px; height: 190px; left: 8%; top: 12%; background: var(--cream-light); animation: drift1 19s ease-in-out infinite alternate; }
-[data-words="1"] .pond__bg i:nth-child(2) { width: 120px; height: 120px; right: 6%; top: 8%; background: #8EC3EA; animation: drift2 23s ease-in-out infinite alternate; }
-[data-words="1"] .pond__bg i:nth-child(3) { width: 70px; height: 70px; left: 46%; top: 44%; background: #F2DC8C; animation: drift3 17s ease-in-out infinite alternate; }
-[data-words="1"] .pond__bg i:nth-child(4) { width: 240px; height: 240px; right: -40px; bottom: -40px; background: #9DC4EA; animation: drift1 26s ease-in-out infinite alternate-reverse; }
-[data-words="1"] .pond__bg i:nth-child(5) { width: 130px; height: 130px; left: -30px; bottom: 8%; background: #B9D6F2; animation: drift2 21s ease-in-out infinite alternate-reverse; }
-[data-words="1"] .pond__bg i:nth-child(6) { width: 54px; height: 54px; left: 30%; top: 4%; background: #F6E7B4; animation: drift3 15s ease-in-out infinite alternate; }
-[data-words="1"] .pond__bg i:nth-child(7) { width: 96px; height: 96px; left: 62%; bottom: 6%; background: var(--cream-light); animation: drift2 18s ease-in-out infinite alternate; }
-.w-bubble { width: var(--d); height: var(--d); font-size: var(--fs); touch-action: none; will-change: transform; }
+.w-bubble { width: var(--d); height: var(--d); font-size: var(--fs); touch-action: none; will-change: transform; transition: opacity .3s; }
 .w-bubble.is-sel { background: rgba(255,255,255,.6); }
+.w-bubble.is-gone { opacity: 0; transition-duration: .12s; }
+.w-bubble.is-dim { opacity: .62; }
 @keyframes drift1 { to { transform: translate(40px, 26px); } }
 @keyframes drift2 { to { transform: translate(-34px, 30px); } }
 @keyframes drift3 { to { transform: translate(28px, -36px); } }
-/* 案2 夜の川に浮かぶ */
-[data-words="2"] .words { --bg: var(--night); color: #fff; }
-[data-words="2"] .words .h2, [data-words="2"] .words .lead { color: #fff; }
-[data-words="2"] .pond { background:
-  radial-gradient(ellipse at 50% 120%, rgba(142,195,234,.22), transparent 60%),
-  repeating-linear-gradient(180deg, transparent 0 26px, rgba(246,231,180,.05) 26px 28px); border-radius: 28px; }
-@media (max-width: 899px) { [data-words="2"] .pond { margin-left: 12px; margin-right: 12px; } }
-[data-words="2"] .pond__bg i:nth-child(1) { width: 170px; height: 170px; right: 6%; top: 5%; background: var(--cream-light); opacity: .75; }
-[data-words="2"] .pond__bg i:nth-child(2) { width: 300px; height: 300px; left: -80px; bottom: -120px; border: 2px solid rgba(142,195,234,.35); animation: ring 9s ease-out infinite; }
-[data-words="2"] .pond__bg i:nth-child(3) { width: 300px; height: 300px; left: -80px; bottom: -120px; border: 2px solid rgba(142,195,234,.35); animation: ring 9s 4.5s ease-out infinite; }
-[data-words="2"] .pond__bg i:nth-child(4) { width: 90px; height: 90px; left: 18%; top: 30%; background: #3F6AAE; opacity: .9; animation: drift3 20s ease-in-out infinite alternate; }
-[data-words="2"] .pond__bg i:nth-child(5), [data-words="2"] .pond__bg i:nth-child(6) { display: none; }
-[data-words="2"] .w-item::before { opacity: .35; }
-[data-words="2"] .pond__bg i:nth-child(7) { width: 130px; height: 130px; right: 20%; bottom: 10%; background: #3F6AAE; animation: drift2 24s ease-in-out infinite alternate; }
-@keyframes ring { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
-[data-words="2"] .gl { background: rgba(17,28,51,.34); color: #fff; text-shadow: 0 1px 6px rgba(5,10,24,.6); border-color: rgba(255,255,255,.42); box-shadow: inset 0 1px 1px rgba(255,255,255,.5), inset 0 -10px 18px rgba(255,255,255,.06), 0 10px 26px rgba(0,0,0,.25); }
-.w-tag { left: var(--x); top: var(--y); translate: -50% -50%; padding: 0 20px; height: var(--h); font-size: var(--fs); animation: bob var(--t) ease-in-out var(--dl) infinite alternate; }
-.w-tag[aria-expanded="true"] { animation-play-state: paused; }
-[data-words="2"] .w-item[aria-expanded="true"] { background: rgba(255,255,255,.3); }
-@keyframes bob { 0% { transform: translate(0, 0) rotate(var(--r)); } 50% { transform: translate(6px, -9px) rotate(calc(var(--r) * -1)); } 100% { transform: translate(-5px, 6px) rotate(var(--r)); } }
-.pond.is-still .w-tag, .pond.is-still .pond__bg i, .pond.is-still .w-lane { animation-play-state: paused; }
-/* 案3 流れ */
-[data-words="3"] .words { --bg: #fff; }
-[data-words="3"] .pond { background:
-  linear-gradient(180deg, transparent 0 14%, rgba(142,195,234,.26) 14% 34%, transparent 34% 42%, rgba(142,195,234,.18) 42% 62%, transparent 62% 70%, rgba(142,195,234,.26) 70% 90%, transparent 90%); }
-[data-words="3"] .pond__bg i:nth-child(1) { width: 160px; height: 160px; left: 6%; top: 6%; background: var(--cream-light); animation: drift1 20s ease-in-out infinite alternate; }
-[data-words="3"] .pond__bg i:nth-child(2) { width: 90px; height: 90px; left: 58%; top: 40%; background: #8EC3EA; animation: drift2 17s ease-in-out infinite alternate; }
-[data-words="3"] .pond__bg i:nth-child(3) { width: 200px; height: 200px; right: -30px; top: 18%; background: #B9D6F2; animation: drift3 23s ease-in-out infinite alternate; }
-[data-words="3"] .pond__bg i:nth-child(4) { width: 120px; height: 120px; left: 22%; bottom: 0; background: var(--cream-light); animation: drift2 21s ease-in-out infinite alternate-reverse; }
-[data-words="3"] .pond__bg i:nth-child(5) { width: 70px; height: 70px; right: 24%; bottom: 8%; background: #8EC3EA; animation: drift1 15s ease-in-out infinite alternate; }
-[data-words="3"] .pond__bg i:nth-child(6), [data-words="3"] .pond__bg i:nth-child(7) { display: none; }
-.w-lane { position: absolute; left: 0; display: flex; gap: 14px; width: max-content; animation: flowL var(--t) linear infinite; }
-.w-lane.is-rev { animation-name: flowR; }
-.w-lane .w-item { position: relative; padding: 0 22px; height: var(--h); font-size: var(--fs); }
-@keyframes flowL { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@keyframes flowR { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.pond__bg i:nth-child(1) { width: 190px; height: 190px; left: 8%; top: 12%; background: var(--cream-light); animation: drift1 19s ease-in-out infinite alternate; }
+.pond__bg i:nth-child(2) { width: 120px; height: 120px; right: 6%; top: 8%; background: #8EC3EA; animation: drift2 23s ease-in-out infinite alternate; }
+.pond__bg i:nth-child(3) { width: 70px; height: 70px; left: 46%; top: 44%; background: #F2DC8C; animation: drift3 17s ease-in-out infinite alternate; }
+.pond__bg i:nth-child(4) { width: 240px; height: 240px; right: -40px; bottom: -40px; background: #9DC4EA; animation: drift1 26s ease-in-out infinite alternate-reverse; }
+.pond__bg i:nth-child(5) { width: 130px; height: 130px; left: -30px; bottom: 8%; background: #B9D6F2; animation: drift2 21s ease-in-out infinite alternate-reverse; }
+.pond__bg i:nth-child(6) { width: 54px; height: 54px; left: 30%; top: 4%; background: #F6E7B4; animation: drift3 15s ease-in-out infinite alternate; }
+.pond__bg i:nth-child(7) { width: 96px; height: 96px; left: 62%; bottom: 6%; background: var(--cream-light); animation: drift2 18s ease-in-out infinite alternate; }
+.pond.is-still .pond__bg i { animation-play-state: paused; }
+
+/* 案1 泡（元の形） */
+[data-words="1"] .pond { background: linear-gradient(#DCEAF8, #EAF2FB); }
+
+/* 案2・案3：まとまりの色（地域の色と同じく、見分けるための色） */
+.w-bubble[data-g="kosodate"], .pond__card[data-g="kosodate"], .pond__chip[data-g="kosodate"] { --tint: rgba(255,196,60,.62); --dot: #EDB93A; }
+.w-bubble[data-g="chusho"], .pond__card[data-g="chusho"], .pond__chip[data-g="chusho"] { --tint: rgba(70,140,222,.55); --dot: #4F93DA; }
+.w-bubble[data-g="osakashi"], .pond__card[data-g="osakashi"], .pond__chip[data-g="osakashi"] { --tint: rgba(236,118,86,.55); --dot: #E9795A; }
+.w-bubble[data-g="other"], .pond__card[data-g="other"], .pond__chip[data-g="other"] { --tint: rgba(255,255,255,0); --dot: #fff; }
+.pond[data-focus="kosodate"] { --ftint: rgba(255,200,80,.32); }
+.pond[data-focus="chusho"] { --ftint: rgba(80,150,225,.26); }
+.pond[data-focus="osakashi"] { --ftint: rgba(240,130,98,.26); }
+.pond[data-focus="other"] { --ftint: rgba(150,166,190,.26); }
+.pond[data-focus]::before { opacity: 1; background: radial-gradient(55% 48% at 50% 50%, var(--ftint), transparent 72%); }
+
+/* 案2 泡・いろどり：色つきのガラス玉。押した泡がそのまま考えの窓に広がる */
+[data-words="2"] .pond, [data-words="3"] .pond { background: radial-gradient(80% 60% at 50% 0, #F7FAFD 0, rgba(247,250,253,0) 70%), #E9F0F8; }
+[data-words="2"] .pond__bg i, [data-words="3"] .pond__bg i { filter: blur(16px); opacity: .7; background: #DCE8F5 !important; }
+[data-words="2"] .pond__bg i:nth-child(2), [data-words="3"] .pond__bg i:nth-child(2) { background: #F3A386; }
+[data-words="2"] .pond__bg i:nth-child(5), [data-words="3"] .pond__bg i:nth-child(5) { background: #F9C9B4; }
+[data-words="2"] .w-bubble, [data-words="3"] .w-bubble {
+  border: 0;
+  background: radial-gradient(circle at 50% 118%, var(--tint) 0, rgba(255,255,255,0) 64%), rgba(255,255,255,.24);
+  -webkit-backdrop-filter: blur(14px) saturate(1.9) brightness(1.04); backdrop-filter: blur(14px) saturate(1.9) brightness(1.04);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.72),
+    inset 0 2px 1px -1px rgba(255,255,255,.98),
+    inset 0 -2px 3px -1px rgba(255,255,255,.55),
+    inset 0 -16px 28px -14px var(--tint),
+    0 14px 30px rgba(27,43,75,.13), 0 2px 6px rgba(27,43,75,.06);
+}
+[data-words="2"] .w-bubble::after, [data-words="3"] .w-bubble::after {
+  content: ""; position: absolute; left: 19%; top: 12%; width: 26%; height: 11%; border-radius: 50%;
+  background: rgba(255,255,255,.9); filter: blur(2.5px); transform: rotate(-28deg); opacity: .75; pointer-events: none;
+}
+[data-words="2"] .w-bubble.is-sel, [data-words="3"] .w-bubble.is-sel { background: radial-gradient(circle at 50% 118%, var(--tint) 0, rgba(255,255,255,0) 64%), rgba(255,255,255,.55); }
+[data-words="2"] .pond__card, [data-words="3"] .pond__card { background: radial-gradient(120% 70% at 50% 0, var(--tint) 0, rgba(255,255,255,0) 72%), rgba(255,255,255,.74); border-radius: 28px; }
+
+/* 色の見本（案2）と、まとまりを選ぶ切り替え（案3。iPhone の切り替えボタンの形） */
+.pond__tools { display: flex; justify-content: flex-start; flex-wrap: wrap; gap: 6px 14px; width: min(calc(100% - var(--gutter) * 2), var(--max)); margin: 16px auto 0; }
+.pond__tools[hidden] { display: none; }
+.pond__chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--g1); white-space: nowrap; }
+.pond__chip i { width: 10px; height: 10px; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(27,43,75,.22); }
+.pond__tools[data-kind="seg"] { flex-wrap: nowrap; gap: 2px; width: fit-content; max-width: calc(100% - var(--gutter) * 2); margin: 18px 0 0 max(var(--gutter), calc((100% - var(--max)) / 2)); padding: 3px; border-radius: 12px; background: rgba(118,118,128,.13); overflow-x: auto; scrollbar-width: none; }
+.pond__tools[data-kind="seg"]::-webkit-scrollbar { display: none; }
+.pond__tools[data-kind="seg"] .pond__chip { min-height: 38px; padding: 0 11px; border: 0; border-radius: 9px; background: transparent; font-size: 14px; color: var(--navy); cursor: pointer; transition: background-color .25s, box-shadow .25s; -webkit-tap-highlight-color: transparent; }
+.pond__tools[data-kind="seg"] .pond__chip[aria-pressed="true"] { background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,.12), 0 0 0 .5px rgba(0,0,0,.04); }
+@media (max-width: 440px) { .pond__tools[data-kind="seg"] { gap: 0; } .pond__tools[data-kind="seg"] .pond__chip { padding: 0 7px; } .pond__tools[data-kind="seg"] .pond__chip i { display: none; } }
+
 /* 考えの窓（真ん中） */
 .pond__veil { position: absolute; inset: 0; z-index: 3; background: rgba(17,28,51,.16); animation: fadeIn .3s both; }
-[data-words="2"] .pond__veil { background: rgba(5,10,24,.35); }
 .pond__card {
   position: absolute; z-index: 4; left: 50%; top: 50%; width: min(340px, calc(100% - 32px)); translate: -50% -50%;
   padding: 22px 22px 18px; border-radius: 24px; color: var(--ink);
@@ -378,12 +483,13 @@ ul, ol { list-style: none; }
 .pond__close { margin-top: 14px; width: 100%; min-height: 48px; border: 1.5px solid var(--navy); border-radius: 999px; background: rgba(255,255,255,.6); color: var(--navy); font-weight: 700; cursor: pointer; }
 /* すりガラスが使えない・動きを減らす：透けない落ち着いた色 */
 html.no-glass .gl, html.no-glass .pond__card, html.no-glass .atlas__pop { -webkit-backdrop-filter: none; backdrop-filter: none; }
-html.no-glass .gl { background: #fff; border-color: #C9D3E2; }
-html.no-glass [data-words="2"] .gl, [data-words="2"] html.no-glass .gl { background: var(--navy-mid); }
-html.no-glass .pond__card, html.no-glass .atlas__pop { background: #fff; }
+html.no-glass .gl { background-color: #fff; border-color: #C9D3E2; }
+html.no-glass[data-words="2"] .w-bubble, html.no-glass[data-words="3"] .w-bubble { background: radial-gradient(circle at 50% 118%, var(--tint) 0, rgba(255,255,255,0) 64%), #fff; box-shadow: inset 0 0 0 1px #C9D3E2, 0 8px 20px rgba(27,43,75,.1); }
+html.no-glass .pond__card, html.no-glass .atlas__pop { background-color: #fff; }
+html.no-glass[data-words="2"] .pond__card, html.no-glass[data-words="3"] .pond__card { background: radial-gradient(120% 70% at 50% 0, var(--tint) 0, rgba(255,255,255,0) 72%), #fff; }
 html.no-glass .pond__bg { display: none; }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .gl { background: #fff; } .pond__card, .atlas__pop { background: rgba(255,255,255,.97); }
+  .gl { background-color: #fff; } .pond__card, .atlas__pop { background-color: rgba(255,255,255,.97); }
 }
 
 /* ---------- 新着記事 ---------- */
@@ -393,17 +499,20 @@ html.no-glass .pond__bg { display: none; }
 .news__list b { font-size: 16px; color: var(--navy); }
 @media (min-width: 900px) { .news__list a { grid-template-columns: 140px 1fr; } }
 
-/* ---------- プロフィール ---------- */
+/* ---------- プロフィール（名刺。3案） ---------- */
 .profile .wrap { position: relative; }
 .profile__h2 { text-align: center; }
-html:not(.no-words):not([data-words="2"]) .profile { padding-top: 24px; }
-.pcard { position: relative; margin: 24px auto 0; background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 14px 40px rgba(27,43,75,.08); }
-.pcard__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; border-radius: 50%; background: #E9E4D6; }
-.pcard__name { font-size: 22px; font-weight: 700; color: var(--navy); letter-spacing: .06em; line-height: 1.4; }
+html:not(.no-words) .profile { padding-top: 24px; }
+.pcard { position: relative; margin: 84px auto 0; max-width: 520px; background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 14px 40px rgba(27,43,75,.08); text-align: center; }
+.pcard__front, .pcard__back { display: contents; }
+.pcard__band, .pcard__kana, .pcard__flip, .pcard__back-h { display: none; }
+.pcard__photo { position: absolute; left: 50%; top: -62px; width: 124px; height: 124px; translate: -50% 0; }
+.pcard__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; border-radius: 50%; background: #E9E4D6; box-shadow: 0 0 0 6px #fff, 0 10px 24px rgba(27,43,75,.18); }
+.pcard__name { font-size: 24px; font-weight: 700; color: var(--navy); letter-spacing: .06em; line-height: 1.4; }
 .pcard__name span { display: inline-block; font-size: 13px; font-weight: 400; color: var(--g1); letter-spacing: .04em; }
 .pcard__role { margin-top: 2px; font-size: 14px; font-weight: 700; color: var(--navy-mid); }
 .pcard__msg { margin-top: 6px; font-size: 14.5px; line-height: 1.7; color: var(--g1); }
-.pcard__facts { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.pcard__facts { display: grid; gap: 0; margin-top: 18px; border-top: 1px solid var(--line); text-align: left; }
 .pcard__facts div { display: grid; grid-template-columns: 5em 1fr; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; line-height: 1.6; }
 .pcard__facts dt { color: var(--g1); }
 .career__sum { list-style: none; cursor: pointer; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14.5px; font-weight: 700; color: var(--navy); }
@@ -413,28 +522,74 @@ html:not(.no-words):not([data-words="2"]) .profile { padding-top: 24px; }
 .career__list { padding: 4px 0 6px; display: grid; gap: 10px; text-align: left; }
 .career__list li { display: grid; grid-template-columns: 4.2em 1fr; gap: 8px; font-size: 14px; line-height: 1.7; }
 .career__list time { font-weight: 700; color: var(--navy); }
-/* 案1 丸い顔写真の横並び */
-[data-profile="1"] .pcard { max-width: 720px; padding: 22px 20px 6px; display: grid; grid-template-columns: 92px 1fr; gap: 18px 18px; align-items: center; }
-[data-profile="1"] .pcard__photo { width: 92px; height: 92px; }
-[data-profile="1"] .pcard__photo img { box-shadow: 0 0 0 4px #fff, 0 0 0 6px var(--cream-light); }
-[data-profile="1"] .pcard__facts, [data-profile="1"] .career { grid-column: 1 / -1; }
+
+/* 案1 名刺（元の形：写真がカードの上にはみ出す） */
+[data-profile="1"] .pcard { padding: 76px 22px 6px; }
 @media (min-width: 900px) {
-  [data-profile="1"] .pcard { padding: 32px 36px 10px; grid-template-columns: 132px 1fr; gap: 24px 32px; }
-  [data-profile="1"] .pcard__photo { width: 132px; height: 132px; }
-  [data-profile="1"] .pcard__name { font-size: 26px; }
-  [data-profile="1"] .pcard__facts { grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); }
-  [data-profile="1"] .pcard__facts div { grid-template-columns: 1fr; gap: 0; border-bottom: 0; padding: 14px 0; }
-  [data-profile="1"] .pcard__facts div + div { border-left: 1px solid var(--line); padding-left: 20px; }
+  [data-profile="1"] .pcard, [data-profile="3"] .pcard { margin-top: 104px; }
+  [data-profile="1"] .pcard { max-width: 600px; padding: 84px 40px 10px; }
+  [data-profile="1"] .pcard__photo { width: 140px; height: 140px; top: -70px; }
 }
-/* 案2 名刺風（写真がカードの上にはみ出す） */
-[data-profile="2"] .pcard { max-width: 520px; margin-top: 84px; padding: 76px 22px 6px; text-align: center; }
-[data-profile="2"] .pcard__photo { position: absolute; left: 50%; top: -62px; width: 124px; height: 124px; translate: -50% 0; }
-[data-profile="2"] .pcard__photo img { box-shadow: 0 0 0 6px #fff, 0 10px 24px rgba(27,43,75,.18); }
-[data-profile="2"] .pcard__facts { margin-top: 18px; text-align: left; }
-[data-profile="2"] .pcard__name { font-size: 24px; }
+
+/* 案2 帯つきの名刺：上に紺の帯（切り絵の街並み）、写真は帯と白の境目にまたがる。事実は札、経歴は年表 */
+[data-profile="2"] .pcard { margin-top: 32px; max-width: 560px; overflow: hidden; padding: 0 0 4px; }
+[data-profile="2"] .pcard__band { display: block; position: relative; height: 104px; background: var(--water); border-bottom: 1px solid #DCE6F2; }
+[data-profile="2"] .pcard__band::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 36px; background: #D2E2F3; -webkit-mask: url(/assets/top/img/edge-city-2.svg) repeat-x -120px 100% / auto 100%; mask: url(/assets/top/img/edge-city-2.svg) repeat-x -120px 100% / auto 100%; }
+[data-profile="2"] .pcard__band::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(27,43,75,.12) 1.4px, transparent 1.5px); background-size: 18px 18px; }
+[data-profile="2"] .pcard__photo { position: relative; left: auto; top: auto; translate: none; margin: -62px auto 0; }
+[data-profile="2"] .pcard__id { padding: 12px 22px 0; }
+[data-profile="2"] .pcard__kana { display: block; font-size: 12px; font-weight: 700; letter-spacing: .4em; color: var(--g2); margin-right: -.4em; }
+[data-profile="2"] .pcard__name { font-size: 28px; line-height: 1.35; }
+[data-profile="2"] .pcard__role { margin-top: 4px; font-size: 15px; color: var(--navy); }
+[data-profile="2"] .pcard__facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 18px 18px 0; border: 0; text-align: center; }
+[data-profile="2"] .pcard__facts div { display: inline-flex; align-items: baseline; justify-content: center; gap: 6px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; }
+@media (max-width: 599px) { [data-profile="2"] .pcard__facts div { flex: 1 1 100%; } }
+[data-profile="2"] .pcard__facts dt { font-size: 12px; font-weight: 700; }
+[data-profile="2"] .pcard__facts dd { font-weight: 700; color: var(--navy); }
+[data-profile="2"] .career { margin: 14px 18px 0; border-top: 1px solid var(--line); }
+[data-profile="2"] .career__list, [data-profile="3"] .career__list { position: relative; gap: 14px; padding: 6px 0 14px 4px; }
+[data-profile="2"] .career__list::before, [data-profile="3"] .career__list::before { content: ""; position: absolute; left: 9px; top: 14px; bottom: 22px; border-left: 2px solid #D6DEEA; }
+[data-profile="2"] .career__list li, [data-profile="3"] .career__list li { position: relative; grid-template-columns: 1fr; gap: 0; padding-left: 28px; }
+[data-profile="2"] .career__list li::before, [data-profile="3"] .career__list li::before { content: ""; position: absolute; left: 0; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 3px solid var(--navy); }
+[data-profile="2"] .career__list li:last-child::before, [data-profile="3"] .career__list li:last-child::before { background: var(--shu); border-color: var(--shu); }
+[data-profile="2"] .career__list time, [data-profile="3"] .career__list time { font-size: 13px; letter-spacing: .08em; }
 @media (min-width: 900px) {
-  [data-profile="2"] .pcard { max-width: 600px; padding: 84px 40px 10px; }
-  [data-profile="2"] .pcard__photo { width: 140px; height: 140px; top: -70px; }
+  [data-profile="2"] .pcard { max-width: 640px; }
+  [data-profile="2"] .pcard__band { height: 120px; }
+  [data-profile="2"] .pcard__photo { width: 140px; height: 140px; margin-top: -70px; }
+  [data-profile="2"] .pcard__name { font-size: 32px; }
+  [data-profile="2"] .career { margin: 16px 40px 0; }
+}
+
+/* 案3 めくる名刺：表は写真と名前、「経歴を見る」で裏返ると事実と経歴 */
+[data-profile="3"] .pcard { display: grid; align-items: start; max-width: 520px; background: none; border: 0; box-shadow: none; perspective: 1600px; transition: height .55s cubic-bezier(.3,.7,.2,1); }
+[data-profile="3"] .pcard [inert] { pointer-events: none; }
+[data-profile="3"] .pcard__front, [data-profile="3"] .pcard__back {
+  display: flex; flex-direction: column; grid-area: 1 / 1; position: relative;
+  background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 14px 40px rgba(27,43,75,.08);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .7s cubic-bezier(.3,.7,.2,1);
+}
+[data-profile="3"] .pcard__front { padding: 76px 22px 24px; background: radial-gradient(120% 60% at 50% 0, var(--cream) 0, rgba(251,245,228,0) 70%), #fff; }
+[data-profile="3"] .pcard__back { padding: 22px 22px 22px; transform: rotateY(180deg); text-align: left; }
+[data-profile="3"] .pcard.is-flipped .pcard__front { transform: rotateY(-180deg); }
+[data-profile="3"] .pcard.is-flipped .pcard__back { transform: rotateY(0); }
+[data-profile="3"] .pcard__kana { display: block; font-size: 12px; font-weight: 700; letter-spacing: .4em; color: var(--g2); margin-right: -.4em; }
+[data-profile="3"] .pcard__name { font-size: 28px; }
+[data-profile="3"] .pcard__flip { display: inline-flex; align-items: center; justify-content: center; gap: 8px; align-self: center; margin-top: 18px; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1.5px solid var(--navy); background: #fff; color: var(--navy); font-weight: 700; font-size: 15px; cursor: pointer; }
+[data-profile="3"] .pcard__flip svg { width: 18px; height: 18px; }
+[data-profile="3"] .pcard__back-h { display: block; font-size: 18px; font-weight: 700; color: var(--navy); letter-spacing: .08em; text-align: center; }
+[data-profile="3"] .pcard__back .pcard__facts { margin-top: 12px; }
+[data-profile="3"] .career__sum { display: none; }
+[data-profile="3"] .career { margin-top: 12px; }
+@media (prefers-reduced-motion: reduce) {
+  [data-profile="3"] .pcard__front, [data-profile="3"] .pcard__back { transform: none !important; transition: none; }
+  [data-profile="3"] .pcard:not(.is-flipped) .pcard__back, [data-profile="3"] .pcard.is-flipped .pcard__front { visibility: hidden; }
+}
+@media (min-width: 900px) {
+  [data-profile="3"] .pcard { max-width: 600px; }
+  [data-profile="3"] .pcard__photo { width: 140px; height: 140px; top: -70px; }
+  [data-profile="3"] .pcard__front { padding: 84px 40px 28px; }
+  [data-profile="3"] .pcard__back { padding: 28px 40px; }
 }
 
 /* ---------- SNS ---------- */
@@ -494,6 +649,5 @@ a.sns-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(27,4
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-  .w-lane { position: static; width: auto; flex-wrap: wrap; justify-content: center; animation: none !important; }
 }
 @media (min-width: 600px) and (max-width: 899px) { .atlas__stage { width: 100%; max-width: 560px; margin: 0 auto; } }

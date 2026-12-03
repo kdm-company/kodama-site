@@ -23,10 +23,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- 本文の Noto Sans JP は PC の幅だけ読む（スマホは端末の日本語書体：iPhone ヒラギノ、Android Noto） -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" media="(min-width: 900px)">
-<!-- ヒーローと理念の見出しだけ Zen Kaku Gothic New 900（使う字だけ読む） -->
+<!-- ロゴ・ヒーローの名前・理念の見出しだけ Zen Kaku Gothic New 900（使う字だけ読む） -->
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap&text=%E4%BD%BF%E3%81%86%E6%94%BF%E6%B2%BB%E3%81%8B%E3%82%89%E3%80%81%E7%94%9F%E3%81%BF%E5%87%BA%E3%81%99%E3%81%B8%E5%A4%A7%E9%98%AA%E5%B8%82%E8%A5%BF%E5%8C%BA%E3%81%A7%E6%B4%BB%E5%8B%95%E3%82%8B%E5%85%90%E7%8E%89%E3%82%86%E3%81%8D%E6%AC%A1%E3%81%AE%E4%B8%96%E4%BB%A3%E3%81%AB%E6%AE%8B%E3%81%9B%E5%AD%98%E7%B6%9A%E6%B4%BE%E3%80%82" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@900&display=swap&text=%E4%BD%BF%E3%81%86%E6%94%BF%E6%B2%BB%E3%81%8B%E3%82%89%E3%80%81%E7%94%9F%E3%81%BF%E5%87%BA%E3%81%99%E3%81%B8%E5%A4%A7%E9%98%AA%E5%B8%82%E8%A5%BF%E5%8C%BA%E3%81%A7%E6%B4%BB%E5%8B%95%E3%82%8B%E5%85%90%E7%8E%89%E3%82%86%E3%81%8D%E6%AC%A1%E3%81%AE%E4%B8%96%E4%BB%A3%E3%81%AB%E6%AE%8B%E3%81%9B%E5%AD%98%E7%B6%9A%E6%B4%BE%E3%80%82"></noscript>
-<link rel="preload" as="image" href="/assets/top/img/hero-person.webp" imagesrcset="/assets/top/img/hero-person-sm.webp 640w, /assets/top/img/hero-person.webp 1200w" imagesizes="(min-width: 900px) 46vw, 108vw" fetchpriority="high">
+<!-- ヒーローの縦書きキャッチだけ Shippori Mincho B1 800（使う字だけ読む） -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&display=swap&text=%E4%BD%BF%E3%81%86%E6%94%BF%E6%B2%BB%E3%81%8B%E3%82%89%E3%80%81%E7%94%9F%E3%81%BF%E5%87%BA%E3%81%99%E6%94%BF%E6%B2%BB%E3%81%B8" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&display=swap&text=%E4%BD%BF%E3%81%86%E6%94%BF%E6%B2%BB%E3%81%8B%E3%82%89%E3%80%81%E7%94%9F%E3%81%BF%E5%87%BA%E3%81%99%E6%94%BF%E6%B2%BB%E3%81%B8"></noscript>
+<link rel="preload" as="image" href="/assets/top/img/hero-person.webp" imagesrcset="/assets/top/img/hero-person-sm.webp 640w, /assets/top/img/hero-person.webp 1200w" imagesizes="(min-width: 900px) 52vw, 140vw" fetchpriority="high">
 <link rel="stylesheet" href="/assets/top/top.css">
 <script type="application/ld+json">
 {
@@ -63,17 +66,22 @@
 <header class="site-head" data-head>
   <div class="site-head__in">
     <a class="logo" href="/" aria-label="児玉ゆうき トップ">
-      <svg class="logo__svg" viewBox="0 0 150 34" role="img" aria-hidden="true" focusable="false"><text x="0" y="26" class="logo__ja">児玉ゆうき</text></svg>
+      <span class="logo__sub">大阪市西区で活動</span>
+      <span class="logo__ja">児玉ゆうき</span>
     </a>
-    <nav class="gnav" id="gnav" aria-label="ページ内のメニュー">
-      <ul class="gnav__list">
-        <li><a href="#about">人となり</a></li>
-        <li><a href="#vision">考え</a></li>
-        <li><a href="#pillars">3つの柱</a></li>
-        <li><a href="#nishiku">西区のこと</a></li>
-        <li><a href="#words">暮らしの気になる</a></li>
-        <li><a href="#profile">プロフィール</a></li>
-      </ul>
+    <nav class="gnav" id="gnav" aria-label="ページ内のメニュー" data-gnav>
+      <div class="gnav__panel">
+        <p class="gnav__title" aria-hidden="true">メニュー</p>
+        <ul class="gnav__list">
+          <li><a href="#about">人となり</a></li>
+          <li><a href="#vision">考え</a></li>
+          <li><a href="#pillars">3つの柱</a></li>
+          <li><a href="#nishiku">西区のこと</a></li>
+          <li><a href="#words">暮らしの気になる</a></li>
+          <li><a href="#profile">プロフィール</a></li>
+        </ul>
+      </div>
+      <button class="gnav__close" type="button" data-menu-close>閉じる</button>
     </nav>
     <button class="menu-btn" type="button" aria-controls="gnav" aria-expanded="false" data-menu>
       <span class="menu-btn__bar" aria-hidden="true"></span>
@@ -84,33 +92,45 @@
 
 <main id="main">
 
-<!-- ========== ヒーロー（ポスター型） ========== -->
+<!-- ========== ヒーロー（ポスター型：由井・しかたの構図。縦書きのキャッチ、右に人物、下に名前） ========== -->
 <section class="hero" aria-labelledby="hero-name">
-  <div class="hero__bg" aria-hidden="true">
-    <svg class="hero__sky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" focusable="false">
-      <defs>
-        <linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#101B35"/><stop offset=".42" stop-color="#1E3054"/><stop offset=".7" stop-color="#4A5683"/><stop offset=".86" stop-color="#D49A88"/><stop offset="1" stop-color="#F2CDA5"/>
-        </linearGradient>
-      </defs>
-      <rect width="1440" height="900" fill="url(#dawn)"/>
-    </svg>
-    <span class="hero__sun"></span>
-    <svg class="hero__city" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice" focusable="false">
-      <!-- 遠くの街並み（高層の住まい・橋・丸い屋根を単純にした切り絵。特定の建物ではない） -->
-      <path class="hero__city-far" d="M0 220V128h46v-30h38v30h22V70h52v58h18v-44h44v44h30V104h40v24h26V52h56v76h20V92h36v36h30v-22c34-40 96-40 130 0v22h24V78h46v50h26V116h40v12h36V60h50v68h22V98h40v30h34V88h48v40h28V40h58v88h24V108h36v20h40V84h50v44h30V100h44v28h20v92z"/>
-      <path class="hero__city-near" d="M0 220V170h64v-26h42v26h40v-56h58v56h34v-20h46v20h24c60-52 150-52 210 0h30v-42h52v42h46v-30h44v30h40v-64h60v64h36v-24h50v24h40v-46h48v46h36v-18h44v18h40v-58h56v58h38v-26h48v26h38v50z"/>
-      <path class="hero__river" d="M0 196c120-14 240 14 360 0s240-14 360 0 240 14 360 0 240-14 360 0v24H0z"/>
-    </svg>
-  </div>
-  <div class="hero__photo">
-    <img src="/assets/top/img/hero-person.webp" srcset="/assets/top/img/hero-person-sm.webp 640w, /assets/top/img/hero-person.webp 1200w" sizes="(min-width: 900px) 46vw, 108vw" width="1200" height="1500" alt="スーツ姿の児玉ゆうき" fetchpriority="high" decoding="async" data-photo="hero">
-  </div>
-  <div class="hero__body">
-    <p class="hero__catch"><span class="hero__line">使う政治から、</span><span class="hero__line hero__line--accent">生み出す政治へ</span></p>
-    <p class="hero__lead"><span>一時のにぎわいより、</span><span>次の世代に残るものへ。</span><br><span>大阪市存続派として、</span><span>大阪市の力で西区を伸ばします。</span></p>
-    <h1 class="hero__name" id="hero-name"><span class="hero__area">大阪市西区で活動する</span><span class="hero__fullname">児玉ゆうき</span></h1>
-    <p class="hero__endorse" data-slot="endorsement" hidden></p>
+  <div class="hero__poster">
+    <div class="hero__bg" aria-hidden="true">
+      <svg class="hero__sky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" focusable="false">
+        <defs>
+          <linearGradient id="morning" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#6FA3D6"/><stop offset=".45" stop-color="#A9CBEA"/><stop offset=".74" stop-color="#DCE9F3"/><stop offset="1" stop-color="#F5E7CC"/>
+          </linearGradient>
+        </defs>
+        <rect width="1440" height="900" fill="url(#morning)"/>
+        <!-- 切り抜いた紙の雲 -->
+        <g class="hero__clouds" fill="#fff">
+          <path d="M120 250c0-30 26-50 56-46 12-26 40-40 70-32 22-30 74-28 92 6 34-4 58 20 56 50 0 10-8 18-18 18H136c-10 0-16-8-16-18z" opacity=".82"/>
+          <path d="M980 150c0-24 22-40 46-36 12-22 36-32 60-24 20-24 62-20 76 8 28-2 48 16 46 40 0 8-6 14-14 14H994c-8 0-14-6-14-14z" opacity=".7"/>
+          <path d="M600 420c0-18 16-30 34-28 8-16 26-24 44-18 14-18 46-16 56 6 22-2 36 12 34 30 0 6-4 10-10 10H610c-6 0-10-4-10-10z" opacity=".55"/>
+        </g>
+      </svg>
+      <svg class="hero__city" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" focusable="false">
+        <!-- 西区らしい水辺の街並み（高層の住まい・橋・丸い屋根を単純にした切り絵。特定の建物ではない） -->
+        <path class="hero__city-far" data-par="6" d="M0 300V170h40v-34h34v34h26V96h48v74h20v-48h40v48h30v-30h38v30h24V64h52v106h22v-44h34v44h30v-26c34-42 98-42 132 0v26h22V100h44v70h26v-14h38v14h34V72h48v98h22v-36h38v36h32v-46h46v46h26V48h56v122h22v-26h34v26h38v-58h48v58h28v-34h42v34h20v130z"/>
+        <path class="hero__city-mid" data-par="12" d="M0 300V214h58v-30h40v30h38v-64h54v64h32v-24h44v24h24v-12c66-50 160-50 226 0v12h28v-46h50v46h44v-34h42v34h38v-72h58v72h34v-28h48v28h38v-52h46v52h34v-20h42v20h38v-66h54v66h36v-30h46v30h38v86z"/>
+        <path class="hero__river" d="M0 262c120-16 240 16 360 0s240-16 360 0 240 16 360 0 240-16 360 0v38H0z"/>
+        <path class="hero__river-line" d="M60 280h90M420 284h70M760 278h120M1120 284h80" />
+      </svg>
+    </div>
+    <div class="hero__band" aria-hidden="true"></div>
+    <div class="hero__photo">
+      <img src="/assets/top/img/hero-person.webp" srcset="/assets/top/img/hero-person-sm.webp 640w, /assets/top/img/hero-person.webp 1200w" sizes="(min-width: 900px) 52vw, 140vw" width="1200" height="1500" alt="スーツ姿の児玉ゆうき" fetchpriority="high" decoding="async" data-photo="hero">
+    </div>
+    <div class="hero__shade" aria-hidden="true"></div>
+    <div class="hero__body">
+      <p class="hero__catch"><span class="hero__col">使う政治から、</span><span class="hero__col hero__col--accent">生み出す政治へ</span></p>
+      <div class="hero__id">
+        <p class="hero__lead"><span>一時のにぎわいより、</span><span>次の世代に残るものへ。</span><br><span>大阪市存続派として、</span><span>大阪市の力で西区を伸ばします。</span></p>
+        <h1 class="hero__name" id="hero-name"><span class="hero__area">大阪市西区で活動する</span><span class="hero__fullname">児玉ゆうき</span></h1>
+        <p class="hero__endorse" data-slot="endorsement" hidden></p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -240,13 +260,14 @@
   </div>
 </section>
 
-<!-- ========== 暮らしの気になる（すりガラスの言葉） ========== -->
+<!-- ========== 暮らしの気になる（すりガラスの泡） ========== -->
 <section class="words sec" id="words" aria-labelledby="words-h">
   <span class="edge" aria-hidden="true"></span>
   <div class="wrap words__head">
     <h2 class="h2" id="words-h">暮らしの気になる</h2>
     <p class="lead">言葉を押すと、児玉ゆうきの考えが開きます。</p>
   </div>
+  <div class="pond__tools" data-pond-tools role="group" aria-label="言葉のまとまり" hidden></div>
   <div class="pond" data-pond>
     <div class="pond__bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="pond__items" data-pond-items role="list" aria-label="暮らしの気になる言葉"></div>
@@ -275,29 +296,38 @@
   <span class="edge" aria-hidden="true"></span>
   <div class="wrap">
     <h2 class="h2 profile__h2" id="profile-h">プロフィール</h2>
-    <div class="pcard">
-      <figure class="pcard__photo">
-        <img src="/assets/top/img/profile.webp" srcset="/assets/top/img/profile-sm.webp 480w, /assets/top/img/profile.webp 900w" sizes="160px" width="900" height="1125" alt="児玉ゆうきの顔写真" loading="lazy" decoding="async" data-photo="profile">
-      </figure>
-      <div class="pcard__id">
-        <p class="pcard__name">児玉ゆうき<span>（児玉 有生）</span></p>
-        <p class="pcard__role">株式会社KDM 代表取締役</p>
-        <p class="pcard__msg">大阪市西区で活動しています。</p>
+    <div class="pcard" data-pcard>
+      <div class="pcard__band" aria-hidden="true"></div>
+      <div class="pcard__front" data-pcard-face="front">
+        <figure class="pcard__photo">
+          <img src="/assets/top/img/profile.webp" srcset="/assets/top/img/profile-sm.webp 480w, /assets/top/img/profile.webp 900w" sizes="160px" width="900" height="1125" alt="児玉ゆうきの顔写真" loading="lazy" decoding="async" data-photo="profile">
+        </figure>
+        <div class="pcard__id">
+          <p class="pcard__kana" aria-hidden="true">こだま ゆうき</p>
+          <p class="pcard__name">児玉ゆうき<span>（児玉 有生）</span></p>
+          <p class="pcard__role">株式会社KDM 代表取締役</p>
+          <p class="pcard__msg">大阪市西区で活動しています。</p>
+        </div>
+        <button class="pcard__flip" type="button" data-pcard-flip><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 0 1 13.7-5.6M20 12a8 8 0 0 1-13.7 5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18.5 2.5v4.2h-4.2M5.5 21.5v-4.2h4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>経歴を見る</button>
       </div>
-      <dl class="pcard__facts">
-        <div><dt>生まれ</dt><dd>1998年6月27日</dd></div>
-        <div><dt>資格</dt><dd>第二種電気工事士</dd></div>
-        <div><dt>空手</dt><dd><span class="nw">大阪府警の</span><span class="nw">青年向け道場で黒帯</span></dd></div>
-      </dl>
-      <details class="career">
-        <summary class="career__sum">経歴を見る</summary>
-        <ol class="career__list">
-          <li><time datetime="2018-03">2018年</time>南大阪高等職業技術専門校 情報通信科を修了（在学中に第二種電気工事士）</li>
-          <li><time datetime="2018-04">2018年</time>日新ネットワークス株式会社で、中央監視設備の新設と保守を担当（〜2020年）</li>
-          <li><time datetime="2021">2021年</time>Webの個人事業を始める</li>
-          <li><time datetime="2025-04">2025年</time>株式会社KDMを設立し、代表取締役に。動画とホームページの制作</li>
-        </ol>
-      </details>
+      <div class="pcard__back" data-pcard-face="back">
+        <p class="pcard__back-h">経歴</p>
+        <dl class="pcard__facts">
+          <div><dt>生まれ</dt><dd>1998年6月27日</dd></div>
+          <div><dt>資格</dt><dd>第二種電気工事士</dd></div>
+          <div><dt>空手</dt><dd><span class="nw">大阪府警の</span><span class="nw">青年向け道場で黒帯</span></dd></div>
+        </dl>
+        <details class="career" data-career>
+          <summary class="career__sum">経歴を見る</summary>
+          <ol class="career__list">
+            <li><time datetime="2018-03">2018年</time>南大阪高等職業技術専門校 情報通信科を修了（在学中に第二種電気工事士）</li>
+            <li><time datetime="2018-04">2018年</time>日新ネットワークス株式会社で、中央監視設備の新設と保守を担当<span class="nw">（〜2020年）</span></li>
+            <li><time datetime="2021">2021年</time>Webの個人事業を始める</li>
+            <li><time datetime="2025-04">2025年</time>株式会社KDMを設立し、代表取締役に。動画とホームページの制作</li>
+          </ol>
+        </details>
+        <button class="pcard__flip" type="button" data-pcard-flip><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 0 1 13.7-5.6M20 12a8 8 0 0 1-13.7 5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18.5 2.5v4.2h-4.2M5.5 21.5v-4.2h4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>表に戻る</button>
+      </div>
     </div>
   </div>
 </section>

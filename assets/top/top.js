@@ -68,35 +68,54 @@
     el.classList.add('wb');
   }
   window.KODAMA_PHRASE = phrase;
-  $$('.lead, .snap figcaption, .flow__step > span, .pillar__msg, .pcard__msg, .pcard__facts dd, .career__list li, .sns__note, .nishiku__hint, .site-foot__desc, .site-foot__src li').forEach(phrase);
+  $$('.lead, .hero__lead, .snap figcaption, .flow__step > span, .pillar__msg, .pcard__msg, .pcard__facts dd, .career__list li, .sns__note, .nishiku__hint, .site-foot__desc, .site-foot__src li').forEach(phrase);
 
   /* ---------- 推薦の表示枠 ---------- */
   var endorse = $('[data-slot="endorsement"]');
   if (endorse && SETTINGS.endorsement) { endorse.textContent = SETTINGS.endorsement; endorse.hidden = false; }
 
-  /* ---------- ヘッダー：ヒーローを過ぎたら白地に ---------- */
+  /* ---------- ヘッダー：ヒーローの上ではメニューの現在地を消す ---------- */
   var head = $('[data-head]');
   var gnavEl = $('#gnav');
   var hero = $('.hero');
   if (head && hero && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {
-      head.classList.toggle('is-solid', !es[0].isIntersecting);
       if (es[0].intersectionRatio > .5 && gnavEl) $$('a', gnavEl).forEach(function (x) { x.removeAttribute('aria-current'); });
     }, { rootMargin: '-72px 0px 0px 0px', threshold: [0, .5] }).observe(hero);
   }
 
-  /* ---------- メニュー（スマホ） ---------- */
+  /* ---------- ヒーロー：PC ではマウスに合わせて街並みが少し動く ---------- */
+  if (hero && !reduce && mq('(hover: hover) and (pointer: fine)')) {
+    var pars = $$('[data-par]', hero), pr = 0;
+    hero.addEventListener('pointermove', function (e) {
+      if (pr) return;
+      pr = requestAnimationFrame(function () {
+        pr = 0;
+        var r = hero.getBoundingClientRect(), dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5;
+        pars.forEach(function (el) { var k = +el.getAttribute('data-par'); el.style.transform = 'translate(' + (-dx * k).toFixed(1) + 'px,' + (-dy * k * .4).toFixed(1) + 'px)'; });
+      });
+    });
+    hero.addEventListener('pointerleave', function () { pars.forEach(function (el) { el.style.transform = ''; }); });
+  }
+
+  /* ---------- メニュー（スマホ：画面の真ん中に出す） ---------- */
   var menuBtn = $('[data-menu]');
   var gnav = $('#gnav');
   function setMenu(open) {
     menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     gnav.classList.toggle('is-open', open);
     head.classList.toggle('is-menu', open);
+    doc.classList.toggle('is-menu-open', open);
     $('.sr', menuBtn).textContent = open ? 'メニューを閉じる' : 'メニューを開く';
+    if (open) { var f = $('a', gnav); if (f) f.focus({ preventScroll: true }); }
   }
   if (menuBtn && gnav) {
     menuBtn.addEventListener('click', function () { setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'); });
     $$('a', gnav).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    var mClose = $('[data-menu-close]', gnav);
+    if (mClose) mClose.addEventListener('click', function () { setMenu(false); menuBtn.focus(); });
+    // 板の外（ぼかした背景）を押しても閉じる
+    gnav.addEventListener('click', function (e) { if (e.target === gnav) { setMenu(false); menuBtn.focus(); } });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') { setMenu(false); menuBtn.focus(); }
     });
@@ -157,7 +176,7 @@
     var data = JSON.parse($('#atlas-data').textContent);
     var stage = $('[data-atlas-stage]', atlas);
     var pop = $('[data-atlas-pop]', atlas);
-    var current = null, lastBtn = null;
+    var current = null, lastBtn = null, popT = 0;
     var byId = {};
     data.forEach(function (d) { byId[d.id] = d; });
     function shapesOf(id) { return $$('.m-area[data-area="' + id + '"], [data-tiles="' + id + '"]', stage); }
@@ -181,19 +200,24 @@
     }
     function select(id, btn) {
       current = id;
-      $$('.m-area, [data-tiles]', stage).forEach(function (s) { s.classList.toggle('is-on', !!id && (s.getAttribute('data-area') === id || s.getAttribute('data-tiles') === id)); });
+      $$('.m-area, [data-tiles], .m-bld', stage).forEach(function (s) { s.classList.toggle('is-on', !!id && (s.getAttribute('data-area') === id || s.getAttribute('data-tiles') === id || s.getAttribute('data-bld') === id)); });
       $$('[data-area-btn]', stage).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-area-btn') === id ? 'true' : 'false'); });
       atlas.classList.toggle('has-on', !!id);
-      if (!id) { pop.hidden = true; return; }
+      if (!id) { clearTimeout(popT); pop.hidden = true; return; }
       var d = byId[id];
       $('[data-pop-name]', pop).textContent = d.name;
       $('[data-pop-towns]', pop).textContent = d.towns.join('・');
       var pt = $('[data-pop-text]', pop); pt.classList.remove('wb'); setText(pt, d.text); phrase(pt);
       $('[data-pop-st]', pop).textContent = '最寄り駅：' + d.st;
-      pop.hidden = false;
-      // 動きを毎回出す
-      pop.style.animation = 'none'; void pop.offsetWidth; pop.style.animation = '';
-      place(d);
+      clearTimeout(popT);
+      var show = function () {
+        pop.hidden = false;
+        // 動きを毎回出す
+        pop.style.animation = 'none'; void pop.offsetWidth; pop.style.animation = '';
+        place(d);
+      };
+      // 案3：建物が起き上がるのを見せてから、説明の窓を出す
+      if (doc.getAttribute('data-map') === '3' && !reduce && $('.m-bld[data-bld="' + id + '"]', stage)) { pop.hidden = true; popT = setTimeout(show, 650); } else show();
       lastBtn = btn || $('[data-area-btn="' + id + '"]', stage);
     }
     atlasClose = function () { if (current) { select(null); if (lastBtn) lastBtn.focus({ preventScroll: true }); } };
@@ -211,6 +235,63 @@
     document.addEventListener('click', function (e) { if (current && !pop.contains(e.target)) select(null); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') atlasClose(); });
     window.addEventListener('resize', function () { if (current) place(byId[current]); });
+
+    /* 小さな建物（案2・案3）。東は高層の住まいと商業地、西はものづくりの企業と商店街（本文の説明に合わせた形だけ） */
+    var NS = 'http://www.w3.org/2000/svg';
+    var SHAPES = {
+      tower: '<rect class="b-wall" x="-8" y="-44" width="16" height="44" rx="2"/><path class="b-win" d="M-3.5 -37v3M3.5 -37v3M-3.5 -28v3M3.5 -28v3M-3.5 -19v3M3.5 -19v3M-3.5 -10v3M3.5 -10v3"/>',
+      tower2: '<rect class="b-wall2" x="-7" y="-32" width="14" height="32" rx="2"/><path class="b-win" d="M-2.5 -25v3M2.5 -25v3M-2.5 -16v3M2.5 -16v3"/>',
+      factory: '<path class="b-wall" d="M-14 0V-14L-6 -21V-14L2 -21V-14L10 -21V0Z"/><rect class="b-roof" x="11" y="-30" width="6" height="30" rx="1"/>',
+      shop: '<rect class="b-wall2" x="-10" y="-15" width="20" height="15" rx="1.5"/><path class="b-roof" d="M-12 -15h24l-2.5 -7h-19z"/>',
+      tree: '<circle class="b-tree" cx="0" cy="-15" r="9"/><rect class="b-trunk" x="-1.5" y="-7" width="3" height="7" rx="1"/>'
+    };
+    // 置き場所（地図の座標。各地域の、名前の札と重ならない空いた所）
+    var SETS = {
+      utsubo: { at: [427, 195], list: ['tower', 'tower2', 'tower'] },
+      honden: { at: [318, 240], list: ['factory', 'shop', 'tower2'] },
+      kujo: { at: [164, 370], list: ['factory', 'shop', 'factory'] },
+      horie: { at: [534, 436], list: ['shop', 'tower2'] }
+    };
+    var ORDER = ['utsubo', 'honden', 'shinmachi', 'kujo', 'horie'];
+    var svgEl = $('.atlas__svg', stage);
+    $$('.m-area', stage).forEach(function (s) { s.style.setProperty('--i', ORDER.indexOf(s.getAttribute('data-area'))); });
+    $$('.m-side path', stage).forEach(function (s) { s.style.setProperty('--i', ORDER.indexOf(s.getAttribute('data-side'))); });
+    function buildTown() {
+      var old = $('.m-blds', svgEl); if (old) old.parentNode.removeChild(old);
+      var v = doc.getAttribute('data-map');
+      if (v !== '2' && v !== '3') return;
+      var all = document.createElementNS(NS, 'g'); all.setAttribute('class', 'm-blds');
+      Object.keys(SETS).forEach(function (id) {
+        var list = SETS[id].list, step = 23, x0 = SETS[id].at[0], base = SETS[id].at[1];
+        if (!list.length) return;
+        var g = document.createElementNS(NS, 'g');
+        g.setAttribute('class', 'm-bld'); g.setAttribute('data-bld', id);
+        g.style.setProperty('--i', ORDER.indexOf(id));
+        if (current === id) g.classList.add('is-on');
+        var html = '<g class="b-lift">';
+        list.forEach(function (t, i) { html += '<g transform="translate(' + (x0 + i * step).toFixed(1) + ' ' + base.toFixed(1) + ')"><g class="b-pop" style="--k:' + i + '">' + SHAPES[t] + '</g></g>'; });
+        g.innerHTML = html + '</g>';
+        all.appendChild(g);
+      });
+      svgEl.appendChild(all);
+    }
+    // 最初に見えたとき（案2・案3）：地域が順に降りてきて、建物が立つ
+    var introDone = false;
+    function intro() {
+      var v = doc.getAttribute('data-map');
+      if (reduce || (v !== '2' && v !== '3')) return;
+      atlas.classList.remove('is-intro'); void atlas.offsetWidth; atlas.classList.add('is-intro');
+      setTimeout(function () { atlas.classList.remove('is-intro'); }, 2200);
+    }
+    if ('IntersectionObserver' in window) {
+      var aio = new IntersectionObserver(function (es) { if (es[0].isIntersecting && !introDone) { introDone = true; intro(); aio.disconnect(); } }, { threshold: .35 });
+      aio.observe(stage);
+    }
+    var tT;
+    window.addEventListener('resize', function () { clearTimeout(tT); tT = setTimeout(buildTown, 200); });
+    buildTown();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildTown);
+    window.KODAMA_MAP = function () { buildTown(); intro(); };
   }
 
   /* ---------- 暮らしの気になる ---------- */
@@ -228,6 +309,15 @@
     var src = $('[data-src-words]'); if (src) src.hidden = false;
   }
 
+  // 言葉のまとまり（words.js の pillar の番号から。柱が無いものは「そのほか」）
+  var GROUPS = [
+    { id: 'kosodate', label: '子育て' },
+    { id: 'chusho', label: '中小企業' },
+    { id: 'osakashi', label: '大阪市存続' },
+    { id: 'other', label: 'その他' }
+  ];
+  function groupOf(w) { var n = (w.pillar || '').charAt(0); return n === '1' ? 'kosodate' : n === '2' ? 'chusho' : n === '3' ? 'osakashi' : 'other'; }
+
   function renderWords() {
     stopWords();
     if (!pond || !shown.length) return;
@@ -235,20 +325,24 @@
     var box = $('[data-pond-items]', pond);
     var card = $('[data-pond-card]', pond);
     var veil = $('[data-pond-veil]', pond);
+    var tools = $('[data-pond-tools]');
     var pc = mq('(min-width: 900px)');
     var k = pc ? 1.32 : 1;
     var openItem = null, running = true, visible = true, raf = 0;
     box.textContent = '';
+    if (tools) { tools.textContent = ''; tools.hidden = true; }
+    pond.removeAttribute('data-focus');
     pond.classList.remove('is-still');
     closeCard(true);
 
     function fs(w) { return ({ l: 17, m: 15, s: 14 })[w.size] * k; }
-    function makeItem(w, cls, dup) {
+    function makeItem(w, cls) {
       var b = document.createElement('button');
-      b.type = 'button'; b.className = 'w-item gl ' + cls; b.textContent = w.word;
+      b.type = 'button'; b.className = 'w-item gl ' + cls;
+      var t = document.createElement('span'); t.className = 'w-item__t'; t.textContent = w.word; b.appendChild(t);
       b.setAttribute('role', 'listitem');
-      if (dup) { b.setAttribute('aria-hidden', 'true'); b.tabIndex = -1; }
-      else { b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-haspopup', 'dialog'); }
+      b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-haspopup', 'dialog');
+      b.setAttribute('data-g', groupOf(w));
       b._w = w;
       return b;
     }
@@ -260,149 +354,218 @@
       var pl = w.pillar ? w.pillar.replace(/^\d\s*/, '') : '';
       $('[data-pond-pillar]', card).textContent = pl ? '3つの柱：' + pl : '';
       $('[data-pond-badge]', card).hidden = !!w.approved;
+      card.setAttribute('data-g', groupOf(w));
       card.hidden = false; veil.hidden = false;
       card.style.animation = 'none'; void card.offsetWidth; card.style.animation = '';
+      if (morph && !reduce && card.animate) {
+        // 案2：押した泡が、そのまま大きくなって考えの窓になる（iPhone のアプリを開くときの動き）
+        card.style.animation = 'none';
+        var br = el.getBoundingClientRect(), cr = card.getBoundingClientRect();
+        var dx = (br.left + br.width / 2) - (cr.left + cr.width / 2), dy = (br.top + br.height / 2) - (cr.top + cr.height / 2);
+        var sc = br.width / cr.width;
+        card.animate([
+          { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sc + ',' + (br.height / cr.height) + ')', borderRadius: '999px', opacity: .55 },
+          { transform: 'none', borderRadius: '28px', opacity: 1 }
+        ], { duration: 520, easing: 'cubic-bezier(.2,.9,.22,1.06)' });
+        el.classList.add('is-gone');
+      }
       pond.classList.add('is-still');
       $('[data-pond-close]', card).focus({ preventScroll: true });
       if (onOpen) onOpen(el);
     }
     function closeCard(silent) {
       if (!card) return;
-      card.hidden = true; veil.hidden = true;
-      if (openItem) { openItem.setAttribute('aria-expanded', 'false'); if (!silent) openItem.focus({ preventScroll: true }); }
+      var item = openItem;
+      var done = function () {
+        card.hidden = true; veil.hidden = true;
+        if (item) { item.classList.remove('is-gone'); item.setAttribute('aria-expanded', 'false'); if (!silent) item.focus({ preventScroll: true }); }
+      };
+      if (!silent && morph && item && !reduce && card.animate && !card.hidden) {
+        var br = item.getBoundingClientRect(), cr = card.getBoundingClientRect();
+        var dx = (br.left + br.width / 2) - (cr.left + cr.width / 2), dy = (br.top + br.height / 2) - (cr.top + cr.height / 2);
+        var an = card.animate([
+          { transform: 'none', borderRadius: '28px', opacity: 1 },
+          { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + (br.width / cr.width) + ',' + (br.height / cr.height) + ')', borderRadius: '999px', opacity: .2 }
+        ], { duration: 320, easing: 'cubic-bezier(.4,0,.6,1)' });
+        veil.hidden = true;
+        an.onfinish = done;
+      } else done();
       openItem = null;
-      if (!hoverHold) pond.classList.remove('is-still');
+      pond.classList.remove('is-still');
       if (onClose) onClose();
     }
-    var onOpen = null, onClose = null, hoverHold = false;
+    var onOpen = null, onClose = null;
+    var morph = variant === '2';
     $('[data-pond-close]', card).onclick = function () { closeCard(); };
     veil.onclick = function () { closeCard(); };
     pond.onkeydown = function (e) { if (e.key === 'Escape' && openItem) closeCard(); };
 
     var W = pond.clientWidth, H = pond.clientHeight;
 
-    if (variant === '1') {
-      /* 案1 泡：真ん中に集まって漂う。指で動かせる。押すと大きくなる */
-      var bs = shown.map(function (w, i) {
-        var f = fs(w);
-        var base = ({ l: 108, m: 92, s: 82 })[w.size] * k;
-        var r0 = Math.max(base, w.word.length * f + 30) / 2;
-        var el = makeItem(w, 'w-bubble');
-        el.style.setProperty('--d', (r0 * 2) + 'px'); el.style.setProperty('--fs', f + 'px');
-        box.appendChild(el);
-        var a = i / shown.length * Math.PI * 2;
-        return { el: el, w: w, r0: r0, r: r0, rt: r0, x: W / 2 + Math.cos(a) * W * .3, y: H / 2 + Math.sin(a) * H * .3, vx: 0, vy: 0, i: i };
+    /* 泡（3案とも）：真ん中に集まって漂う。指で動かせる。押すと大きくなる */
+    var bs = shown.map(function (w, i) {
+      var f = fs(w);
+      var base = ({ l: 108, m: 92, s: 82 })[w.size] * k;
+      var r0 = Math.max(base, w.word.length * f + 30) / 2;
+      var el = makeItem(w, 'w-bubble');
+      el.style.setProperty('--d', (r0 * 2) + 'px'); el.style.setProperty('--fs', f + 'px');
+      el.style.setProperty('--i', i);
+      box.appendChild(el);
+      var a = i / shown.length * Math.PI * 2;
+      return { el: el, w: w, g: groupOf(w), r0: r0, r: r0, rt: r0, x: W / 2 + Math.cos(a) * W * .3, y: H / 2 + Math.sin(a) * H * .3, vx: 0, vy: 0, i: i, tx: null, ty: null, a: a };
+    });
+    var drag = null, focus = null;
+    function step(t) {
+      var cx = W / 2, cy = H / 2;
+      bs.forEach(function (b) {
+        b.r += (b.rt - b.r) * .18;
+        if (b === (drag && drag.b)) return;
+        var gx = b.tx == null ? cx : b.tx, gy = b.ty == null ? cy : b.ty, pull = b.tx == null ? 1 : 2.4;
+        var fx = (gx - b.x) * .0011 * pull + Math.sin(t * .0006 + b.i * 1.7) * .14;
+        var fy = (gy - b.y) * .0014 * pull + Math.cos(t * .00052 + b.i * 2.3) * .14;
+        b.vx = (b.vx + fx) * .9; b.vy = (b.vy + fy) * .9;
+        b.x += b.vx; b.y += b.vy;
       });
-      var drag = null, t0 = 0;
-      function step(t) {
-        var cx = W / 2, cy = H / 2;
-        bs.forEach(function (b) {
-          b.r += (b.rt - b.r) * .18;
-          if (b === (drag && drag.b)) return;
-          var fx = (cx - b.x) * .0011 + Math.sin(t * .0006 + b.i * 1.7) * .14;
-          var fy = (cy - b.y) * .0014 + Math.cos(t * .00052 + b.i * 2.3) * .14;
-          b.vx = (b.vx + fx) * .9; b.vy = (b.vy + fy) * .9;
-          b.x += b.vx; b.y += b.vy;
-        });
-        for (var it = 0; it < 3; it++) {
-          for (var i = 0; i < bs.length; i++) for (var j = i + 1; j < bs.length; j++) {
-            var p = bs[i], q = bs[j], dx = q.x - p.x, dy = q.y - p.y, d = Math.sqrt(dx * dx + dy * dy) || .01, m = p.r + q.r + 5;
-            if (d < m) {
-              var o = (m - d), nx = dx / d, ny = dy / d;
-              var pi = drag && drag.b === p ? 0 : (drag && drag.b === q ? 1 : .5);
-              p.x -= nx * o * pi; p.y -= ny * o * pi; q.x += nx * o * (1 - pi); q.y += ny * o * (1 - pi);
-            }
+      for (var it = 0; it < 3; it++) {
+        for (var i = 0; i < bs.length; i++) for (var j = i + 1; j < bs.length; j++) {
+          var p = bs[i], q = bs[j], dx = q.x - p.x, dy = q.y - p.y, d = Math.sqrt(dx * dx + dy * dy) || .01, m = p.r + q.r + 5;
+          if (d < m) {
+            var o = (m - d), nx = dx / d, ny = dy / d;
+            var pi = drag && drag.b === p ? 0 : (drag && drag.b === q ? 1 : .5);
+            p.x -= nx * o * pi; p.y -= ny * o * pi; q.x += nx * o * (1 - pi); q.y += ny * o * (1 - pi);
           }
         }
-        bs.forEach(function (b) {
-          b.x = Math.max(b.r + 4, Math.min(W - b.r - 4, b.x));
-          b.y = Math.max(b.r + 4, Math.min(H - b.r - 4, b.y));
-        });
       }
-      function draw() { bs.forEach(function (b) { b.el.style.transform = 'translate(' + (b.x - b.r0).toFixed(1) + 'px,' + (b.y - b.r0).toFixed(1) + 'px) scale(' + (b.r / b.r0).toFixed(3) + ')'; }); }
-      function loop(t) { if (!running || !visible) { raf = 0; return; } step(t); draw(); raf = requestAnimationFrame(loop); }
-      function kick() { if (!raf && running && visible && !reduce) raf = requestAnimationFrame(loop); }
-      for (var n = 0; n < 260; n++) step(n * 16);
-      draw();
       bs.forEach(function (b) {
-        b.el.addEventListener('pointerdown', function (e) {
-          if (reduce) return;
-          drag = { b: b, sx: e.clientX, sy: e.clientY, ox: b.x - e.clientX, oy: b.y - e.clientY, moved: 0 };
-          if (!openItem) b.rt = b.r0 * 1.1;
-          t0 = Date.now(); b.el.setPointerCapture(e.pointerId); kick();
-        });
-        b.el.addEventListener('pointermove', function (e) {
-          if (!drag || drag.b !== b) return;
-          drag.moved = Math.max(drag.moved, Math.abs(e.clientX - drag.sx) + Math.abs(e.clientY - drag.sy));
-          var nx = e.clientX + drag.ox, ny = e.clientY + drag.oy;
-          b.vx = (nx - b.x) * .4; b.vy = (ny - b.y) * .4; b.x = nx; b.y = ny;
-        });
-        function end() {
-          if (!drag || drag.b !== b) return;
-          var tap = drag.moved < 8; drag = null;
-          if (tap) { b.rt = b.r0 * 1.3; kick(); setTimeout(function () { openCard(b.w, b.el); }, 260); }
-          else if (!openItem) b.rt = b.r0;
-        }
-        b.el.addEventListener('pointerup', end);
-        b.el.addEventListener('pointercancel', function () { drag = null; if (!openItem) b.rt = b.r0; });
-        // キーボードと「動きを減らす」設定では、押したらそのまま開く
-        b.el.addEventListener('click', function (e) { if (e.detail === 0 || reduce) openCard(b.w, b.el); });
+        b.x = Math.max(b.r + 4, Math.min(W - b.r - 4, b.x));
+        b.y = Math.max(b.r + 4, Math.min(H - b.r - 4, b.y));
       });
-      onOpen = function (el) { bs.forEach(function (b) { b.rt = b.el === el ? b.r0 * 1.3 : b.r0; b.el.classList.toggle('is-sel', b.el === el); }); kick(); };
-      onClose = function () { bs.forEach(function (b) { b.rt = b.r0; b.el.classList.remove('is-sel'); }); kick(); };
-      var io = new IntersectionObserver(function (es) { visible = es[0].isIntersecting; kick(); });
-      io.observe(pond);
-      var onResize = function () { W = pond.clientWidth; H = pond.clientHeight; kick(); };
-      window.addEventListener('resize', onResize);
-      kick();
-      stopWords = function () { running = false; cancelAnimationFrame(raf); raf = 0; io.disconnect(); window.removeEventListener('resize', onResize); };
-    } else if (variant === '2') {
-      /* 案2 夜の川に浮かぶ：1回目の漂う動きを生かす */
-      shown.forEach(function (w, i) {
-        var el = makeItem(w, 'w-tag');
-        var pos = pc ? w.pc : w.sp;
-        el.style.setProperty('--x', pos[0] + '%'); el.style.setProperty('--y', (pos[1] * .86 + 7) + '%');
-        el.style.setProperty('--h', (({ l: 54, m: 48, s: 44 })[w.size] * (pc ? 1.1 : 1)) + 'px');
-        el.style.setProperty('--fs', fs(w) + 'px');
-        el.style.setProperty('--r', (w.r || 0) + 'deg');
-        el.style.setProperty('--t', (6 + (i * 1.37) % 4) + 's'); el.style.setProperty('--dl', (-i * .9) + 's');
-        el.addEventListener('click', function () { openCard(w, el); });
-        box.appendChild(el);
-      });
-      var io2 = new IntersectionObserver(function (es) { pond.classList.toggle('is-still', !es[0].isIntersecting || !!openItem); });
-      io2.observe(pond);
-      stopWords = function () { io2.disconnect(); };
-    } else {
-      /* 案3 流れ：3本の流れに乗って左右にゆっくり流れる */
-      var lanes = [[], [], []];
-      shown.forEach(function (w, i) { lanes[i % 3].push(w); });
-      lanes.forEach(function (ws, li) {
-        var lane = document.createElement('div');
-        lane.className = 'w-lane' + (li === 1 ? ' is-rev' : '');
-        var h = (pc ? 60 : 52);
-        lane.style.setProperty('--h', h + 'px');
-        lane.style.top = 'calc(' + [24, 52, 80][li] + '% - ' + h / 2 + 'px)';
-        lane.style.setProperty('--t', [44, 36, 52][li] + 's');
-        var copies = reduce ? 1 : (pc ? 4 : 2);
-        for (var c = 0; c < copies; c++) ws.forEach(function (w) {
-          var el = makeItem(w, '', c > 0);
-          el.style.setProperty('--fs', fs(w) + 'px');
-          el.addEventListener('click', function () { openCard(w, el); });
-          lane.appendChild(el);
-        });
-        box.appendChild(lane);
-      });
-      var hold = function (on) { hoverHold = on; pond.classList.toggle('is-still', on || !!openItem); };
-      pond.onpointerenter = function (e) { if (e.pointerType === 'mouse') hold(true); };
-      pond.onpointerleave = function (e) { if (e.pointerType === 'mouse') hold(false); };
-      pond.onpointerdown = function (e) { if (e.pointerType !== 'mouse') hold(true); };
-      pond.onpointerup = function (e) { if (e.pointerType !== 'mouse') setTimeout(function () { hold(false); }, 1200); };
-      var io3 = new IntersectionObserver(function (es) { if (!es[0].isIntersecting) pond.classList.add('is-still'); else if (!openItem && !hoverHold) pond.classList.remove('is-still'); });
-      io3.observe(pond);
-      stopWords = function () { io3.disconnect(); pond.onpointerenter = pond.onpointerleave = pond.onpointerdown = pond.onpointerup = null; hoverHold = false; };
     }
+    function draw() { bs.forEach(function (b) { b.el.style.transform = 'translate(' + (b.x - b.r0).toFixed(1) + 'px,' + (b.y - b.r0).toFixed(1) + 'px) scale(' + (b.r / b.r0).toFixed(3) + ')'; }); }
+    var settle = 0;
+    function loop(t) {
+      if (!running || !visible) { raf = 0; return; }
+      step(t); draw();
+      // 動きを減らす設定：まとまりを選び直したときだけ、落ち着くまで動かして止める
+      if (reduce && ++settle > 90) { raf = 0; return; }
+      raf = requestAnimationFrame(loop);
+    }
+    function kick() { if (!raf && running && visible) { settle = 0; raf = requestAnimationFrame(loop); } }
+    for (var n = 0; n < 260; n++) step(n * 16);
+    draw();
+    bs.forEach(function (b) {
+      b.el.addEventListener('pointerdown', function (e) {
+        if (reduce) return;
+        drag = { b: b, sx: e.clientX, sy: e.clientY, ox: b.x - e.clientX, oy: b.y - e.clientY, moved: 0 };
+        if (!openItem) b.rt = b.r0 * 1.1 * (b.dim ? .86 : 1);
+        b.el.setPointerCapture(e.pointerId); kick();
+      });
+      b.el.addEventListener('pointermove', function (e) {
+        if (!drag || drag.b !== b) return;
+        drag.moved = Math.max(drag.moved, Math.abs(e.clientX - drag.sx) + Math.abs(e.clientY - drag.sy));
+        var nx = e.clientX + drag.ox, ny = e.clientY + drag.oy;
+        b.vx = (nx - b.x) * .4; b.vy = (ny - b.y) * .4; b.x = nx; b.y = ny;
+      });
+      function end() {
+        if (!drag || drag.b !== b) return;
+        var tap = drag.moved < 8; drag = null;
+        if (tap) { b.rt = b.r0 * 1.3; kick(); setTimeout(function () { openCard(b.w, b.el); }, morph ? 160 : 260); }
+        else if (!openItem) b.rt = b.r0 * (b.dim ? .86 : 1);
+      }
+      b.el.addEventListener('pointerup', end);
+      b.el.addEventListener('pointercancel', function () { drag = null; if (!openItem) b.rt = b.r0 * (b.dim ? .86 : 1); });
+      // キーボードと「動きを減らす」設定では、押したらそのまま開く
+      b.el.addEventListener('click', function (e) { if (e.detail === 0 || reduce) openCard(b.w, b.el); });
+    });
+    function rest(b) { return b.r0 * (b.dim ? .86 : (b.hot ? 1.12 : 1)); }
+    onOpen = function (el) { bs.forEach(function (b) { b.rt = b.el === el ? b.r0 * 1.3 : rest(b); b.el.classList.toggle('is-sel', b.el === el); }); kick(); };
+    onClose = function () { bs.forEach(function (b) { b.rt = rest(b); b.el.classList.remove('is-sel'); }); kick(); };
+
+    /* 案2・案3：まとまりの色の見本／案3はまとまりを選ぶ（iPhone の切り替えボタンの形） */
+    if (tools && variant !== '1') {
+      tools.hidden = false;
+      tools.setAttribute('data-kind', variant === '3' ? 'seg' : 'legend');
+      var list = (variant === '3' ? [{ id: '', label: 'すべて' }] : []).concat(GROUPS.filter(function (g) { return bs.some(function (b) { return b.g === g.id; }); }));
+      list.forEach(function (g) {
+        var el = document.createElement(variant === '3' ? 'button' : 'span');
+        el.className = 'pond__chip';
+        if (g.id) el.setAttribute('data-g', g.id);
+        el.innerHTML = (g.id ? '<i aria-hidden="true"></i>' : '') + g.label;
+        if (variant === '3') {
+          el.type = 'button';
+          el.setAttribute('aria-pressed', g.id ? 'false' : 'true');
+          el.addEventListener('click', function () { setFocus(g.id || null); });
+        }
+        tools.appendChild(el);
+      });
+    }
+    function setFocus(id) {
+      if (openItem) closeCard(true);
+      focus = id;
+      if (id) pond.setAttribute('data-focus', id); else pond.removeAttribute('data-focus');
+      $$('.pond__chip', tools).forEach(function (c) { c.setAttribute('aria-pressed', (c.getAttribute('data-g') || null) === id ? 'true' : 'false'); });
+      var others = bs.filter(function (b) { return id && b.g !== id; });
+      bs.forEach(function (b) {
+        b.hot = !!id && b.g === id; b.dim = !!id && b.g !== id;
+        b.el.classList.toggle('is-dim', b.dim);
+        b.el.tabIndex = b.dim ? -1 : 0;
+        if (b.dim) {
+          // 選ばれなかった言葉は、外側の輪へよける
+          var a = others.indexOf(b) / others.length * Math.PI * 2 - Math.PI / 2;
+          b.tx = W / 2 + Math.cos(a) * (W / 2 - 34); b.ty = H / 2 + Math.sin(a) * (H / 2 - 34);
+        } else { b.tx = null; b.ty = null; }
+        b.rt = rest(b);
+      });
+      kick();
+    }
+
+    var io = new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (!reduce) kick(); });
+    io.observe(pond);
+    var onResize = function () { W = pond.clientWidth; H = pond.clientHeight; if (focus) setFocus(focus); kick(); };
+    window.addEventListener('resize', onResize);
+    if (!reduce) kick();
+    stopWords = function () { running = false; cancelAnimationFrame(raf); raf = 0; io.disconnect(); window.removeEventListener('resize', onResize); };
   }
   renderWords();
+
+  /* ---------- プロフィール（案3：名刺をめくる） ---------- */
+  var pcard = $('[data-pcard]');
+  // 案3：見えている面の高さに合わせる（裏の長さで表の下が空かないように）
+  function fitCard() {
+    if (!pcard) return;
+    if (doc.getAttribute('data-profile') !== '3') { pcard.style.height = ''; return; }
+    var face = $('[data-pcard-face="' + (pcard.classList.contains('is-flipped') ? 'back' : 'front') + '"]', pcard);
+    pcard.style.height = face.offsetHeight + 'px';
+  }
+  window.addEventListener('resize', function () { fitCard(); });
+  function setProfile() {
+    if (!pcard) return;
+    var v3 = doc.getAttribute('data-profile') === '3';
+    var career = $('[data-career]', pcard);
+    pcard.classList.remove('is-flipped');
+    if (career) career.open = v3;
+    $$('[data-pcard-face]', pcard).forEach(function (f) {
+      var hide = v3 && f.getAttribute('data-pcard-face') === 'back';
+      f.inert = hide; if (hide) f.setAttribute('aria-hidden', 'true'); else f.removeAttribute('aria-hidden');
+    });
+    fitCard();
+  }
+  if (pcard) {
+    $$('[data-pcard-flip]', pcard).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var on = !pcard.classList.contains('is-flipped');
+        pcard.classList.toggle('is-flipped', on);
+        $$('[data-pcard-face]', pcard).forEach(function (f) {
+          var hide = (f.getAttribute('data-pcard-face') === 'back') !== on;
+          f.inert = hide; if (hide) f.setAttribute('aria-hidden', 'true'); else f.removeAttribute('aria-hidden');
+        });
+        fitCard();
+        var to = $('[data-pcard-face="' + (on ? 'back' : 'front') + '"] [data-pcard-flip]', pcard);
+        if (to) setTimeout(function () { to.focus({ preventScroll: true }); }, reduce ? 0 : 400);
+      });
+    });
+    setProfile();
+  }
 
   /* ---------- 新着記事（記事が入ると表示） ---------- */
   var news = $('[data-news]');
@@ -454,8 +617,17 @@
     if (pending) $('[data-sns-note]').hidden = false;
   }
 
+  /* ---------- 境目の案2：奥の街並みをスクロールに合わせてゆっくり動かす ---------- */
+  if (!reduce) {
+    var parT = 0;
+    window.addEventListener('scroll', function () {
+      if (parT || doc.getAttribute('data-edge') !== '2') return;
+      parT = requestAnimationFrame(function () { parT = 0; doc.style.setProperty('--par', (window.scrollY * .08).toFixed(1)); });
+    }, { passive: true });
+  }
+
   /* ---------- 案の切り替え（確認用 URL の切り替えボタンから呼ぶ） ---------- */
-  window.KODAMA_VARIANT = function () { atlasClose(); renderWords(); };
+  window.KODAMA_VARIANT = function () { atlasClose(); renderWords(); setProfile(); if (window.KODAMA_MAP) window.KODAMA_MAP(); };
   var rT;
   window.addEventListener('resize', function () {
     clearTimeout(rT);
