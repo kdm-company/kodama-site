@@ -180,63 +180,31 @@
     }
   }
 
-  /* ---------- 3つの柱：横にすべる札。URL があれば「〜の政策を読む」が出る ----------
-     確認用 URL では、ページがまだ無くても出す（押しても移動しない） */
+  /* ---------- 3つの柱：横にすべる札。札そのものが政策のページへのリンク（押すのは1回だけ） ----------
+     URL がある柱は札全体がリンクになり、「〜の政策を読む」と矢印が出る。確認用 URL では、ページがまだ無くてもリンクの形で見せる（押しても移動しない）
+     PC はマウスを乗せると（CSS）、スマホは札が画面の中ほどに来ると、札が右へすべって一言が出る（開いたまま） */
   var pillarSoon = false;
-  $$('#pillars [data-pillar]').forEach(function (p) {
-    var url = SETTINGS.pillarUrls[p.getAttribute('data-pillar')];
-    var go = $('.pz-more', p); if (!go) return;
-    if (url) { go.href = url; go.hidden = false; }
-    else if (isPreview) { go.href = '#pillars'; go.hidden = false; pillarSoon = true; go.addEventListener('click', function (e) { e.preventDefault(); }); }
-  });
-  if (pillarSoon) $('[data-pillar-soon]').hidden = false;
-
-  // 札：押すと右へすべって下の一言が出る。もう一度押すと戻る。指で横に引いても開け閉めできる
   var sls = $$('.sl');
   sls.forEach(function (l) {
-    var f = $('.sl__front', l), back = $('.sl__back', l);
-    var set = function (on) {
-      l.classList.toggle('is-open', on); f.setAttribute('aria-expanded', String(on)); back.inert = !on;
-      $('.sl__cue', l).textContent = on ? '' : 'ひらく';
-    };
-    set(false);
-    var drag = null, moved = false;
-    f.addEventListener('pointerdown', function (e) {
-      if (reduce || e.button > 0) return;
-      drag = { x: e.clientX, y: e.clientY, w: l.offsetWidth - parseFloat(getComputedStyle(l).getPropertyValue('--peek') || 64), open: l.classList.contains('is-open'), on: false };
-      moved = false;
-    });
-    f.addEventListener('pointermove', function (e) {
-      if (!drag) return;
-      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-      if (!drag.on) {
-        if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) { if (Math.abs(dy) > 10) drag = null; return; }
-        drag.on = true; moved = true; l.classList.add('is-drag'); try { f.setPointerCapture(e.pointerId); } catch (err) {}
-      }
-      var x = Math.max(0, Math.min(drag.w, (drag.open ? drag.w : 0) + dx));
-      f.style.setProperty('--x', x + 'px');
-    });
-    var end = function (e) {
-      if (!drag) return;
-      var d = drag; drag = null;
-      if (!d.on) return;
-      var dx = e.clientX - d.x;
-      l.classList.remove('is-drag'); f.style.removeProperty('--x');
-      set(d.open ? dx > -d.w * .3 : dx > d.w * .25);
-    };
-    f.addEventListener('pointerup', end);
-    f.addEventListener('pointercancel', function () { if (drag && drag.on) { l.classList.remove('is-drag'); f.style.removeProperty('--x'); } drag = null; });
-    f.addEventListener('click', function () { if (moved) { moved = false; return; } set(!l.classList.contains('is-open')); });
+    var url = SETTINGS.pillarUrls[l.getAttribute('data-pillar')];
+    if (!url && !isPreview) return;
+    var box = $('.sl__link', l), a = document.createElement('a');
+    a.className = 'sl__link'; a.href = url || '#pillars';
+    a.setAttribute('aria-label', $('.sl__go', l).textContent + '（' + $('.sl__h', l).textContent + '）');
+    while (box.firstChild) a.appendChild(box.firstChild);
+    box.parentNode.replaceChild(a, box);
+    $('.sl__go', l).hidden = false; $('.sl__arrow', l).hidden = false;
+    if (!url) { pillarSoon = true; a.addEventListener('click', function (e) { e.preventDefault(); }); }
   });
-  // 見えたら1枚目が少しだけ右へずれて戻る（動かせると分かるように。1回だけ）
-  if (sls[0] && !reduce && 'IntersectionObserver' in window) {
-    var nio = new IntersectionObserver(function (es) {
-      if (!es[0].isIntersecting) return;
-      nio.disconnect();
-      setTimeout(function () { if (!sls[0].classList.contains('is-open')) { sls[0].classList.add('is-nudge'); setTimeout(function () { sls[0].classList.remove('is-nudge'); }, 1500); } }, 700);
-    }, { threshold: .9 });
-    nio.observe(sls[0]);
-  }
+  if (pillarSoon) $('[data-pillar-soon]').hidden = false;
+  var hoverPc = mq('(hover: hover) and (min-width: 900px)');
+  if (reduce && !hoverPc) sls.forEach(function (l) { l.classList.add('is-open'); });
+  else if (!hoverPc && 'IntersectionObserver' in window) {
+    var sio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-open'); sio.unobserve(e.target); } });
+    }, { rootMargin: '-30% 0px -30% 0px' });
+    sls.forEach(function (l) { sio.observe(l); });
+  } else if (!hoverPc) sls.forEach(function (l) { l.classList.add('is-open'); });
 
   /* ---------- 西区の地図 ---------- */
   var atlas = $('[data-atlas]');
