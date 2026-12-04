@@ -6,7 +6,7 @@
   var SETTINGS = {
     // 推薦などの表示。正式に決まるまでは空のまま（空なら何も出ない）
     endorsement: '',
-    // 柱ごとのページ。URL を入れると、その柱が押せるようになり「くわしく見る」が出る
+    // 柱ごとのページ（案：/policy/kosodate/・/policy/chusho/・/policy/osakashi/）。URL を入れると、その柱のカード全体が押せるようになり「〜を読む」と矢印が出る
     pillarUrls: { kosodate: '', chusho: '', osakashi: '' },
     // 地区ごとのページ。URL を入れると、地図の窓に「〇〇のページへ」が出る（案：/nishiku/horie/ など）
     areaUrls: { utsubo: '', shinmachi: '', horie: '', kujo: '', honden: '' },
@@ -70,7 +70,7 @@
     el.classList.add('wb');
   }
   window.KODAMA_PHRASE = phrase;
-  $$('.lead, .credo__lead, .vision__why, .flow__step > span, .pillar__msg, .pcard__msg, .pcard__sum, .career__list li, .sns__note, .nishiku__hint, .site-foot__desc, .site-foot__src li').forEach(phrase);
+  $$('.lead, .vision__why, .flow__step > span, .pillar__msg, .pcard__msg, .pcard__sum, .career__list li, .sns__note, .nishiku__hint, .site-foot__desc, .site-foot__src li').forEach(phrase);
 
   /* ---------- 推薦の表示枠 ---------- */
   var endorse = $('[data-slot="endorsement"]');
@@ -180,17 +180,21 @@
     }
   }
 
-  /* ---------- 3つの柱：ページができたら押せるようにする ---------- */
+  /* ---------- 3つの柱：政策のページへの入口。URL があればカード全体が押せる ----------
+     確認用 URL では、ページがまだ無くても押せる形で見せる（押しても移動しない） */
+  var pillarSoon = false;
   $$('[data-pillar]').forEach(function (p) {
     var url = SETTINGS.pillarUrls[p.getAttribute('data-pillar')];
-    if (!url) return;
+    if (!url && !isPreview) return;
     var h = $('.pillar__h', p);
-    var a = document.createElement('a'); a.className = 'pillar__link'; a.href = url;
+    var a = document.createElement('a'); a.className = 'pillar__link'; a.href = url || '#pillars';
+    if (!url) { pillarSoon = true; a.addEventListener('click', function (e) { e.preventDefault(); }); }
     while (h.firstChild) a.appendChild(h.firstChild);
     h.appendChild(a);
-    $('.pillar__more', p).hidden = false;
+    $('.pillar__go', p).hidden = false;
     p.classList.add('is-link');
   });
+  if (pillarSoon) $('[data-pillar-soon]').hidden = false;
 
   /* ---------- 西区の地図 ---------- */
   var atlas = $('[data-atlas]');
@@ -356,20 +360,21 @@
     pond.classList.remove('is-still');
     closeCard(true);
 
-    function fs(w) { return ({ l: 17, m: 15, s: 14 })[w.size] * k; }
-    function makeItem(w, cls) {
+    // 言葉の長さと大きさの目安（l・m・s）から泡の大きさを決める。2行の言葉は「\n」で折る
+    function fs(w) { return (pc ? { l: 16.5, m: 14.5, s: 13.5 } : { l: 15.5, m: 14, s: 13 })[w.size] * k; }
+    function makeItem(w) {
       var b = document.createElement('button');
-      b.type = 'button'; b.className = 'w-item gl ' + cls;
-      var t = document.createElement('span'); t.className = 'w-item__t'; t.textContent = w.word; b.appendChild(t);
+      b.type = 'button'; b.className = 'w-bubble';
+      var t = document.createElement('span'); t.className = 'w-bubble__t'; t.textContent = w.word; b.appendChild(t);
       b.setAttribute('role', 'listitem');
       b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-haspopup', 'dialog');
-      b._w = w;
+      b.setAttribute('aria-label', w.word.replace(/\n/g, ''));
       return b;
     }
     function openCard(w, el) {
       if (openItem) openItem.setAttribute('aria-expanded', 'false');
       openItem = el; el.setAttribute('aria-expanded', 'true');
-      $('[data-pond-word]', card).textContent = w.word;
+      $('[data-pond-word]', card).textContent = w.word.replace(/\n/g, '');
       var tx = $('[data-pond-text]', card); tx.classList.remove('wb'); setText(tx, w.text); phrase(tx);
       var pl = w.pillar ? w.pillar.replace(/^\d\s*/, '') : '';
       $('[data-pond-pillar]', card).textContent = pl ? '3つの柱：' + pl : '';
@@ -393,34 +398,53 @@
     veil.onclick = function () { closeCard(); };
     pond.onkeydown = function (e) { if (e.key === 'Escape' && openItem) closeCard(); };
 
-    var W = pond.clientWidth, H = pond.clientHeight;
+    var W = pond.clientWidth, H;
+    // 決まった順に少しずつ違う値（泡ごとの大きさのゆらぎ・動きの速さ）
+    function rnd(i, n) { var x = Math.sin(i * 12.9898 + n * 78.233) * 43758.5453; return x - Math.floor(x); }
 
-    /* 泡：真ん中に集まって漂う。指で動かせる。押すと大きくなる */
+    /* 泡：セクションの中に広く浮かび、それぞれゆっくりふくらんだり縮んだりする。指で動かせる。押すと大きくなる */
+    var area = 0;
     var bs = shown.map(function (w, i) {
-      var f = fs(w);
-      var base = ({ l: 108, m: 92, s: 82 })[w.size] * k;
-      var r0 = Math.max(base, w.word.length * f + 30) / 2;
-      var el = makeItem(w, 'w-bubble');
-      el.style.setProperty('--d', (r0 * 2) + 'px'); el.style.setProperty('--fs', f + 'px');
+      var f = fs(w), lines = w.word.split('\n'), len = Math.max.apply(null, lines.map(function (l) { return l.length; }));
+      var base = (pc ? { l: 104, m: 88, s: 76 } : { l: 94, m: 80, s: 70 })[w.size] * k * (0.94 + rnd(i, 1) * 0.14);
+      var d = Math.max(base, len * f + (pc ? 34 : 28) * k, lines.length > 1 ? lines.length * f * 1.32 + 44 * k : 0);
+      var r0 = d / 2;
+      area += Math.PI * (r0 + 4) * (r0 + 4);
+      var el = makeItem(w);
+      el.style.setProperty('--d', d.toFixed(1) + 'px'); el.style.setProperty('--fs', f.toFixed(1) + 'px');
       el.style.setProperty('--i', i);
+      el.style.setProperty('--h', Math.round(rnd(i, 2) * 360) + 'deg');
+      el.style.setProperty('--ft', (12 + rnd(i, 3) * 10).toFixed(1) + 's');
       box.appendChild(el);
-      var a = i / shown.length * Math.PI * 2;
-      return { el: el, w: w, r0: r0, r: r0, rt: r0, x: W / 2 + Math.cos(a) * W * .3, y: H / 2 + Math.sin(a) * H * .3, vx: 0, vy: 0, i: i };
+      return { el: el, w: w, r0: r0, r: r0, m: 1, mt: 1, x: 0, y: 0, vx: 0, vy: 0, i: i,
+        bw: .0007 + rnd(i, 4) * .0007, bp: rnd(i, 5) * 6.28, ww: .0011 + rnd(i, 6) * .0008, wp: rnd(i, 7) * 6.28 };
+    });
+    // 泡の数に合わせて高さを決める（ぎゅうぎゅうにも、すかすかにもならないように）
+    H = Math.round(Math.max(pc ? 560 : 620, Math.min(pc ? 820 : 1100, area / W / (pc ? .5 : .62))));
+    pond.style.setProperty('--ph', H + 'px');
+    // 最初は全体に散らして置く
+    var cols = Math.max(3, Math.round(Math.sqrt(bs.length * W / H))), rows = Math.ceil(bs.length / cols);
+    bs.forEach(function (b, i) {
+      b.x = (i % cols + .5 + (rnd(i, 8) - .5) * .6) * W / cols;
+      b.y = (Math.floor(i / cols) + .5 + (rnd(i, 9) - .5) * .6) * H / rows;
     });
     var drag = null;
     function step(t) {
       var cx = W / 2, cy = H / 2;
       bs.forEach(function (b) {
-        b.r += (b.rt - b.r) * .18;
+        b.m += (b.mt - b.m) * .16;
+        // ゆっくりふくらんだり縮んだり（6％ほど）
+        var br = reduce ? 1 : 1 + Math.sin(t * b.bw + b.bp) * .06;
+        b.r = b.r0 * b.m * br;
         if (b === (drag && drag.b)) return;
-        var fx = (cx - b.x) * .0011 + Math.sin(t * .0006 + b.i * 1.7) * .14;
-        var fy = (cy - b.y) * .0014 + Math.cos(t * .00052 + b.i * 2.3) * .14;
+        var fx = (cx - b.x) * .0005 + Math.sin(t * .0005 + b.i * 1.7) * .12;
+        var fy = (cy - b.y) * .0008 + Math.cos(t * .00043 + b.i * 2.3) * .12 - .015;
         b.vx = (b.vx + fx) * .9; b.vy = (b.vy + fy) * .9;
         b.x += b.vx; b.y += b.vy;
       });
       for (var it = 0; it < 3; it++) {
         for (var i = 0; i < bs.length; i++) for (var j = i + 1; j < bs.length; j++) {
-          var p = bs[i], q = bs[j], dx = q.x - p.x, dy = q.y - p.y, d = Math.sqrt(dx * dx + dy * dy) || .01, m = p.r + q.r + 5;
+          var p = bs[i], q = bs[j], dx = q.x - p.x, dy = q.y - p.y, d = Math.sqrt(dx * dx + dy * dy) || .01, m = p.r + q.r + 6;
           if (d < m) {
             var o = (m - d), nx = dx / d, ny = dy / d;
             var pi = drag && drag.b === p ? 0 : (drag && drag.b === q ? 1 : .5);
@@ -433,23 +457,29 @@
         b.y = Math.max(b.r + 4, Math.min(H - b.r - 4, b.y));
       });
     }
-    function draw() { bs.forEach(function (b) { b.el.style.transform = 'translate(' + (b.x - b.r0).toFixed(1) + 'px,' + (b.y - b.r0).toFixed(1) + 'px) scale(' + (b.r / b.r0).toFixed(3) + ')'; }); }
+    // 膜がやわらかくゆれる：縦横がわずかに入れ替わるようにのびる
+    function draw(t) {
+      bs.forEach(function (b) {
+        var s = b.r / b.r0, wv = reduce ? 0 : Math.sin(t * b.ww + b.wp) * .028;
+        b.el.style.transform = 'translate(' + (b.x - b.r0).toFixed(1) + 'px,' + (b.y - b.r0).toFixed(1) + 'px) scale(' + (s * (1 + wv)).toFixed(3) + ',' + (s * (1 - wv)).toFixed(3) + ')';
+      });
+    }
     var settle = 0;
     function loop(t) {
       if (!running || !visible) { raf = 0; return; }
-      step(t); draw();
+      step(t); draw(t);
       // 動きを減らす設定：落ち着くまで動かして止める
       if (reduce && ++settle > 90) { raf = 0; return; }
       raf = requestAnimationFrame(loop);
     }
     function kick() { if (!raf && running && visible) { settle = 0; raf = requestAnimationFrame(loop); } }
-    for (var n = 0; n < 260; n++) step(n * 16);
-    draw();
+    for (var n = 0; n < 320; n++) step(n * 16);
+    draw(0);
     bs.forEach(function (b) {
       b.el.addEventListener('pointerdown', function (e) {
         if (reduce) return;
         drag = { b: b, sx: e.clientX, sy: e.clientY, ox: b.x - e.clientX, oy: b.y - e.clientY, moved: 0 };
-        if (!openItem) b.rt = b.r0 * 1.1;
+        if (!openItem) b.mt = 1.1;
         b.el.setPointerCapture(e.pointerId); kick();
       });
       b.el.addEventListener('pointermove', function (e) {
@@ -461,24 +491,35 @@
       function end() {
         if (!drag || drag.b !== b) return;
         var tap = drag.moved < 8; drag = null;
-        if (tap) { b.rt = b.r0 * 1.3; kick(); setTimeout(function () { openCard(b.w, b.el); }, 260); }
-        else if (!openItem) b.rt = b.r0;
+        if (tap) { b.mt = 1.3; kick(); setTimeout(function () { openCard(b.w, b.el); }, 260); }
+        else if (!openItem) b.mt = 1;
       }
       b.el.addEventListener('pointerup', end);
-      b.el.addEventListener('pointercancel', function () { drag = null; if (!openItem) b.rt = b.r0; });
+      b.el.addEventListener('pointercancel', function () { drag = null; if (!openItem) b.mt = 1; });
       // キーボードと「動きを減らす」設定では、押したらそのまま開く
       b.el.addEventListener('click', function (e) { if (e.detail === 0 || reduce) openCard(b.w, b.el); });
     });
-    function rest(b) { return b.r0; }
-    onOpen = function (el) { bs.forEach(function (b) { b.rt = b.el === el ? b.r0 * 1.3 : rest(b); b.el.classList.toggle('is-sel', b.el === el); }); kick(); };
-    onClose = function () { bs.forEach(function (b) { b.rt = rest(b); b.el.classList.remove('is-sel'); }); kick(); };
+    onOpen = function (el) {
+      bs.forEach(function (b) {
+        b.mt = b.el === el ? 1.3 : 1; b.el.classList.toggle('is-sel', b.el === el);
+        // 窓は押した泡の高さに出す（泡の欄が縦に長いので、真ん中に出すと画面の外になることがある）
+        if (b.el === el) { var ch = card.offsetHeight, y = Math.max(ch / 2 + 12, Math.min(H - ch / 2 - 12, b.y)); card.style.top = y + 'px'; }
+      });
+      kick();
+      var cr = card.getBoundingClientRect(), top0 = (head ? head.offsetHeight : 64) + 10;
+      var dy = cr.top < top0 ? cr.top - top0 : (cr.bottom > window.innerHeight - 10 ? cr.bottom - window.innerHeight + 10 : 0);
+      if (dy) window.scrollBy({ top: dy, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    onClose = function () { bs.forEach(function (b) { b.mt = 1; b.el.classList.remove('is-sel'); }); kick(); };
 
     var io = new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (!reduce) kick(); });
     io.observe(pond);
-    var onResize = function () { W = pond.clientWidth; H = pond.clientHeight; kick(); };
+    // 幅が大きく変わったら（向きを変えたなど）、泡を置き直す
+    var w0 = W, rzT = 0;
+    var onResize = function () { clearTimeout(rzT); rzT = setTimeout(function () { if (Math.abs(pond.clientWidth - w0) > 40) renderWords(); else { W = pond.clientWidth; kick(); } }, 200); };
     window.addEventListener('resize', onResize);
     if (!reduce) kick();
-    stopWords = function () { running = false; cancelAnimationFrame(raf); raf = 0; io.disconnect(); window.removeEventListener('resize', onResize); };
+    stopWords = function () { running = false; cancelAnimationFrame(raf); raf = 0; io.disconnect(); clearTimeout(rzT); window.removeEventListener('resize', onResize); };
   }
   renderWords();
 
@@ -563,9 +604,8 @@
      中身：見出し・文・中身の順に1回だけ浮かび上がる。境目の街並み：見えたら1回だけ立ち上がり、奥の列はスクロールでわずかに横へ */
   if (!reduce && 'IntersectionObserver' in window) {
     var RV = [
-      ['#credo', '.credo__h, .credo__lead'],
       ['#message', '.letter__h, .letter__body .ln'],
-      ['#vision', '.vision__head > *, .flow__h, .flow__step'],
+      ['#vision', '.vision__head > *, .flow__step'],
       ['#pillars', '#pillars-h, .pillar'],
       ['#nishiku', '.nishiku__head > *'],
       ['#words', '.words__head > *'],
@@ -608,25 +648,14 @@
     moveFar();
   }
 
-  /* ---------- フッターの街並みの動き（2案。見えている間だけ動かす） ---------- */
+  /* ---------- フッターの街並み：左から右へゆっくり流れる（見えている間だけ動かす） ---------- */
   var footEdge = $('.site-foot > .edge');
   if (footEdge && !reduce && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (es) { footEdge.classList.toggle('is-run', es[0].isIntersecting); }).observe(footEdge);
-    // 案2：奥の列はスクロールでも少しずれる
-    var fT = 0;
-    var footPar = function () {
-      fT = 0;
-      if (doc.getAttribute('data-foot') !== '2') return;
-      var r = footEdge.getBoundingClientRect(), vh = window.innerHeight;
-      if (r.bottom < -80 || r.top > vh + 80) return;
-      footEdge.style.setProperty('--px', (Math.max(-1, Math.min(1, (r.top / vh) * 2 - 1)) * 40).toFixed(1));
-    };
-    window.addEventListener('scroll', function () { if (!fT) fT = requestAnimationFrame(footPar); }, { passive: true });
-    footPar();
   }
 
   /* ---------- 案の切り替え（確認用 URL の切り替えボタンから呼ぶ） ---------- */
-  window.KODAMA_VARIANT = function () { atlasClose(); setProfile(); Array.prototype.forEach.call(document.querySelectorAll('[data-rv]'), function (el) { el.classList.add('is-in'); }); };
+  window.KODAMA_VARIANT = function () { atlasClose(); Array.prototype.forEach.call(document.querySelectorAll('[data-rv]'), function (el) { el.classList.add('is-in'); }); };
   var rT;
   window.addEventListener('resize', function () {
     clearTimeout(rT);
