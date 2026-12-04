@@ -180,107 +180,53 @@
     }
   }
 
-  /* ---------- 3つの柱：政策のページへの入口（3案）。URL があれば「〜を読む」が出る ----------
+  /* ---------- 3つの柱：政策のページへの入口（3案。3つはいつも同じ大きさで並べる）。URL があれば「〜を読む」が出る ----------
      確認用 URL では、ページがまだ無くても出す（押しても移動しない） */
   var pillarSoon = false;
   $$('#pillars [data-pillar]').forEach(function (p) {
     var url = SETTINGS.pillarUrls[p.getAttribute('data-pillar')];
-    var go = $('.pz-go', p); if (!go) return;
+    var go = $('.pz-more', p); if (!go) return;
     if (url) { go.href = url; go.hidden = false; }
     else if (isPreview) { go.href = '#pillars'; go.hidden = false; pillarSoon = true; go.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); }); }
   });
   if (pillarSoon) $('[data-pillar-soon]').hidden = false;
 
-  // 案1：のびる帯。押した帯がのびて開き、ほかはたたまれる（PC はマウスを乗せても開く）
-  var acc = $('[data-acc]');
-  if (acc) {
-    var accP = $$('.acc__p', acc), accT = 0;
-    var accOpen = function (p) {
-      accP.forEach(function (q) {
-        var on = q === p;
-        q.classList.toggle('is-open', on);
-        $('.acc__tab', q).setAttribute('aria-expanded', String(on));
-        $('.acc__body', q).inert = !on;
-      });
+  // 案1：一枚の街の絵。押した柱（PC はマウスを乗せた柱）の絵が持ち上がり、ほかは淡くなる。もう一度押すと元に戻る
+  var pano = $('[data-pano]');
+  if (pano) {
+    var cols = $$('.pano__col', pano);
+    var panoOn = function (c) {
+      cols.forEach(function (x) { x.classList.toggle('is-on', x === c); });
+      pano.classList.toggle('has-on', !!c);
     };
-    accP.forEach(function (p) {
-      $('.acc__tab', p).addEventListener('click', function () { accOpen(p); });
-      p.addEventListener('mouseenter', function () {
-        if (!mq('(hover: hover) and (min-width: 900px)')) return;
-        clearTimeout(accT); accT = setTimeout(function () { accOpen(p); }, 140);
+    cols.forEach(function (c) {
+      var t = $('.pano__txt', c), seg = $('.pano__seg', c);
+      var tog = function (e) { if (e && e.target.closest('.pz-more')) return; panoOn(c.classList.contains('is-on') ? null : c); };
+      t.addEventListener('click', tog); seg.addEventListener('click', tog);
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); } });
+      [t, seg].forEach(function (el) {
+        el.addEventListener('mouseenter', function () { if (mq('(hover: hover)')) panoOn(c); });
       });
-      p.addEventListener('mouseleave', function () { clearTimeout(accT); });
     });
-    accOpen(accP[0]);
+    pano.addEventListener('mouseleave', function () { if (mq('(hover: hover)')) panoOn(null); });
   }
 
-  // 案2：カードの束。いちばん上を押すか横にすべらせると、上のカードが脇へ抜けて束の下へ回る
-  var deck = $('[data-deck]');
-  if (deck) {
-    var order = $$('.deck__c', deck), pills = $$('[data-deck-to]'), deckBusy = false;
-    var deckLay = function () {
-      order.forEach(function (c, i) { c.style.setProperty('--i', i); c.setAttribute('data-i', i); c.inert = i !== 0; });
-      pills.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-deck-to') === order[0].getAttribute('data-pillar'))); });
-    };
-    var deckNext = function () {
-      if (deckBusy) return;
-      var f = order[0];
-      order.push(order.shift()); deckLay();
-      if (reduce) return;
-      deckBusy = true; f.classList.add('is-out');
-      setTimeout(function () { f.classList.remove('is-out'); deckBusy = false; }, 640);
-    };
-    pills.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var k = b.getAttribute('data-deck-to'), i = order.findIndex(function (c) { return c.getAttribute('data-pillar') === k; });
-        if (i === 1) deckNext();
-        else if (i === 2 && !deckBusy) { order.unshift(order.pop()); deckLay(); }
-      });
-    });
-    var sx = null, swiped = false;
-    deck.addEventListener('pointerdown', function (e) { sx = e.clientX; swiped = false; });
-    deck.addEventListener('pointermove', function (e) { if (sx !== null && Math.abs(e.clientX - sx) > 50 && !swiped) { swiped = true; deckNext(); } });
-    deck.addEventListener('pointerup', function () { sx = null; });
-    deck.addEventListener('pointercancel', function () { sx = null; });
-    deck.addEventListener('click', function (e) {
-      if (swiped) { swiped = false; return; }
-      if (e.target.closest('.pz-go')) return;
-      if (e.target.closest('.deck__c') === order[0]) deckNext();
-    });
-    deckLay();
-  }
+  // 案2：観音開きの扉。押すと扉が開く（開いたままにする。ほかの扉はそのまま）
+  $$('.door').forEach(function (d) {
+    var f = $('.door__front', d), inn = $('.door__in', d);
+    inn.inert = true;
+    f.addEventListener('click', function () { d.classList.add('is-open'); f.setAttribute('aria-expanded', 'true'); inn.inert = false; });
+  });
 
-  // 案3：丸窓が広がる。下の丸い窓を押すと、その丸がふくらんで柱のカードになる
-  var orb = $('[data-orb]');
-  if (orb) {
-    var stageO = $('.orb__stage', orb), orbP = $$('.orb__p', orb), orbB = $$('.orb__b', orb), orbCur = -1, orbT = 0;
-    var orbShow = function (i, anim) {
-      if (i === orbCur) return;
-      var p = orbP[i], prev = orbP[orbCur];
-      var sr = stageO.getBoundingClientRect(), br = $('.orb__c', orbB[i]).getBoundingClientRect();
-      p.style.setProperty('--cx', (br.left + br.width / 2 - sr.left).toFixed(1) + 'px');
-      p.style.setProperty('--cy', (br.top + br.height / 2 - sr.top).toFixed(1) + 'px');
-      p.style.setProperty('--r0', (br.width / 2).toFixed(1) + 'px');
-      orbB.forEach(function (b, j) { b.setAttribute('aria-selected', String(j === i)); b.tabIndex = j === i ? 0 : -1; });
-      orbP.forEach(function (q, j) { q.inert = j !== i; });
-      clearTimeout(orbT);
-      orbP.forEach(function (q) { q.classList.remove('is-prev', 'is-anim', 'is-enter'); });
-      if (!anim || reduce || !prev) { orbP.forEach(function (q) { q.classList.remove('is-on'); }); p.classList.add('is-on'); orbCur = i; return; }
-      prev.classList.remove('is-on'); prev.classList.add('is-prev');
-      p.classList.add('is-enter'); void p.offsetWidth;
-      p.classList.add('is-anim', 'is-on'); p.classList.remove('is-enter');
-      orbCur = i;
-      orbT = setTimeout(function () { prev.classList.remove('is-prev'); p.classList.remove('is-anim'); }, 900);
-    };
-    orbB.forEach(function (b, i) {
-      b.addEventListener('click', function () { orbShow(i, true); });
-      b.addEventListener('keydown', function (e) {
-        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
-        var n = (i + d + orbB.length) % orbB.length; orbShow(n, true); orbB[n].focus(); e.preventDefault();
-      });
+  // 案3：横にすべる札。押すと札が右へすべって下の一言が出る。もう一度押すと戻る
+  $$('.sl').forEach(function (l) {
+    var f = $('.sl__front', l), back = $('.sl__back', l);
+    back.inert = true;
+    f.addEventListener('click', function () {
+      var on = !l.classList.contains('is-open');
+      l.classList.toggle('is-open', on); f.setAttribute('aria-expanded', String(on)); back.inert = !on;
     });
-    orbShow(0, false);
-  }
+  });
 
   /* ---------- 西区の地図 ---------- */
   var atlas = $('[data-atlas]');
