@@ -8,6 +8,8 @@
     endorsement: '',
     // 柱ごとのページ。URL を入れると、その柱が押せるようになり「くわしく見る」が出る
     pillarUrls: { kosodate: '', chusho: '', osakashi: '' },
+    // 地区ごとのページ。URL を入れると、地図の窓に「〇〇のページへ」が出る（案：/nishiku/horie/ など）
+    areaUrls: { utsubo: '', shinmachi: '', horie: '', kujo: '', honden: '' },
     // SNS。url を入れると本物のリンクになる
     sns: [
       { id: 'instagram', name: 'Instagram', sub: '写真と動画', url: '' },
@@ -68,7 +70,7 @@
     el.classList.add('wb');
   }
   window.KODAMA_PHRASE = phrase;
-  $$('.lead, .hero__lead, .snap figcaption, .flow__step > span, .pillar__msg, .pcard__msg, .pcard__facts dd, .career__list li, .sns__note, .nishiku__hint, .site-foot__desc, .site-foot__src li').forEach(phrase);
+  $$('.lead, .credo__lead, .vision__why, .flow__step > span, .pillar__msg, .pcard__msg, .pcard__sum, .career__list li, .sns__note, .nishiku__hint, .site-foot__desc, .site-foot__src li').forEach(phrase);
 
   /* ---------- 推薦の表示枠 ---------- */
   var endorse = $('[data-slot="endorsement"]');
@@ -136,26 +138,47 @@
     Object.keys(links).forEach(function (id) { var s = document.getElementById(id); if (s) navIO.observe(s); });
   }
 
-  /* ---------- 人となり：横スワイプの点 ---------- */
-  $$('[data-reel]').forEach(function (reel) {
-    var track = $('[data-reel-track]', reel);
-    var items = $$('.reel__item', reel);
-    var dotsBox = $('[data-reel-dots]', reel);
-    var pad = function () { return parseFloat(getComputedStyle(track).paddingLeft) || 0; };
-    var dots = items.map(function (it, i) {
-      var b = document.createElement('button'); b.type = 'button'; b.tabIndex = -1;
-      b.setAttribute('aria-label', (i + 1) + '枚目');
-      b.addEventListener('click', function () { track.scrollTo({ left: it.offsetLeft - track.offsetLeft - pad(), behavior: reduce ? 'auto' : 'smooth' }); });
-      dotsBox.appendChild(b); return b;
-    });
-    function mark() {
-      var x = track.scrollLeft, best = 0, bd = 1e9;
-      items.forEach(function (it, i) { var d = Math.abs(it.offsetLeft - track.offsetLeft - pad() - x); if (d < bd) { bd = d; best = i; } });
-      dots.forEach(function (d, i) { d.setAttribute('aria-current', i === best ? 'true' : 'false'); });
+  /* ---------- 写真の流れ（取引先のロゴを流す見せ方を写真で）----------
+     左へゆっくり流れ続け、川に浮かぶように1枚ずつゆるく上下する。スクロールした分だけ少し速くなり、PC でマウスを乗せると遅くなる。
+     動きを減らす設定では止めて、指で横にずらせるだけにする */
+  var strip = $('[data-strip]');
+  if (strip) {
+    var track = $('[data-strip-track]', strip);
+    if (reduce) {
+      strip.classList.add('is-static'); strip.setAttribute('tabindex', '0');
+    } else {
+      // 途切れずに流れるように、同じ写真の並びをもう1組つなぐ（読み上げでは2回読まない）
+      $$('.strip__item', track).forEach(function (li) { var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); var im = $('img', c); if (im) im.loading = 'eager'; track.appendChild(c); });
+      var sItems = $$('.strip__item', track), sx = 0, sw = 0, sv = 0, slow = 0, sRaf = 0, sOn = false, sLast = 0, lastY = window.scrollY;
+      var measure = function () { sw = track.scrollWidth / 2; };
+      var sStep = function (t) {
+        sRaf = 0; if (!sOn) return;
+        var dt = Math.min(48, t - (sLast || t)); sLast = t;
+        var pc = mq('(min-width: 900px)');
+        var base = pc ? 34 : 26; // 1秒に進む px
+        sv *= .92; // スクロールで足した速さは少しずつ戻る
+        sx -= (base * (1 - slow * .7) + sv) * dt / 1000;
+        if (sw && sx <= -sw) sx += sw;
+        track.style.transform = 'translate3d(' + sx.toFixed(2) + 'px,0,0)';
+        var vw = window.innerWidth, amp = pc ? 14 : 9, off = track.getBoundingClientRect().left;
+        for (var i = 0; i < sItems.length; i++) {
+          var el = sItems[i], cx = off + el.offsetLeft + el.offsetWidth / 2;
+          if (cx < -400 || cx > vw + 400) continue;
+          var y = Math.sin(cx / vw * Math.PI * 1.6 + t / 2600) * amp;
+          el.firstElementChild.style.transform = 'translate3d(0,' + y.toFixed(2) + 'px,0)';
+        }
+        sRaf = requestAnimationFrame(sStep);
+      };
+      var sKick = function () { if (!sRaf && sOn) { sLast = 0; sRaf = requestAnimationFrame(sStep); } };
+      new IntersectionObserver(function (es) { sOn = es[0].isIntersecting; sKick(); }, { rootMargin: '80px 0px' }).observe(strip);
+      window.addEventListener('scroll', function () { var y = window.scrollY; sv = Math.min(160, sv + Math.abs(y - lastY) * .9); lastY = y; }, { passive: true });
+      strip.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') slow = 1; });
+      strip.addEventListener('pointerleave', function () { slow = 0; });
+      window.addEventListener('resize', measure);
+      $$('img', track).forEach(function (im) { if (!im.complete) im.addEventListener('load', measure); });
+      measure();
     }
-    track.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
-    mark();
-  });
+  }
 
   /* ---------- 3つの柱：ページができたら押せるようにする ---------- */
   $$('[data-pillar]').forEach(function (p) {
@@ -200,7 +223,7 @@
     }
     function select(id, btn) {
       current = id;
-      $$('.m-area, [data-tiles], .m-bld', stage).forEach(function (s) { s.classList.toggle('is-on', !!id && (s.getAttribute('data-area') === id || s.getAttribute('data-tiles') === id || s.getAttribute('data-bld') === id)); });
+      $$('.m-area, [data-tiles], .m-bld, .m-deco', stage).forEach(function (s) { s.classList.toggle('is-on', !!id && (s.getAttribute('data-area') === id || s.getAttribute('data-tiles') === id || s.getAttribute('data-bld') === id)); });
       $$('[data-area-btn]', stage).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-area-btn') === id ? 'true' : 'false'); });
       atlas.classList.toggle('has-on', !!id);
       if (!id) { clearTimeout(popT); pop.hidden = true; return; }
@@ -209,12 +232,26 @@
       $('[data-pop-towns]', pop).textContent = d.towns.join('・');
       var pt = $('[data-pop-text]', pop); pt.classList.remove('wb'); setText(pt, d.text); phrase(pt);
       $('[data-pop-st]', pop).textContent = '最寄り駅：' + d.st;
+      // その地区のページへ。URL が入っていれば押せる。確認用 URL だけ、まだ押せない形で見せる
+      var link = $('[data-pop-link]', pop), soon = $('[data-pop-soon]', pop), url = SETTINGS.areaUrls[id];
+      if (link) {
+        if (url) { link.href = url; link.classList.remove('is-soon'); link.removeAttribute('aria-disabled'); }
+        else { link.removeAttribute('href'); link.classList.add('is-soon'); link.setAttribute('aria-disabled', 'true'); }
+        $('[data-pop-link-t]', link).textContent = d.name + 'のページへ';
+        link.hidden = !url && !isPreview;
+        if (soon) soon.hidden = !!url || !isPreview;
+      }
       clearTimeout(popT);
       var show = function () {
         pop.hidden = false;
         // 動きを毎回出す
         pop.style.animation = 'none'; void pop.offsetWidth; pop.style.animation = '';
         place(d);
+        // 窓がヘッダーの下や画面の外に隠れるときは、その分だけ画面を送る
+        var sr = stage.getBoundingClientRect(), pt = sr.top + pop.offsetTop;
+        var pr = { top: pt, bottom: pt + pop.offsetHeight }, top0 = (head ? head.offsetHeight : 64) + 10;
+        var dy = pr.top < top0 ? pr.top - top0 : (pr.bottom > window.innerHeight - 10 ? Math.min(pr.bottom - window.innerHeight + 10, pr.top - top0) : 0);
+        if (dy) window.scrollBy({ top: dy, behavior: reduce ? 'auto' : 'smooth' });
       };
       // 建物が起き上がるのを見せてから、説明の窓を出す
       if (!reduce && $('.m-bld[data-bld="' + id + '"]', stage)) { pop.hidden = true; popT = setTimeout(show, 650); } else show();
@@ -447,24 +484,14 @@
 
   /* ---------- プロフィール（名刺をめくる） ---------- */
   var pcard = $('[data-pcard]');
-  // 見えている面の高さに合わせる（裏の長さで表の下が空かないように）
-  function fitCard() {
-    if (!pcard) return;
-    var face = $('[data-pcard-face="' + (pcard.classList.contains('is-flipped') ? 'back' : 'front') + '"]', pcard);
-    pcard.style.height = face.offsetHeight + 'px';
-  }
-  window.addEventListener('resize', function () { fitCard(); });
+  // 表と裏は同じ升に重ねて、高いほうの大きさにそろえる（CSS）。押しても長さは変わらない
   function setProfile() {
     if (!pcard) return;
-    var v3 = true;
-    var career = $('[data-career]', pcard);
     pcard.classList.remove('is-flipped');
-    if (career) career.open = v3;
     $$('[data-pcard-face]', pcard).forEach(function (f) {
-      var hide = v3 && f.getAttribute('data-pcard-face') === 'back';
+      var hide = f.getAttribute('data-pcard-face') === 'back';
       f.inert = hide; if (hide) f.setAttribute('aria-hidden', 'true'); else f.removeAttribute('aria-hidden');
     });
-    fitCard();
   }
   if (pcard) {
     $$('[data-pcard-flip]', pcard).forEach(function (b) {
@@ -475,7 +502,6 @@
           var hide = (f.getAttribute('data-pcard-face') === 'back') !== on;
           f.inert = hide; if (hide) f.setAttribute('aria-hidden', 'true'); else f.removeAttribute('aria-hidden');
         });
-        fitCard();
         var to = $('[data-pcard-face="' + (on ? 'back' : 'front') + '"] [data-pcard-flip]', pcard);
         if (to) setTimeout(function () { to.focus({ preventScroll: true }); }, reduce ? 0 : 400);
       });
@@ -537,8 +563,9 @@
      中身：見出し・文・中身の順に1回だけ浮かび上がる。境目の街並み：見えたら1回だけ立ち上がり、奥の列はスクロールでわずかに横へ */
   if (!reduce && 'IntersectionObserver' in window) {
     var RV = [
-      ['#about', '.about__head > *, .reel'],
-      ['#vision', '.vision__msg > *, .flow'],
+      ['#credo', '.credo__h, .credo__lead'],
+      ['#message', '.letter__h, .letter__body .ln'],
+      ['#vision', '.vision__head > *, .flow__h, .flow__step'],
       ['#pillars', '#pillars-h, .pillar'],
       ['#nishiku', '.nishiku__head > *'],
       ['#words', '.words__head > *'],
@@ -560,7 +587,7 @@
         list[i].style.setProperty('--rv', Math.min(n++, 6)); list[i].classList.add('is-in'); rvIO.unobserve(list[i]);
       }
     };
-    var edges = Array.prototype.slice.call(document.querySelectorAll('.vision > .edge, .nishiku > .edge, .site-foot > .edge'));
+    var edges = Array.prototype.slice.call(document.querySelectorAll('.vision > .edge, .nishiku > .edge'));
     doc.classList.add('rv-on');
     var rvIO = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (!e.isIntersecting) return; if (e.target.rvList) showUpTo(e.target); else { e.target.classList.add('is-in'); rvIO.unobserve(e.target); } });
@@ -581,8 +608,25 @@
     moveFar();
   }
 
+  /* ---------- フッターの街並みの動き（2案。見えている間だけ動かす） ---------- */
+  var footEdge = $('.site-foot > .edge');
+  if (footEdge && !reduce && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { footEdge.classList.toggle('is-run', es[0].isIntersecting); }).observe(footEdge);
+    // 案2：奥の列はスクロールでも少しずれる
+    var fT = 0;
+    var footPar = function () {
+      fT = 0;
+      if (doc.getAttribute('data-foot') !== '2') return;
+      var r = footEdge.getBoundingClientRect(), vh = window.innerHeight;
+      if (r.bottom < -80 || r.top > vh + 80) return;
+      footEdge.style.setProperty('--px', (Math.max(-1, Math.min(1, (r.top / vh) * 2 - 1)) * 40).toFixed(1));
+    };
+    window.addEventListener('scroll', function () { if (!fT) fT = requestAnimationFrame(footPar); }, { passive: true });
+    footPar();
+  }
+
   /* ---------- 案の切り替え（確認用 URL の切り替えボタンから呼ぶ） ---------- */
-  window.KODAMA_VARIANT = function () { atlasClose(); renderWords(); setProfile(); if (window.KODAMA_MAP) window.KODAMA_MAP(); };
+  window.KODAMA_VARIANT = function () { atlasClose(); setProfile(); Array.prototype.forEach.call(document.querySelectorAll('[data-rv]'), function (el) { el.classList.add('is-in'); }); };
   var rT;
   window.addEventListener('resize', function () {
     clearTimeout(rT);
