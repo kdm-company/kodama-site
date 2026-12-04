@@ -62,7 +62,7 @@
 .stat { position: relative; padding-top: 16px; }
 .stat::before { content: ""; position: absolute; left: 0; top: 0; width: 44px; height: 3px; border-radius: 3px; background: var(--accent, var(--marker)); }
 .stat__n { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 6px; color: var(--navy); line-height: 1.2; }
-.stat__n b { font-size: 40px; font-weight: 800; letter-spacing: .01em; font-feature-settings: "palt", "tnum"; }
+.stat__n b { font-size: 40px; font-weight: 800; letter-spacing: .01em; font-feature-settings: "palt", "tnum"; white-space: nowrap; }
 .stat__n span { font-size: 17px; font-weight: 700; }
 .stat__l { margin-top: 8px; font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.7; }
 .stat__src { margin-top: 6px; font-size: 12px; line-height: 1.7; color: var(--g2); }
@@ -72,9 +72,12 @@
   .stats { gap: 20px; }
   .stat { display: grid; grid-template-columns: 128px 1fr; column-gap: 14px; align-items: start; padding-top: 14px; }
   .stat__n { grid-row: 1 / span 2; }
-  .stat__n b { font-size: 34px; }
-  .stat__n span { font-size: 14px; }
+  .stat__n b { font-size: 32px; }
+  .stat__n span { font-size: 13px; }
   .stat__l { margin-top: 2px; font-size: 14px; }
+  /* 数字は途中で折らない。数字の列は数字の幅に合わせ、単位が長いときは数字の下へ */
+  .stat { grid-template-columns: 146px 1fr; }
+  .stat__n { flex-direction: column; align-items: flex-start; gap: 0; }
   .stat__src { margin-top: 2px; font-size: 11.5px; }
 }
 @media (min-width: 900px) {
