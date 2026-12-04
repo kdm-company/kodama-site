@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200"><rect width="400" height="200" fill="#E4E8F1"/>
+        <circle cx="74" cy="52" r="22" fill="#fff" opacity=".75"/>
+        <path fill="#C3CCE0" d="M0 200v-62h28v-40h36v40h18v-70h44v132zM232 200v-120h40v-26h30v26h18v-44h44v164z"/>
+        <path fill="#1B2B4B" opacity=".88" d="M120 160V70h44v90zM172 160V96h30v-22h34v86zM300 160V92h40v68zM346 160v-50h54v50z"/>
+        <g fill="#fff" opacity=".85"><rect x="130" y="80" width="8" height="10"/><rect x="146" y="80" width="8" height="10"/><rect x="130" y="98" width="8" height="10"/><rect x="146" y="98" width="8" height="10"/><rect x="130" y="116" width="8" height="10"/><rect x="146" y="116" width="8" height="10"/><rect x="212" y="84" width="8" height="10"/><rect x="212" y="102" width="8" height="10"/><rect x="312" y="102" width="8" height="10"/><rect x="326" y="102" width="8" height="10"/><rect x="312" y="120" width="8" height="10"/><rect x="326" y="120" width="8" height="10"/></g>
+        <path fill="#8EC3EA" d="M0 166c60-8 130 8 200 0s140-8 200 0v34H0z"/>
+        <path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8" d="M40 184h40M150 190h30M260 182h50"/>
+        <path fill="#1B2B4B" opacity=".92" d="M0 150h400v8H0zM44 158h10v20H44zM186 158h10v14h-10zM330 158h10v20h-10z"/>
+        <path fill="none" stroke="#1B2B4B" stroke-width="5" opacity=".92" d="M0 150c60-40 130-40 192 0c60-40 136-40 208 0"/><text x="392" y="16" text-anchor="end" font-family="sans-serif" font-size="9" font-weight="700" fill="#1B2B4B" opacity=".55">仮の絵（写真に差し替え）</text></svg>

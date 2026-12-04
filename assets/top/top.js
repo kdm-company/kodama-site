@@ -180,31 +180,40 @@
     }
   }
 
-  /* ---------- 3つの柱：横にすべる札。札そのものが政策のページへのリンク（押すのは1回だけ） ----------
-     URL がある柱は札全体がリンクになり、「〜の政策を読む」と矢印が出る。確認用 URL では、ページがまだ無くてもリンクの形で見せる（押しても移動しない）
-     PC はマウスを乗せると（CSS）、スマホは札が画面の中ほどに来ると、札が右へすべって一言が出る（開いたまま） */
+  /* ---------- 3つの柱：札そのものが政策のページへのリンク（押すのは1回だけ） ----------
+     URL がある柱は札全体がリンクになり、「〜の政策を読む」が出る。確認用 URL では、ページがまだ無くてもリンクの形で見せる（押しても移動しない）
+     背景の画像だけが、スクロールに合わせて札より少しゆっくり動く */
   var pillarSoon = false;
-  var sls = $$('.sl');
-  sls.forEach(function (l) {
+  var pbars = $$('.pbar');
+  pbars.forEach(function (l) {
     var url = SETTINGS.pillarUrls[l.getAttribute('data-pillar')];
     if (!url && !isPreview) return;
-    var box = $('.sl__link', l), a = document.createElement('a');
-    a.className = 'sl__link'; a.href = url || '#pillars';
-    a.setAttribute('aria-label', $('.sl__go', l).textContent + '（' + $('.sl__h', l).textContent + '）');
+    var box = $('.pbar__link', l), a = document.createElement('a');
+    a.className = 'pbar__link'; a.href = url || '#pillars';
+    var go = $('.pbar__go', l);
+    a.setAttribute('aria-label', go.textContent + '（' + $('.pillar__h', l).textContent + '）');
     while (box.firstChild) a.appendChild(box.firstChild);
     box.parentNode.replaceChild(a, box);
-    $('.sl__go', l).hidden = false; $('.sl__arrow', l).hidden = false;
+    go.hidden = false;
     if (!url) { pillarSoon = true; a.addEventListener('click', function (e) { e.preventDefault(); }); }
   });
   if (pillarSoon) $('[data-pillar-soon]').hidden = false;
-  var hoverPc = mq('(hover: hover) and (min-width: 900px)');
-  if (reduce && !hoverPc) sls.forEach(function (l) { l.classList.add('is-open'); });
-  else if (!hoverPc && 'IntersectionObserver' in window) {
-    var sio = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-open'); sio.unobserve(e.target); } });
-    }, { rootMargin: '-30% 0px -30% 0px' });
-    sls.forEach(function (l) { sio.observe(l); });
-  } else if (!hoverPc) sls.forEach(function (l) { l.classList.add('is-open'); });
+  if (pbars.length && !reduce) {
+    var pbT = 0;
+    var movePb = function () {
+      pbT = 0;
+      var vh = window.innerHeight;
+      pbars.forEach(function (l) {
+        var r = l.getBoundingClientRect(); if (r.bottom < -40 || r.top > vh + 40) return;
+        // 札の真ん中が画面の下にあるとき -1、上にあるとき 1
+        var k = Math.max(-1, Math.min(1, 1 - (r.top + r.height / 2) / vh * 2));
+        $('.pbar__bg', l).style.setProperty('--py', k.toFixed(3));
+      });
+    };
+    window.addEventListener('scroll', function () { if (!pbT) pbT = requestAnimationFrame(movePb); }, { passive: true });
+    window.addEventListener('resize', movePb);
+    movePb();
+  }
 
   /* ---------- 西区の地図 ---------- */
   var atlas = $('[data-atlas]');
@@ -616,7 +625,7 @@
     var RV = [
       ['#message', '.letter__h, .letter__body .ln'],
       ['#vision', '.vision__head > *, .flow__step'],
-      ['#pillars', '.pillars__head > *, .pz'],
+      ['#pillars', '.pillars__head > *, .pbar'],
       ['#nishiku', '.nishiku__head > *'],
       ['#words', '.words__head > *'],
       ['#news', '#news-h, .news__list'],
