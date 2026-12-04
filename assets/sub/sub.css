@@ -509,3 +509,17 @@ main .sec[id] { scroll-margin-top: var(--head); }
 .tr__l .fs__w { padding: 0 8px; font-size: 12px; min-width: 0; }
 .fs__w--kuni { background: #EEF0F4; color: var(--navy); box-shadow: inset 0 0 0 1.5px #8A94A8; }
 @media (min-width: 900px) { .tr { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 40px; } .tr__h { grid-row: 1 / span 2; } .tr__t { margin-top: 0; } }
+
+/* ===================== 12/05 本人：飾りだけの短い線・色の帯は AI っぽいのでやめる ===================== */
+.stat::before, .act__role::before, .gd-h2::before, .gd-toc__a::before, .roles__link::before, .roles__link::after { content: none !important; display: none !important; }
+.stat { padding-top: 0; }
+.act__role { gap: 0; }
+.sp-quote { padding-left: 0; border-left: 0; }
+.kw__i { padding-left: 0; border-left: 0; }
+.role li { padding-left: 1em; }
+.role li::before { width: 4px; height: 4px; border-radius: 50%; top: .85em; left: 3px; }
+.gd-h2 { padding-left: 0; }
+.gd-toc__a { padding-left: 16px; border-radius: 14px; }
+.gd-notice { border-left: 0; border-radius: 10px; }
+.desk { border: 1.5px solid #C9D2E0; border-radius: 14px; }
+.schools__g { border-top: 1px solid var(--line); }
