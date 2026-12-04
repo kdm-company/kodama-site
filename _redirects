@@ -3,4 +3,5 @@
 /vision.html /vision/ 301
 /history.html /profile/ 301
 /history /profile/ 301
+/history/ /profile/ 301
 # /gourmet と /gourmet.html は閉じる（ファイルを配信しないので 404）

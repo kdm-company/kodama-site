@@ -12,7 +12,7 @@
   --gutter: 20px; --sec: 64px; --max: 1120px;
   --head: 64px;
   --font: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
-  --display: "Zen Kaku Gothic New", var(--font);
+  --display: var(--name);   /* 12/05：ロゴも名前と同じ M PLUS 1p 800（書体を減らして速くする） */
   --mincho: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
   --name: "M PLUS 1p", "Hiragino Kaku Gothic StdN", "Hiragino Sans", "Yu Gothic", sans-serif;
   --ease-pop: cubic-bezier(.3, 1.5, .5, 1);
@@ -108,7 +108,7 @@ ul, ol { list-style: none; }
 .site-head__in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: calc(1280px + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); }
 .logo { display: flex; flex-direction: column; text-decoration: none; color: var(--navy); line-height: 1.15; }
 .logo__sub { font-size: 11.5px; font-weight: 700; letter-spacing: .14em; color: var(--g1); white-space: nowrap; }
-.logo__ja { font-family: var(--display); font-weight: 900; font-size: 25px; letter-spacing: .06em; white-space: nowrap; }
+.logo__ja { font-family: var(--display); font-weight: 800; font-size: 25px; letter-spacing: .06em; white-space: nowrap; }
 @media (min-width: 900px) { .logo__sub { font-size: 12px; } .logo__ja { font-size: 28px; } }
 .gnav__list { display: flex; gap: 4px; }
 .gnav a { display: block; padding: 10px 12px; text-decoration: none; font-size: 15px; font-weight: 700; white-space: nowrap; position: relative; }
@@ -233,11 +233,9 @@ html.no-glass .gnav__panel { background: #fff; }
 /* 幅の狭い PC：キャッチの終わりが顔にかからないよう、人物を少し右へ */
 @media (min-width: 900px) and (max-width: 1180px) { .hero__photo { left: 74%; } }
 
-/* 最初の1回だけ：キャッチと名前が順に出る */
+/* 12/05：キャッチと名前は待たずにすぐ出す（前は 0.3 秒・0.7 秒待ってから浮かび上がり、出きるまで2秒以上かかっていた）。人物だけ短く出る */
 @media (prefers-reduced-motion: no-preference) {
-  .hero__catch { animation: riseIn .9s .3s cubic-bezier(.2,.7,.2,1) both; }
-  .hero__name { animation: riseIn .9s .7s cubic-bezier(.2,.7,.2,1) both; }
-  .hero__photo img { animation: fadeIn 1s .1s both; }
+  .hero__photo img { animation: fadeIn .4s both; }
 }
 @keyframes riseIn { from { opacity: 0; transform: translateY(14px); } }
 
@@ -668,7 +666,7 @@ a.sns-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(27,4
 @keyframes footFlow { from { transform: translateX(0); } to { transform: translateX(var(--tw)); } }
 @media (prefers-reduced-motion: reduce) { .site-foot .edge::after { animation: none !important; } }
 .site-foot__top { display: grid; gap: 28px; }
-.site-foot__name { font-family: var(--display); font-weight: 900; font-size: 28px; letter-spacing: .08em; color: #fff; }
+.site-foot__name { font-family: var(--display); font-weight: 800; font-size: 28px; letter-spacing: .08em; color: #fff; }
 .site-foot__desc { margin-top: 6px; font-size: 14px; line-height: 1.8; color: rgba(255,255,255,.75); }
 .site-foot__nav ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
 .site-foot__nav a { display: flex; align-items: center; min-height: 44px; font-size: 14.5px; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.12); }
