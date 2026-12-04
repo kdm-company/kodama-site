@@ -180,53 +180,63 @@
     }
   }
 
-  /* ---------- 3つの柱：政策のページへの入口（3案。3つはいつも同じ大きさで並べる）。URL があれば「〜を読む」が出る ----------
+  /* ---------- 3つの柱：横にすべる札。URL があれば「〜の政策を読む」が出る ----------
      確認用 URL では、ページがまだ無くても出す（押しても移動しない） */
   var pillarSoon = false;
   $$('#pillars [data-pillar]').forEach(function (p) {
     var url = SETTINGS.pillarUrls[p.getAttribute('data-pillar')];
     var go = $('.pz-more', p); if (!go) return;
     if (url) { go.href = url; go.hidden = false; }
-    else if (isPreview) { go.href = '#pillars'; go.hidden = false; pillarSoon = true; go.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); }); }
+    else if (isPreview) { go.href = '#pillars'; go.hidden = false; pillarSoon = true; go.addEventListener('click', function (e) { e.preventDefault(); }); }
   });
   if (pillarSoon) $('[data-pillar-soon]').hidden = false;
 
-  // 案1：一枚の街の絵。押した柱（PC はマウスを乗せた柱）の絵が持ち上がり、ほかは淡くなる。もう一度押すと元に戻る
-  var pano = $('[data-pano]');
-  if (pano) {
-    var cols = $$('.pano__col', pano);
-    var panoOn = function (c) {
-      cols.forEach(function (x) { x.classList.toggle('is-on', x === c); });
-      pano.classList.toggle('has-on', !!c);
-    };
-    cols.forEach(function (c) {
-      var t = $('.pano__txt', c), seg = $('.pano__seg', c);
-      var tog = function (e) { if (e && e.target.closest('.pz-more')) return; panoOn(c.classList.contains('is-on') ? null : c); };
-      t.addEventListener('click', tog); seg.addEventListener('click', tog);
-      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); } });
-      [t, seg].forEach(function (el) {
-        el.addEventListener('mouseenter', function () { if (mq('(hover: hover)')) panoOn(c); });
-      });
-    });
-    pano.addEventListener('mouseleave', function () { if (mq('(hover: hover)')) panoOn(null); });
-  }
-
-  // 案2：観音開きの扉。押すと扉が開く（開いたままにする。ほかの扉はそのまま）
-  $$('.door').forEach(function (d) {
-    var f = $('.door__front', d), inn = $('.door__in', d);
-    inn.inert = true;
-    f.addEventListener('click', function () { d.classList.add('is-open'); f.setAttribute('aria-expanded', 'true'); inn.inert = false; });
-  });
-
-  // 案3：横にすべる札。押すと札が右へすべって下の一言が出る。もう一度押すと戻る
-  $$('.sl').forEach(function (l) {
+  // 札：押すと右へすべって下の一言が出る。もう一度押すと戻る。指で横に引いても開け閉めできる
+  var sls = $$('.sl');
+  sls.forEach(function (l) {
     var f = $('.sl__front', l), back = $('.sl__back', l);
-    back.inert = true;
-    f.addEventListener('click', function () {
-      var on = !l.classList.contains('is-open');
+    var set = function (on) {
       l.classList.toggle('is-open', on); f.setAttribute('aria-expanded', String(on)); back.inert = !on;
+      $('.sl__cue', l).textContent = on ? '' : 'ひらく';
+    };
+    set(false);
+    var drag = null, moved = false;
+    f.addEventListener('pointerdown', function (e) {
+      if (reduce || e.button > 0) return;
+      drag = { x: e.clientX, y: e.clientY, w: l.offsetWidth - parseFloat(getComputedStyle(l).getPropertyValue('--peek') || 64), open: l.classList.contains('is-open'), on: false };
+      moved = false;
     });
+    f.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.on) {
+        if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) { if (Math.abs(dy) > 10) drag = null; return; }
+        drag.on = true; moved = true; l.classList.add('is-drag'); try { f.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      var x = Math.max(0, Math.min(drag.w, (drag.open ? drag.w : 0) + dx));
+      f.style.setProperty('--x', x + 'px');
+    });
+    var end = function (e) {
+      if (!drag) return;
+      var d = drag; drag = null;
+      if (!d.on) return;
+      var dx = e.clientX - d.x;
+      l.classList.remove('is-drag'); f.style.removeProperty('--x');
+      set(d.open ? dx > -d.w * .3 : dx > d.w * .25);
+    };
+    f.addEventListener('pointerup', end);
+    f.addEventListener('pointercancel', function () { if (drag && drag.on) { l.classList.remove('is-drag'); f.style.removeProperty('--x'); } drag = null; });
+    f.addEventListener('click', function () { if (moved) { moved = false; return; } set(!l.classList.contains('is-open')); });
   });
+  // 見えたら1枚目が少しだけ右へずれて戻る（動かせると分かるように。1回だけ）
+  if (sls[0] && !reduce && 'IntersectionObserver' in window) {
+    var nio = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      nio.disconnect();
+      setTimeout(function () { if (!sls[0].classList.contains('is-open')) { sls[0].classList.add('is-nudge'); setTimeout(function () { sls[0].classList.remove('is-nudge'); }, 1500); } }, 700);
+    }, { threshold: .9 });
+    nio.observe(sls[0]);
+  }
 
   /* ---------- 西区の地図 ---------- */
   var atlas = $('[data-atlas]');
