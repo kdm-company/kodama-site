@@ -17,3 +17,10 @@ _preview
 assets/top/src
 *.py
 *.sh
+# 旧サイトのページと部品（2026-12-05。本番公開のときに配信から外す。_redirects で新しいページへ転送）
+profile.html
+vision.html
+history.html
+gourmet.html
+css
+images

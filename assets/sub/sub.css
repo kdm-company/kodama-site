@@ -301,3 +301,211 @@ main .sec[id] { scroll-margin-top: var(--head); }
 /* 町名：読みが付いても、町名と読みは途中で折らない */
 .facts .nw { white-space: nowrap; }
 @media (max-width: 899px) { .site-foot__group a { min-height: 34px; } .site-foot__pages { gap: 12px; } }
+
+/* ===================== 2026-12-05 新しいページ（政策のまとめ・このサイトについて・プライバシーポリシー・404） ===================== */
+/* 関係するページへのリンク（文字のリンク＋矢印。箱にしない） */
+.rel-links { margin: 26px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 28px; }
+.rel-links a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; font-weight: 700; color: var(--navy); text-decoration: underline; text-decoration-color: var(--accent, var(--marker)); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.rel-links a::after { content: ""; width: 7px; height: 7px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; rotate: 45deg; }
+/* 文書のページ：見出しと短い段落。PC は見出しを左、文を右に */
+.doc { display: grid; gap: 34px; }
+.doc__i + .doc__i { padding-top: 30px; border-top: 1px solid var(--line); }
+.doc__h { font-size: 19px; line-height: 1.55; font-weight: 700; color: var(--navy); letter-spacing: .04em; }
+.doc .sp-prose { margin-top: 10px; }
+.doc__note { margin-top: 10px; font-size: 14.5px; color: var(--g1); }
+.doc .srcs { margin-top: 12px; }
+.doc__date { font-size: 13px; color: var(--g2); }
+@media (min-width: 900px) {
+  .doc__i { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 48px; }
+  .doc__h { font-size: 21px; }
+  .doc .sp-prose { margin-top: 0; max-width: 40em; }
+  .doc__note { margin-top: 0; }
+}
+.sp-doc .wrap.sp-narrow, .sp-404 .wrap.sp-narrow { max-width: calc(var(--max) + var(--gutter) * 2); }
+
+/* ===================== 西区くらしの手引き（2026-12-05） =====================
+   本人の希望：冊子のような表紙と目次／章ごとの色（テーマカラーの範囲）／窓口は同じ形の枠／確認した日／公式ではない帯
+   12/05 決定：目次は2つの一覧を縦に並べる。つまみは位置へ飛ぶリンク（1回押し）。上に固定するのはつまみ1段だけ（ヘッダーは固定しない） */
+.is-guide .site-head { position: absolute; }
+/* つまみ：低め（40px）。下へスクロール中は隠し、上へ戻すと出る */
+.gd-tabs { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,.96); box-shadow: 0 1px 0 var(--line); transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+.gd-tabs.is-hide { transform: translateY(-100%); }
+.gd-tabs ol { display: flex; gap: 4px; margin: 0 auto; padding: 0 var(--gutter); max-width: calc(var(--max) + var(--gutter) * 2); list-style: none; overflow-x: auto; scrollbar-width: none; }
+.gd-tabs ol::-webkit-scrollbar { display: none; }
+.gd-tabs a { position: relative; display: flex; align-items: center; height: 40px; padding: 0 12px; font-size: 13.5px; font-weight: 700; color: var(--navy); text-decoration: none; white-space: nowrap; }
+.gd-tabs a::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--gc, var(--navy)); opacity: 0; transition: opacity .3s; }
+.gd-tabs a[aria-current="true"]::after { opacity: 1; }
+@media (min-width: 900px) { .gd-tabs a { height: 44px; padding: 0 16px; font-size: 14.5px; } .gd-tabs a::after { left: 16px; right: 16px; } }
+.is-guide main .sec[id] { scroll-margin-top: 44px; }
+
+/* 公式ではない、のお知らせ（帯。地の色はうすく、左に線） */
+.gd-notice { display: flex; gap: 12px; align-items: baseline; margin: 0 0 30px; padding: 12px 16px; border-left: 4px solid var(--gc, var(--navy-mid)); background: #F5F7FA; font-size: 14px; line-height: 1.75; color: var(--ink); border-radius: 0; }
+.gd-notice b { flex: none; font-size: 12.5px; letter-spacing: .1em; color: var(--navy); }
+
+/* 目次の表紙（冊子の形。頭の右に） */
+.gd-cover { position: absolute; right: var(--gutter); top: 48px; width: 92px; aspect-ratio: 3 / 4.2; border-radius: 4px 8px 8px 4px; background: #FBF7EC; box-shadow: 0 14px 30px -14px rgba(8,22,44,.6); overflow: hidden; display: grid; align-content: start; padding: 12px 8px 10px 16px; rotate: 3deg; }
+.gd-cover__spine { position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: var(--navy); }
+.gd-cover__t { font-family: var(--mincho); font-weight: 700; font-size: 10px; line-height: 1.5; color: var(--navy); }
+.gd-cover__s { display: none; }
+.gd-cover__chips { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 8px; }
+.gd-cover__chips i { width: 10px; height: 4px; border-radius: 2px; }
+@media (min-width: 900px) {
+  .gd-cover { width: 210px; top: 56px; padding: 26px 20px 20px 34px; }
+  .gd-cover__spine { width: 16px; }
+  .gd-cover__t { font-size: 21px; }
+  .gd-cover__s { display: block; margin-top: 8px; font-size: 12px; line-height: 1.6; color: var(--g1); }
+  .gd-cover__chips { gap: 5px; margin-top: 22px; }
+  .gd-cover__chips i { width: 22px; height: 7px; }
+}
+
+/* 目次：章の番号・色のつまみ・名前・一言。1行ずつ（行全体が1回押しのリンク） */
+.gd-toc { margin: 24px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.gd-toc__a { position: relative; display: grid; grid-template-columns: 34px 1fr 30px; align-items: center; gap: 12px; padding: 14px 14px 14px 20px; border-radius: 0 14px 14px 0; box-shadow: inset 0 0 0 1px var(--line); background: #fff; color: inherit; text-decoration: none; transition: box-shadow .4s, transform .4s cubic-bezier(.2,.7,.2,1); }
+.gd-toc__a::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--gc); }
+.gd-toc__no { font-size: 15px; font-weight: 800; color: var(--gc); font-feature-settings: "tnum"; }
+.gd-toc__t b { display: block; font-size: 17px; color: var(--navy); white-space: nowrap; }
+.gd-toc__t small { display: block; margin-top: 2px; font-size: 13.5px; color: var(--g1); line-height: 1.6; }
+.gd-toc__go { position: relative; width: 30px; height: 30px; border-radius: 50%; background: var(--navy); }
+.gd-toc__go::after { content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; border-top: 2px solid #fff; border-right: 2px solid #fff; translate: -65% -50%; rotate: 45deg; }
+@media (hover: hover) { .gd-toc__a:hover { box-shadow: inset 0 0 0 1px #C9D2E0, 0 14px 30px -18px rgba(27,43,75,.35); transform: translateY(-2px); } }
+.gd-toc__soon { margin-top: 16px; font-size: 14px; color: var(--g2); }
+@media (min-width: 900px) { .gd-toc { grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-top: 34px; } .gd-toc > li:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: calc(50% - 8px); } }
+
+/* 章のページ：頭の帯に章の色、見出しの左に章の色のつまみ */
+.ph--guide { background: linear-gradient(180deg, #2D4A78 0%, #3D5F93 100%); }
+.ph--guide .ph__eyebrow::before { background: var(--gc); width: 10px; height: 10px; border-radius: 2px; }
+.gd-h2 { position: relative; padding-left: 18px; }
+.gd-h2::before { content: ""; position: absolute; left: 0; top: .2em; bottom: .2em; width: 6px; border-radius: 3px; background: var(--gc, var(--navy)); }
+.sp-gd-toc .gd-h2::before { background: var(--navy); }
+
+/* まず知っておくこと：章の色の小さな四角＋短い文 */
+.gd-points { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 14px; max-width: 42em; }
+.gd-points li { position: relative; padding-left: 24px; font-size: 16px; line-height: 1.9; color: var(--ink); }
+.gd-points li::before { content: ""; position: absolute; left: 0; top: .72em; width: 10px; height: 10px; border-radius: 2px; background: var(--gc, var(--navy)); }
+
+/* 公式ページへのリンク集：行ごとに罫線。名前がリンク、下に何が分かるか */
+.gd-links { margin: 22px 0 0; padding: 0; list-style: none; display: grid; }
+.gd-links li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.gd-links li:first-child { border-top: 1px solid var(--line); }
+.gd-links a { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; color: var(--navy); font-size: 16.5px; text-decoration: underline; text-decoration-color: var(--gc, var(--marker)); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.gd-links p { margin-top: 2px; font-size: 14.5px; line-height: 1.8; color: var(--g1); }
+@media (min-width: 900px) { .gd-links li { display: grid; grid-template-columns: 340px 1fr; gap: 28px; align-items: baseline; } .gd-links p { margin-top: 0; } }
+.gd-ext { display: inline-block; width: 11px; height: 11px; flex: none; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 2h8v8M14 2 6 10M11 14H2V5' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 2h8v8M14 2 6 10M11 14H2V5' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat; opacity: .7; }
+
+/* 窓口の枠：罫線だけ（色の地を敷かない）。場所・電話・受付時間・公式ページのボタンをいつも同じ形で */
+.desks { display: grid; gap: 16px; margin-top: 24px; }
+.desk { border: 1.5px solid #C9D2E0; border-top: 4px solid var(--gc, var(--navy)); border-radius: 0 0 14px 14px; padding: 18px 18px 20px; }
+.desk__h { font-size: 17.5px; line-height: 1.5; font-weight: 700; color: var(--navy); }
+.desk__dl { margin: 12px 0 0; display: grid; gap: 8px; }
+.desk__dl > div { display: grid; grid-template-columns: 5.5em 1fr; gap: 10px; align-items: baseline; }
+.desk__dl dt { font-size: 13px; font-weight: 700; color: var(--g1); letter-spacing: .06em; }
+.desk__dl dd { margin: 0; font-size: 15px; line-height: 1.75; color: var(--ink); }
+.desk__tel { display: inline-flex; align-items: center; min-height: 40px; font-size: 18px; font-weight: 800; color: var(--navy); letter-spacing: .02em; font-feature-settings: "tnum"; white-space: nowrap; }
+.desk__btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--navy); color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+@media (min-width: 900px) { .desks { grid-template-columns: 1fr 1fr; gap: 20px; } .desks > .desk:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+
+/* 順番（子どもが生まれたら など）：左に章の色の線、上から順に */
+.gd-steps { position: relative; margin: 24px 0 0; padding: 0 0 0 30px; list-style: none; display: grid; gap: 22px; max-width: 46em; counter-reset: st; }
+.gd-steps::before { content: ""; position: absolute; left: 10px; top: 8px; bottom: 8px; width: 3px; border-radius: 3px; background: var(--gc, var(--navy)); opacity: .45; }
+.gd-steps li { position: relative; counter-increment: st; }
+.gd-steps li::before { content: counter(st); position: absolute; left: -30px; top: 0; width: 23px; height: 23px; border-radius: 50%; background: var(--gc, var(--navy)); color: #fff; font-size: 12.5px; font-weight: 800; display: grid; place-items: center; }
+.gd-steps__when { font-size: 13px; font-weight: 700; color: var(--g1); letter-spacing: .06em; }
+.gd-steps__h { margin-top: 2px; font-size: 17.5px; color: var(--navy); }
+.gd-steps__t { margin-top: 4px; font-size: 15px; line-height: 1.85; color: var(--ink); }
+.gd-steps__a { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; min-height: 32px; font-size: 14px; font-weight: 700; color: var(--navy); }
+
+/* 確認した日・ほかの章 */
+.gd-date { margin-top: 26px; font-size: 14px; font-weight: 700; color: var(--navy); }
+.gd-date span { font-weight: 500; color: var(--g2); font-size: 13px; }
+.gd-other { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; padding: 0; list-style: none; }
+.gd-other a { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 18px 0 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); color: var(--navy); font-size: 15px; font-weight: 700; text-decoration: none; }
+.gd-other a::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--gc); }
+/* 手引き：学校の一覧（中学校区ごとの3列。中学校を先頭に） */
+.schools { display: grid; gap: 14px; margin-top: 24px; }
+.schools__g { border-top: 4px solid var(--gc, var(--navy)); padding-top: 12px; }
+.schools__h { font-size: 15px; font-weight: 700; color: var(--g1); letter-spacing: .06em; }
+.schools ul { margin: 8px 0 0; padding: 0; list-style: none; }
+.schools li { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.schools li b { font-size: 16px; color: var(--navy); }
+.schools li.is-chu b { font-size: 17px; }
+.schools li span { grid-column: 1; font-size: 13px; color: var(--g1); }
+.schools li em { grid-column: 2; grid-row: 1 / span 2; font-style: normal; font-size: 16px; font-weight: 800; color: var(--navy); font-feature-settings: "tnum"; white-space: nowrap; }
+.schools__notes { max-width: 46em; }
+@media (min-width: 900px) { .schools { grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 36px; } }
+/* 学校の一覧：スマホでも1行（名前・町・人数） */
+.schools li { grid-template-columns: auto 1fr auto; column-gap: 10px; padding: 9px 0; }
+.schools li span { grid-column: auto; }
+.schools li em { grid-column: auto; grid-row: auto; }
+/* あわせて読む（最後の段の中に） */
+.gd-rel { margin-top: 34px; }
+.gd-rel__h { font-size: 13px; font-weight: 700; letter-spacing: .12em; color: var(--g1); }
+.gd-rel .rel-links { margin-top: 6px; }
+/* 手引き：種類と数（避難先など）。行ごとの罫線、数は大きく */
+.gd-defs { margin: 22px 0 0; display: grid; gap: 0; max-width: 52em; }
+.gd-defs > div { display: grid; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.gd-defs > div:first-child { border-top: 1px solid var(--line); }
+.gd-defs dt { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.gd-defs dt b { font-size: 16.5px; color: var(--navy); }
+.gd-defs dt span { font-size: 20px; font-weight: 800; color: var(--navy); font-feature-settings: "tnum"; white-space: nowrap; }
+.gd-defs dd { margin: 0; font-size: 14.5px; line-height: 1.8; color: var(--g1); }
+@media (min-width: 900px) { .gd-defs > div { grid-template-columns: 300px 1fr; gap: 28px; align-items: baseline; } .gd-defs dt span { font-size: 22px; } }
+
+/* ===================== 西区のデータ：グラフ（1つのグラフに1つの数字。紺1色、値は最初と最後だけ。表でも見られる） ===================== */
+.chart { margin: 26px 0 0; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ch-grid { stroke: var(--line); stroke-width: 1; }
+.ch-base { stroke: #9AA6BA; stroke-width: 1.5; }
+.ch-ax { font-size: 13px; fill: var(--g2); }
+.ch-x { font-size: 14px; fill: var(--g1); font-weight: 700; }
+.ch-val { font-size: 15px; fill: var(--navy); font-weight: 800; }
+.ch-in { font-size: 14px; font-weight: 800; }
+.ch-bar path { fill: var(--navy-mid, #2D62A6); transition: fill .2s; }
+.ch-bar:hover path, .ch-bar:focus path { fill: var(--navy); }
+.ch-bar:focus { outline: none; }
+.ch-bar:focus-visible path { stroke: var(--marker); stroke-width: 3; }
+.ch-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 12px; padding: 0; list-style: none; font-size: 14px; color: var(--ink); }
+.ch-legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 6px; vertical-align: -2px; }
+.ch-table { margin-top: 10px; }
+.ch-table summary { cursor: pointer; display: inline-flex; align-items: center; min-height: 40px; font-size: 13.5px; font-weight: 700; color: var(--g1); }
+.ch-table table { margin-top: 6px; border-collapse: collapse; font-size: 14px; }
+.ch-table caption { text-align: left; font-size: 13px; color: var(--g2); padding-bottom: 4px; }
+.ch-table th, .ch-table td { padding: 6px 14px 6px 0; border-bottom: 1px solid var(--line); text-align: left; font-feature-settings: "tnum"; }
+.ch-table td { text-align: right; }
+.ch-src { margin-top: 8px; font-size: 12.5px; line-height: 1.7; color: var(--g2); }
+@media (min-width: 900px) { .chart { max-width: 880px; } }
+.sp-split.is-data .stats { margin-top: 0; }
+/* グラフ：スマホ用とPC用を出し分け（文字の大きさを画面の上でそろえる） */
+.chart .ch-sp { display: block; }
+.chart .ch-pc { display: none; }
+@media (min-width: 700px) { .chart .ch-sp { display: none; } .chart .ch-pc { display: block; } }
+.chart .ch-sp .ch-in { font-size: 12px; } .chart .ch-sp .ch-x { font-size: 13px; }
+.chart .ch-sp .ch-ax { font-size: 11.5px; }
+/* 府と市の違い：項目・受け持つところ（文字の印。色だけに頼らない）・中身・問い合わせ先 */
+.fs { margin: 22px 0 0; padding: 0; list-style: none; display: grid; }
+.fs li { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; row-gap: 2px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.fs li:first-child { border-top: 1px solid var(--line); }
+.fs__n { font-size: 16.5px; font-weight: 700; color: var(--navy); }
+.fs__w { grid-column: 2; grid-row: 1; align-self: start; min-width: 3.4em; text-align: center; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 800; letter-spacing: .08em; }
+.fs__w--fu { background: var(--navy); color: #fff; }
+.fs__w--shi { background: #DCEAF7; color: var(--navy); box-shadow: inset 0 0 0 1.5px #4B80C0; }
+.fs__w--both { background: #fff; color: var(--navy); box-shadow: inset 0 0 0 1.5px var(--navy); }
+.fs__t { grid-column: 1 / -1; font-size: 14.5px; line-height: 1.8; color: var(--g1); }
+.fs__a { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; font-size: 14px; font-weight: 700; color: var(--navy); }
+@media (min-width: 900px) {
+  .fs li { grid-template-columns: 240px 72px 1fr 300px; column-gap: 24px; align-items: baseline; }
+  .fs__w { grid-column: 2; grid-row: 1; justify-self: start; }
+  .fs__t { grid-column: 3; grid-row: 1; }
+  .fs__a { grid-column: 4; grid-row: 1; }
+}
+/* 中小企業の支え：困りごと別（見出し・短い文・公式ページと、府／市／国の印） */
+.trs { display: grid; gap: 0; margin-top: 22px; }
+.tr { padding: 22px 0; border-top: 1px solid var(--line); }
+.tr:last-child { border-bottom: 1px solid var(--line); }
+.tr__h { font-size: 18px; font-weight: 700; color: var(--navy); }
+.tr__t { margin-top: 6px; font-size: 15px; line-height: 1.9; color: var(--ink); max-width: 46em; }
+.tr__l { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.tr__l li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.tr__l a { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; font-size: 15px; font-weight: 700; color: var(--navy); text-decoration: underline; text-decoration-color: var(--gc, var(--marker)); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.tr__l .fs__w { padding: 0 8px; font-size: 12px; min-width: 0; }
+.fs__w--kuni { background: #EEF0F4; color: var(--navy); box-shadow: inset 0 0 0 1.5px #8A94A8; }
+@media (min-width: 900px) { .tr { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 40px; } .tr__h { grid-row: 1 / span 2; } .tr__t { margin-top: 0; } }

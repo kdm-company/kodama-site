@@ -80,3 +80,28 @@
     els.forEach(function (el) { io.observe(el); });
   }
 })();
+
+/* ---------- 西区くらしの手引き：上のつまみ（1段だけ固定。下へスクロール中は隠し、上へ戻すと出す。いま読んでいる章に印） ---------- */
+(function () {
+  'use strict';
+  var tabs = document.querySelector('[data-gd-tabs]');
+  if (!tabs) return;
+  var lastY = window.scrollY, ticking = false;
+  var links = Array.prototype.slice.call(tabs.querySelectorAll('a[href^="#"]'));
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function onScroll() {
+    ticking = false;
+    var y = window.scrollY, top = tabs.parentNode ? tabs.getBoundingClientRect().top : 0;
+    if (y > lastY + 4 && y > 200) tabs.classList.add('is-hide');
+    else if (y < lastY - 4) tabs.classList.remove('is-hide');
+    lastY = y;
+    var cur = -1;
+    secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < 120) cur = i; });
+    links.forEach(function (a, i) { if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    if (cur >= 0 && links[cur].scrollIntoView && tabs.scrollWidth > tabs.clientWidth) { var ol = tabs.querySelector('ol'); var r = links[cur].getBoundingClientRect(); if (r.left < 0 || r.right > innerWidth) ol.scrollLeft += r.left - 20; }
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  /* つまみを押したら、飛んだ先でつまみが見出しに重ならないよう隠したままにしない */
+  links.forEach(function (a) { a.addEventListener('click', function () { setTimeout(function () { tabs.classList.remove('is-hide'); }, 600); }); });
+  onScroll();
+})();
