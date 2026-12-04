@@ -7,9 +7,9 @@
     // 推薦などの表示。正式に決まるまでは空のまま（空なら何も出ない）
     endorsement: '',
     // 柱ごとのページ（案：/policy/kosodate/・/policy/chusho/・/policy/osakashi/）。URL を入れると、その柱のカード全体が押せるようになり「〜を読む」と矢印が出る
-    pillarUrls: { kosodate: '', chusho: '', osakashi: '' },
+    pillarUrls: { kosodate: '/policy/kosodate/', chusho: '/policy/chusho/', osakashi: '/policy/osakashi/' },
     // 地区ごとのページ。URL を入れると、地図の窓に「〇〇のページへ」が出る（案：/nishiku/horie/ など）
-    areaUrls: { utsubo: '', shinmachi: '', horie: '', kujo: '', honden: '' },
+    areaUrls: { utsubo: '/nishiku/utsubo/', shinmachi: '/nishiku/shinmachi/', horie: '/nishiku/horie/', kujo: '/nishiku/kujo/', honden: '/nishiku/honden/' },
     // SNS。url を入れると本物のリンクになる
     sns: [
       { id: 'instagram', name: 'Instagram', sub: '写真と動画', url: '' },
@@ -187,6 +187,8 @@
   var pbars = $$('.pbar');
   pbars.forEach(function (l) {
     var url = SETTINGS.pillarUrls[l.getAttribute('data-pillar')];
+    // 下層の柱のページで、いま見ている柱の帯は押せないようにして「いま見ているページ」の印を出す
+    if (url && url === location.pathname) { l.classList.add('is-current'); var here = $('.pbar__here', l); if (here) here.hidden = false; return; }
     if (!url && !isPreview) return;
     var box = $('.pbar__link', l), a = document.createElement('a');
     a.className = 'pbar__link'; a.href = url || '#pillars';
@@ -197,7 +199,7 @@
     go.hidden = false;
     if (!url) { pillarSoon = true; a.addEventListener('click', function (e) { e.preventDefault(); }); }
   });
-  if (pillarSoon) $('[data-pillar-soon]').hidden = false;
+  if (pillarSoon && $('[data-pillar-soon]')) $('[data-pillar-soon]').hidden = false;
   if (pbars.length && !reduce) {
     var pbT = 0;
     var movePb = function () {
@@ -361,7 +363,7 @@
     // 本番で確認済みの言葉が1つも無いときは、欄ごと出さない
     if (words) words.hidden = true;
     doc.classList.add('no-words');
-    $$('a[href="#words"]').forEach(function (a) { a.parentNode.hidden = true; });
+    $$('a[href$="#words"]').forEach(function (a) { a.parentNode.hidden = true; });
   } else {
     var src = $('[data-src-words]'); if (src) src.hidden = false;
   }

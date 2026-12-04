@@ -112,7 +112,7 @@ ul, ol { list-style: none; }
 @media (min-width: 900px) { .logo__sub { font-size: 12px; } .logo__ja { font-size: 28px; } }
 .gnav__list { display: flex; gap: 4px; }
 .gnav a { display: block; padding: 10px 12px; text-decoration: none; font-size: 15px; font-weight: 700; white-space: nowrap; position: relative; }
-.gnav a[aria-current="true"]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; background: var(--shu); }
+.gnav a[aria-current="true"]::after, .gnav a[aria-current="page"]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; background: var(--shu); }
 .gnav__title, .gnav__close { display: none; }
 .menu-btn { display: none; width: 48px; height: 48px; margin-right: -10px; border: 0; background: none; cursor: pointer; position: relative; }
 .menu-btn__bar, .menu-btn__bar::before, .menu-btn__bar::after { position: absolute; left: 12px; width: 24px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .3s, opacity .3s; }
@@ -142,8 +142,8 @@ ul, ol { list-style: none; }
   .gnav__list li + li { border-top: .5px solid rgba(60,60,67,.24); }
   .gnav a { display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 8px 16px; font-size: 17px; font-weight: 600; color: var(--navy); letter-spacing: .04em; -webkit-tap-highlight-color: transparent; transition: background-color .15s; }
   .gnav a:active { background: rgba(60,60,67,.12); }
-  .gnav a[aria-current="true"] { color: var(--shu-deep); }
-  .gnav a[aria-current="true"]::after { display: none; }
+  .gnav a[aria-current="true"], .gnav a[aria-current="page"] { color: var(--shu-deep); }
+  .gnav a[aria-current="true"]::after, .gnav a[aria-current="page"]::after { display: none; }
   .gnav__close {
     display: block; min-height: 56px; border: 0; cursor: pointer; font-size: 17px; font-weight: 700; color: var(--navy); letter-spacing: .06em;
     background: rgba(255,255,255,.94); box-shadow: 0 16px 40px rgba(5,10,24,.22); -webkit-tap-highlight-color: transparent;
@@ -696,3 +696,11 @@ a.sns-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(27,4
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 @media (min-width: 600px) and (max-width: 899px) { .atlas__stage { width: 100%; max-width: 560px; margin: 0 auto; } }
+
+/* ---------- 下層ページへの入口（考え・西区・プロフィールの下。1回押せば進む） ---------- */
+.more-link { margin-top: 28px; }
+.more-link a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 15px; font-weight: 700; color: var(--navy); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; text-decoration-color: rgba(27,43,75,.35); }
+.more-link__a { width: 16px; height: 16px; transition: transform .3s; }
+@media (hover: hover) { .more-link a:hover { text-decoration-color: var(--navy); } .more-link a:hover .more-link__a { transform: translateX(3px); } }
+.vision .more-link, .profile .more-link { text-align: center; }
+@media (min-width: 900px) { .more-link { margin-top: 36px; } .nishiku .more-link { text-align: center; } }

@@ -1,0 +1,212 @@
+/* こだまゆうき 下層ページ（2026-12 作り直し）
+   トップの top.css（色・文字・ヘッダー・フッター・3本柱の帯・地図）の上に重ねて読む。
+   守ること：_docs/renewal-2026-12/下層ページの教訓.md（1つだけを大きく見せない／2段クリックにしない／四角い地の箱を並べない／長くしない） */
+
+/* ---------- ページの頭：全ページ同じ「朝の空」の帯。柱のページは背景が柱の画像 ---------- */
+.ph { position: relative; margin-top: var(--head); color: #fff; background: linear-gradient(180deg, #2D62A6 0%, #4B80C0 58%, #6E99CE 100%); overflow: hidden; isolation: isolate; }
+.ph__bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.ph__city { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 46%; }
+.ph__city path { fill: #fff; }
+.ph__city .far { opacity: .1; }
+.ph__city .mid { opacity: .16; }
+/* 柱のページ：背景は柱の画像（トップの帯と同じ）。スクロールで画像だけがゆっくり動く */
+.ph--img { background: var(--navy); }
+.ph--img .ph__bg { top: -12%; bottom: -12%; translate: 0 calc(var(--py, 0) * 8%); }
+.ph--img .ph__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
+.ph--img .ph__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(17,28,51,.88) 0%, rgba(17,28,51,.66) 55%, rgba(17,28,51,.3) 100%), linear-gradient(0deg, rgba(17,28,51,.5), rgba(17,28,51,0) 60%); }
+.ph__in { position: relative; padding-top: 22px; padding-bottom: 76px; }
+.crumb ol { display: flex; flex-wrap: wrap; gap: 0 6px; margin: 0; padding: 0; list-style: none; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; color: rgba(255,255,255,.82); }
+.crumb li { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.crumb li + li::before { content: ""; width: 5px; height: 5px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; rotate: 45deg; opacity: .7; }
+.crumb a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255,255,255,.4); text-underline-offset: 4px; }
+.ph__eyebrow { margin-top: 30px; display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; letter-spacing: .16em; color: rgba(255,255,255,.9); }
+.ph__eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cream-light); }
+.ph__h { margin-top: 10px; font-size: clamp(25px, 7.4vw, 34px); line-height: 1.42; font-weight: 700; letter-spacing: .05em; font-feature-settings: "palt"; text-wrap: balance; text-shadow: 0 1px 12px rgba(8,22,44,.35); }
+/* 1行で言い切る見出し（柱の見出しなど）：幅に合わせて字を小さく */
+.ph__h.is-one { white-space: nowrap; font-size: clamp(20px, 6.1vw, 34px); }
+.ph__lead { margin-top: 16px; max-width: 30em; font-family: var(--mincho); font-weight: 500; font-size: clamp(15px, 4.2vw, 17px); line-height: 2; letter-spacing: .06em; color: rgba(255,255,255,.94); text-wrap: pretty; text-shadow: 0 1px 10px rgba(8,22,44,.35); }
+/* 頭の帯の下は、トップのメッセージと同じなだらかな丸で白につなぐ */
+.ph + .sec .edge, .ph + .sec > .edge { display: block; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 30px; background: var(--bg, #fff); pointer-events: none; z-index: 2; -webkit-mask: url(/assets/top/img/edge-round.svg) no-repeat 50% 100% / 100% 100%; mask: url(/assets/top/img/edge-round.svg) no-repeat 50% 100% / 100% 100%; }
+/* 地域のページ：頭の右に、その地域を塗った小さな地図 */
+.ph__map { position: absolute; right: calc(var(--gutter) - 6px); top: 50px; width: 108px; opacity: .95; }
+.ph--area .ph__h, .ph--area .ph__lead { max-width: calc(100% - 96px); }
+@media (min-width: 900px) {
+  .ph__in { padding-top: 30px; padding-bottom: 110px; }
+  .ph__eyebrow { margin-top: 44px; font-size: 16px; }
+  .ph__h { font-size: 46px; margin-top: 14px; }
+  .ph__lead { margin-top: 22px; font-size: 18px; max-width: 34em; }
+  .ph__map { width: 240px; top: 64px; right: var(--gutter); }
+  .ph--area .ph__h, .ph--area .ph__lead { max-width: calc(100% - 280px); }
+}
+
+/* ---------- 本文の共通 ---------- */
+/* 文の行の長さだけを抑える（左端はほかのセクションとそろえる） */
+.sp-narrow .sp-prose, .sp-narrow .lead, .sp-narrow .tl, .sp-narrow .facts { max-width: 42em; }
+.sp-prose { margin-top: 22px; }
+.sp-prose p { font-size: 15.5px; line-height: 2.05; color: var(--ink); text-wrap: pretty; }
+.sp-prose p + p { margin-top: 1.2em; }
+.sp-h3 { font-size: 19px; line-height: 1.55; font-weight: 700; color: var(--navy); letter-spacing: .04em; font-feature-settings: "palt"; }
+.sp-note { margin-top: 18px; font-size: 12.5px; line-height: 1.8; color: var(--g2); }
+.sp-note a { color: inherit; }
+@media (min-width: 900px) {
+  .sp-prose { margin-top: 30px; }
+  .sp-prose p { font-size: 16.5px; }
+  .sp-h3 { font-size: 22px; }
+}
+/* 大事な一文：明朝で、左に細い線（箱にしない） */
+.sp-quote { margin-top: 28px; padding: 4px 0 4px 20px; border-left: 3px solid var(--marker); font-family: var(--mincho); font-weight: 700; font-size: clamp(17px, 4.8vw, 21px); line-height: 1.9; color: var(--navy); letter-spacing: .05em; text-wrap: balance; }
+@media (min-width: 900px) { .sp-quote { font-size: 24px; padding-left: 28px; margin-top: 40px; } }
+
+/* ---------- 数字で見る：箱にせず、短い色の線と大きな数字 ---------- */
+.stats { display: grid; gap: 24px; margin-top: 28px; }
+.stat { position: relative; padding-top: 16px; }
+.stat::before { content: ""; position: absolute; left: 0; top: 0; width: 44px; height: 3px; border-radius: 3px; background: var(--accent, var(--marker)); }
+.stat__n { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 6px; color: var(--navy); line-height: 1.2; }
+.stat__n b { font-size: 40px; font-weight: 800; letter-spacing: .01em; font-feature-settings: "palt", "tnum"; }
+.stat__n span { font-size: 17px; font-weight: 700; }
+.stat__l { margin-top: 8px; font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.7; }
+.stat__src { margin-top: 6px; font-size: 12px; line-height: 1.7; color: var(--g2); }
+.stat__src a { color: inherit; }
+/* スマホ：数字を左、説明を右に（縦に長くしない） */
+@media (max-width: 899px) {
+  .stats { gap: 20px; }
+  .stat { display: grid; grid-template-columns: 128px 1fr; column-gap: 14px; align-items: start; padding-top: 14px; }
+  .stat__n { grid-row: 1 / span 2; }
+  .stat__n b { font-size: 34px; }
+  .stat__n span { font-size: 14px; }
+  .stat__l { margin-top: 2px; font-size: 14px; }
+  .stat__src { margin-top: 2px; font-size: 11.5px; }
+}
+@media (min-width: 900px) {
+  .stats { grid-template-columns: repeat(var(--cols, 3), 1fr); gap: 48px; margin-top: 44px; }
+  .stat__n b { font-size: 58px; }
+}
+
+/* ---------- 取り組むこと：番号つき。PC は2列（数が奇数なら最後を横いっぱいに） ---------- */
+.acts { display: grid; gap: 28px; margin: 30px 0 0; padding: 0; list-style: none; counter-reset: act; }
+.act { position: relative; display: grid; grid-template-columns: 40px 1fr; column-gap: 16px; counter-increment: act; }
+.act::before { content: counter(act); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--accent, var(--marker)); color: var(--navy); font-size: 16px; font-weight: 800; }
+.act__h { font-size: 18px; line-height: 1.55; font-weight: 700; color: var(--navy); letter-spacing: .03em; font-feature-settings: "palt"; padding-top: 6px; }
+.act__t { grid-column: 2; margin-top: 6px; font-size: 15px; line-height: 1.95; color: var(--g1); text-wrap: pretty; }
+.act__role { grid-column: 2; margin-top: 8px; display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--navy-mid); letter-spacing: .08em; }
+.act__role::before { content: ""; width: 14px; height: 2px; background: currentColor; opacity: .6; }
+@media (min-width: 900px) {
+  .acts { grid-template-columns: 1fr 1fr; gap: 44px 64px; margin-top: 48px; }
+  .acts > .act:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: calc(50% - 32px); }
+  .act { grid-template-columns: 48px 1fr; column-gap: 20px; }
+  .act::before { width: 48px; height: 48px; font-size: 18px; }
+  .act__h { font-size: 21px; padding-top: 9px; }
+  .act__t { font-size: 15.5px; }
+}
+
+/* ---------- 暮らしの気になる（その柱の言葉と考え） ---------- */
+.kw { margin-top: 28px; display: grid; gap: 22px; }
+.kw__i { padding-left: 18px; border-left: 3px solid var(--accent, var(--marker)); }
+.kw__w { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--navy); }
+.kw__badge { font-size: 11px; font-weight: 700; color: var(--navy); border: 1.5px solid var(--navy); border-radius: 999px; padding: 0 8px; line-height: 1.7; }
+.kw__t { margin-top: 4px; font-size: 15px; line-height: 1.95; color: var(--g1); }
+@media (min-width: 900px) { .kw { grid-template-columns: 1fr 1fr; gap: 30px 56px; margin-top: 40px; } }
+
+/* ---------- 次に読む：3本柱の帯（トップと同じ部品）。いま見ているページは印を付けて押せない ---------- */
+.sp-more .pbars { margin-top: 26px; }
+.pbar.is-current .pbar__link { cursor: default; }
+.pbar__here[hidden] { display: none; }
+.pbar__here { display: inline-flex; align-self: flex-start; margin-top: 12px; padding: 5px 14px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.75); font-size: 13px; font-weight: 700; color: #fff; }
+@media (min-width: 900px) { .pbar__here { grid-column: 2; grid-row: 1 / span 3; align-self: center; margin-top: 0; } }
+
+/* ---------- 考え：府と市の役割（左右に並べ、真ん中に「連携」） ---------- */
+.roles { position: relative; display: grid; gap: 34px; margin-top: 32px; }
+.role__h { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 700; color: var(--navy); }
+.role__h::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--accent, var(--marker)); }
+.role ul { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.role li { position: relative; padding-left: 18px; font-size: 15px; line-height: 1.85; color: var(--ink); }
+.role li::before { content: ""; position: absolute; left: 2px; top: .8em; width: 7px; height: 2px; background: var(--navy-mid); }
+.roles__link { font-size: 14px; font-weight: 700; color: var(--navy-mid); letter-spacing: .1em; text-align: center; }
+@media (min-width: 900px) {
+  .roles { grid-template-columns: 1fr 120px 1fr; align-items: start; gap: 0; margin-top: 48px; }
+  .roles__link { align-self: center; display: grid; justify-items: center; gap: 8px; }
+  .roles__link::before, .roles__link::after { content: ""; width: 2px; height: 48px; background: repeating-linear-gradient(180deg, var(--navy-mid) 0 4px, transparent 4px 8px); opacity: .5; }
+  .role__h { font-size: 22px; }
+  .role li { font-size: 16px; }
+}
+
+/* ---------- プロフィール：年表（左に縦の線） ---------- */
+.tl { position: relative; margin: 30px 0 0; padding: 0; list-style: none; display: grid; gap: 22px; }
+.tl::before { content: ""; position: absolute; left: 6px; top: 10px; bottom: 10px; width: 2px; background: var(--line); }
+.tl li { position: relative; display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding-left: 28px; }
+.tl li::before { content: ""; position: absolute; left: 0; top: 9px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--navy); box-sizing: border-box; }
+.tl time { font-size: 15px; font-weight: 800; color: var(--navy); font-feature-settings: "tnum"; }
+.tl p { font-size: 15px; line-height: 1.85; color: var(--ink); }
+@media (min-width: 900px) { .tl li { grid-template-columns: 90px 1fr; } .tl time, .tl p { font-size: 16.5px; } }
+.pf-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 30px; }
+.pf-photos img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; background: #E9E4D6; }
+.pf-two { display: grid; gap: 28px; margin-top: 28px; }
+@media (min-width: 900px) { .pf-two { grid-template-columns: 1fr 1fr; gap: 56px; } .pf-photos { gap: 20px; margin-top: 40px; } }
+.pf-letter { text-align: center; }
+.pf-letter p { font-family: var(--mincho); font-weight: 500; font-size: clamp(16px, 4.4vw, 19px); line-height: 2.2; letter-spacing: .06em; color: #2A3347; }
+.pf-letter p + p { margin-top: 1.2em; }
+
+/* ---------- 西区：5つの地域（その地域を塗った小さな地図つき。札全体が1回押しのリンク） ---------- */
+.areas { display: grid; gap: 12px; margin: 28px 0 0; padding: 0; list-style: none; }
+.area-link { display: grid; grid-template-columns: 76px 1fr 30px; align-items: center; gap: 16px; padding: 14px 16px 14px 12px; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); color: inherit; text-decoration: none; transition: box-shadow .4s, transform .4s cubic-bezier(.2,.7,.2,1); }
+.area-link svg.minimap { width: 76px; height: auto; display: block; }
+.area-link__name { display: block; font-size: 18px; font-weight: 700; color: var(--navy); letter-spacing: .04em; white-space: nowrap; }
+.area-link__txt { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.75; color: var(--g1); }
+.area-link__a { position: relative; width: 30px; height: 30px; border-radius: 50%; background: var(--navy); }
+.area-link__a::after { content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; border-top: 2px solid #fff; border-right: 2px solid #fff; translate: -65% -50%; rotate: 45deg; }
+.area-link[aria-current="page"] { box-shadow: inset 0 0 0 2px var(--navy); }
+.area-link[aria-current="page"] .area-link__a { background: transparent; }
+.area-link[aria-current="page"] .area-link__a::after { display: none; }
+@media (hover: hover) { a.area-link:hover { box-shadow: inset 0 0 0 1px #C9D2E0, 0 16px 34px -18px rgba(27,43,75,.35); transform: translateY(-2px); } }
+@media (min-width: 900px) {
+  .areas { grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 40px; }
+  .areas > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .area-link { grid-template-columns: 96px 1fr 34px; padding: 18px 22px 18px 16px; }
+  .area-link svg.minimap { width: 96px; }
+}
+.minimap .mm-a { fill: #E7DDC6; }
+.minimap .mm-on { fill: var(--navy); }
+.minimap .mm-r { fill: none; stroke: #A9D5F0; stroke-width: 9; stroke-linecap: round; }
+.ph__map .mm-a { fill: rgba(255,255,255,.28); }
+.ph__map .mm-on { fill: var(--cream-light); }
+.ph__map .mm-r { stroke: rgba(255,255,255,.45); }
+
+/* 地域のページ：町名と駅（2つを横に。箱にしない） */
+.facts { display: grid; gap: 18px; margin-top: 4px; }
+.facts dt { font-size: 13px; font-weight: 700; color: var(--navy-mid); letter-spacing: .12em; }
+.facts dd { margin: 4px 0 0; font-size: 16px; font-weight: 700; color: var(--navy); line-height: 1.8; }
+@media (min-width: 900px) { .facts { grid-template-columns: 1fr 1fr; gap: 40px; } }
+/* 主な場所：小さな印つきの一覧 */
+.places { display: grid; gap: 18px; margin: 26px 0 0; padding: 0; list-style: none; }
+.places li { position: relative; padding-left: 30px; }
+.places li::before { content: ""; position: absolute; left: 0; top: 5px; width: 18px; height: 18px; border-radius: 50% 50% 50% 0; rotate: -45deg; background: var(--navy); box-shadow: inset 0 0 0 5px var(--navy), inset 0 0 0 9px #fff; }
+.places b { display: block; font-size: 17px; color: var(--navy); }
+.places span { display: block; margin-top: 2px; font-size: 15px; line-height: 1.85; color: var(--g1); }
+@media (min-width: 900px) { .places { grid-template-columns: 1fr 1fr; gap: 26px 56px; } .places > li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+
+/* 記事の一覧 */
+.sp-news { margin-top: 26px; }
+.sp-news__empty { margin-top: 20px; font-size: 15px; color: var(--g1); }
+
+/* 出典（ページの下に小さく。開くと一覧） */
+.srcs-box { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 6px; }
+.srcs-box summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 13px; font-weight: 700; color: var(--g1); }
+.srcs-box summary::-webkit-details-marker { display: none; }
+.srcs-box summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.srcs-box[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.srcs { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.srcs li { font-size: 12.5px; line-height: 1.75; color: var(--g2); }
+.srcs a { color: inherit; }
+
+/* 出方：見出しから順に1回だけ浮かび上がる（動きを減らす設定ではそのまま） */
+.sub-rv [data-srv] { opacity: 0; transform: translateY(16px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--srv, 0) * 90ms); }
+.sub-rv [data-srv].is-in { opacity: 1; transform: none; }
+
+/* 地域のページ：主な駅は1駅ずつ改行 */
+.facts__st { display: block; }
+/* 地域のページ：ほかの地域（いま見ている地域を除く4つ。小さく2列。1回押せば進む） */
+.areas-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 24px 0 0; padding: 0; list-style: none; }
+.area-mini { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 10px 12px; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--line); color: var(--navy); text-decoration: none; text-align: center; font-size: 14.5px; font-weight: 700; line-height: 1.5; transition: box-shadow .4s, transform .4s cubic-bezier(.2,.7,.2,1); }
+.area-mini svg.minimap { width: 72px; height: auto; }
+@media (hover: hover) { .area-mini:hover { box-shadow: inset 0 0 0 1px #C9D2E0, 0 14px 30px -18px rgba(27,43,75,.35); transform: translateY(-2px); } }
+@media (min-width: 900px) { .areas-mini { grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 32px; } .area-mini { font-size: 15.5px; padding: 18px 12px 16px; } .area-mini svg.minimap { width: 96px; } }
