@@ -173,6 +173,10 @@ html.no-glass .gnav__panel { background: #fff; }
 .hero__city path[data-par] { transition: transform .8s cubic-bezier(.2,.7,.3,1); }
 .hero__photo { position: absolute; z-index: 0; bottom: 0; right: -44vw; width: 156vw; pointer-events: none; }
 .hero__photo img { width: 100%; max-width: none; }
+/* 12/06 本物の写真：画面の短いスマホ（iPhone SE など）でも頭が切れないよう、人物の高さを画面の高さまでに抑える（顔の中心は横の 66% のまま） */
+@media (max-width: 599px) {
+  .hero__photo { right: auto; left: 66vw; translate: -50% 0; width: min(156vw, calc(max(480px, 100svh - var(--head)) * .8)); }
+}
 /* スマホ・タブレット：キャッチは上、肩書きと名前は下に積む（重ならない）。
    iPhone の Safari は上下のバーで画面が短くなるので、文字の大きさは画面の高さ（svh）でも抑える */
 .hero__body { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 20px; padding: max(4.5%, 22px) var(--gutter) max(11%, 64px); }
@@ -217,7 +221,7 @@ html.no-glass .gnav__panel { background: #fff; }
 @media (min-width: 900px) {
   .hero__poster { min-height: 640px; }
   .hero__city { height: 36%; }
-  .hero__photo { right: auto; bottom: auto; top: -6%; left: 69%; translate: -50% 0; height: 135%; width: auto; }
+  .hero__photo { right: auto; bottom: auto; top: -2%; left: 69%; translate: -50% 0; height: 135%; width: auto; }
   .hero__photo img { height: 100%; width: auto; }
   .hero__body { display: block; padding: 0; }
   .hero__catch {
@@ -584,7 +588,7 @@ html:not(.no-words) .profile { padding-top: 24px; }
 .pcard.is-flipped .pcard__front { transform: rotateY(-180deg); }
 .pcard.is-flipped .pcard__back { transform: rotateY(0); }
 .pcard__photo { position: absolute; left: 50%; top: -62px; width: 124px; height: 124px; translate: -50% 0; }
-.pcard__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; border-radius: 50%; background: #E9E4D6; box-shadow: 0 0 0 6px #fff, 0 10px 24px rgba(27,43,75,.18); }
+.pcard__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; border-radius: 50%; background: #E9E4D6; box-shadow: 0 0 0 6px #fff, 0 10px 24px rgba(27,43,75,.18); }
 .pcard__name { font-size: 28px; font-weight: 700; color: var(--navy); letter-spacing: .08em; line-height: 1.4; }
 .pcard__role { margin-top: 4px; font-size: 14.5px; font-weight: 700; color: var(--navy-mid); }
 .pcard__msg { margin-top: 8px; font-size: 15px; line-height: 1.7; color: var(--g1); }
