@@ -173,9 +173,10 @@ html.no-glass .gnav__panel { background: #fff; }
 .hero__city path[data-par] { transition: transform .8s cubic-bezier(.2,.7,.3,1); }
 .hero__photo { position: absolute; z-index: 0; bottom: 0; right: -44vw; width: 156vw; pointer-events: none; }
 .hero__photo img { width: 100%; max-width: none; }
-/* 12/06 本物の写真：画面の短いスマホ（iPhone SE など）でも頭が切れないよう、人物の高さを画面の高さまでに抑える（顔の中心は横の 66% のまま） */
+/* 12/07 由井さんのトップと同じ寄りに合わせた（390×844 で実測：頭の幅＝画面幅の約54%、髪の上はヒーローの上から約44px、顔の中心は横の66%）。
+   写真（1600×2000）は髪の上が2.5%、頭の幅が28%、あごが34%、顔の中心は横の真ん中 */
 @media (max-width: 599px) {
-  .hero__photo { right: auto; left: 66vw; translate: -50% 0; width: min(156vw, calc(max(480px, 100svh - var(--head)) * .8)); }
+  .hero__photo { right: auto; bottom: auto; top: 20px; left: 66vw; translate: -50% 0; width: 193vw; }
 }
 /* スマホ・タブレット：キャッチは上、肩書きと名前は下に積む（重ならない）。
    iPhone の Safari は上下のバーで画面が短くなるので、文字の大きさは画面の高さ（svh）でも抑える */
@@ -213,7 +214,7 @@ html.no-glass .gnav__panel { background: #fff; }
 
 /* タブレット（縦長）：人物は高さに合わせ、頭が切れないように */
 @media (min-width: 600px) and (max-width: 899px) {
-  .hero__photo { right: auto; bottom: auto; top: 4%; left: 62%; translate: -50% 0; height: 110%; width: auto; }
+  .hero__photo { right: auto; bottom: auto; top: 1%; left: 62%; translate: -50% 0; height: 150%; width: auto; }
   .hero__photo img { height: 100%; width: auto; }
   .hero__fullname { font-size: min(84px, 8.6svh); }
   .hero__area { font-size: 20px; }
@@ -221,7 +222,7 @@ html.no-glass .gnav__panel { background: #fff; }
 @media (min-width: 900px) {
   .hero__poster { min-height: 640px; }
   .hero__city { height: 36%; }
-  .hero__photo { right: auto; bottom: auto; top: -2%; left: 69%; translate: -50% 0; height: 135%; width: auto; }
+  .hero__photo { right: auto; bottom: auto; top: 0; left: 70%; translate: -50% 0; height: 175%; width: auto; }  /* 12/07 由井さんと同じ寄り（1440×900 で実測：髪の上からあごまでがヒーローの高さの約半分、顔の中心は横の70%） */
   .hero__photo img { height: 100%; width: auto; }
   .hero__body { display: block; padding: 0; }
   .hero__catch {
