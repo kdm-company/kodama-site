@@ -381,8 +381,8 @@
   var words = $('#words');
   var stopWords = function () {};
   var shown = WORDS.filter(function (w) { return w.approved || isPreview; });
-  if (!shown.length) {
-    // 本番で確認済みの言葉が1つも無いときは、欄ごと出さない
+  if (window.KODAMA_WORDS && !shown.length) {
+    // 本番で確認済みの言葉が1つも無いときは、欄ごと出さない（言葉のファイルを読むトップだけで判断する。下層ページはリンクをそのまま出す）
     if (words) words.hidden = true;
     doc.classList.add('no-words');
     $$('a[href$="#words"]').forEach(function (a) { a.parentNode.hidden = true; });

@@ -682,9 +682,18 @@ a.sns-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(27,4
 .site-foot__top { display: grid; gap: 28px; }
 .site-foot__name { font-family: var(--display); font-weight: 800; font-size: 28px; letter-spacing: .08em; color: #fff; }
 .site-foot__desc { margin-top: 6px; font-size: 14px; line-height: 1.8; color: rgba(255,255,255,.75); }
-.site-foot__nav ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
-.site-foot__nav a { display: flex; align-items: center; min-height: 44px; font-size: 14.5px; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.12); }
-.site-foot__nav a:hover { color: var(--cream-light); }
+.site-foot__top { gap: 36px; }
+/* ページの一覧（12/07 整理）：4つの列に1行1つ。見出しはその入口へのリンク。スマホは2列 */
+.site-foot__pages { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+.site-foot__gh { display: flex; align-items: center; min-height: 36px; font-size: 14px; font-weight: 700; letter-spacing: .06em; color: #fff; }
+.site-foot__gh a { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; text-decoration: none; }
+.site-foot__gh a::after { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-top: 1.5px solid currentColor; transform: rotate(45deg); opacity: .6; }
+.site-foot__group ul { margin-top: 4px; display: grid; }
+.site-foot__group li a { display: flex; align-items: center; min-height: 34px; font-size: 13.5px; color: rgba(255,255,255,.74); text-decoration: none; white-space: nowrap; }
+@media (hover: hover) { .site-foot__group a:hover, .site-foot__legal a:hover { color: var(--cream-light); text-decoration: underline; text-underline-offset: 4px; } }
+.site-foot__bottom { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; }
+.site-foot__legal { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.site-foot__legal a { display: inline-flex; align-items: center; min-height: 40px; font-size: 12px; color: rgba(255,255,255,.66); text-decoration: none; }
 .site-foot__src { display: block; margin-top: 28px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.14); }
 .site-foot__src-h { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 13px; font-weight: 700; color: rgba(255,255,255,.86); }
 .site-foot__src-h::-webkit-details-marker { display: none; }
@@ -694,12 +703,12 @@ a.sns-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(27,4
 .site-foot__src li { line-height: 1.75; color: rgba(255,255,255,.72); }
 .site-foot__src small { font-size: 12px; }
 .site-foot__src a { text-decoration: underline; text-underline-offset: 2px; }
-.site-foot__copy { margin-top: 24px; color: rgba(255,255,255,.66); }
+.site-foot__copy { color: rgba(255,255,255,.66); }
 .site-foot__copy small { font-size: 12px; }
 @media (min-width: 900px) {
   .site-foot { padding: 80px 0 36px; }
-  .site-foot__top { grid-template-columns: 1fr 1fr; align-items: start; gap: 48px; }
-  .site-foot__nav ul { grid-template-columns: repeat(3, 1fr); }
+  .site-foot__top { grid-template-columns: 300px 1fr; align-items: start; gap: 56px; }
+  .site-foot__pages { grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 32px; }
 }
 
 /* ---------- 動きを減らす ---------- */

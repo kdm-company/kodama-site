@@ -291,16 +291,9 @@ main .sec[id] { scroll-margin-top: var(--head); }
 .sp-more .lead { max-width: 42em; }
 
 /* フッター：下層ページの一覧（小さく。どのページからも1回で行ける） */
-.site-foot__pages { display: grid; gap: 18px; margin-top: 30px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.14); }
-.site-foot__group p { font-size: 12px; font-weight: 700; letter-spacing: .14em; color: rgba(255,255,255,.6); }
-.site-foot__group ul { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 4px; }
-.site-foot__group a { display: inline-flex; align-items: center; min-height: 36px; font-size: 13.5px; text-decoration: none; white-space: nowrap; }
-.site-foot__group a:hover { color: var(--cream-light); text-decoration: underline; text-underline-offset: 4px; }
-@media (min-width: 900px) { .site-foot__pages { grid-template-columns: 1fr 2fr 1fr; gap: 32px; margin-top: 40px; } }
 
 /* 町名：読みが付いても、町名と読みは途中で折らない */
 .facts .nw { white-space: nowrap; }
-@media (max-width: 899px) { .site-foot__group a { min-height: 34px; } .site-foot__pages { gap: 12px; } }
 
 /* ===================== 2026-12-05 新しいページ（政策のまとめ・このサイトについて・プライバシーポリシー・404） ===================== */
 /* 関係するページへのリンク（文字のリンク＋矢印。箱にしない） */
