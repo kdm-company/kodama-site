@@ -523,3 +523,9 @@ main .sec[id] { scroll-margin-top: var(--head); }
 .gd-notice { border-left: 0; border-radius: 10px; }
 .desk { border: 1.5px solid #C9D2E0; border-radius: 14px; }
 .schools__g { border-top: 1px solid var(--line); }
+/* 12/07 プロフィールの「仕事のこと」：仮の写真の代わりに、白シャツのマスコットを台にのせて立たせる */
+.pf-mascot { position: relative; width: min(220px, 60%); margin: 24px auto 0; }
+.pf-mascot img { position: relative; z-index: 1; display: block; width: 100%; height: auto; }
+.pf-mascot__stand { position: absolute; left: 17%; right: 17%; bottom: 3%; height: 11%; border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 35%, rgba(255,255,255,.95), rgba(226,238,250,.9) 70%); border: 1.5px solid rgba(160,186,214,.7); box-shadow: 0 7px 10px -6px rgba(27,43,75,.35); }
+@media (min-width: 900px) { .pf-mascot { width: 240px; margin-top: 8px; } }
