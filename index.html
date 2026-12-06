@@ -97,9 +97,11 @@
 <main id="main">
 
 <!-- ========== ヒーロー（由井さんのトップと同じ構図と釣り合い。名前は角ゴシックの極太、肩書きは名前の中央） ========== -->
-<section class="hero" aria-labelledby="hero-name">
+<section class="hero hero--photo" aria-labelledby="hero-name">
   <div class="hero__poster">
     <div class="hero__bg" aria-hidden="true">
+      <!-- 12/07：背景を写真に（朝の青空と、川と低い街並み。人は写らない。Flow で作った）。外すときは .hero の class から hero--photo を消す -->
+      <picture class="hero__bgphoto"><source media="(min-width: 900px)" srcset="/assets/top/img/hero-bg-pc.webp" width="1376" height="768"><img src="/assets/top/img/hero-bg-sp.webp" width="768" height="1376" alt="" fetchpriority="high" decoding="async"></picture>
       <svg class="hero__sky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" focusable="false">
         <defs>
           <linearGradient id="morning" x1="0" y1="0" x2="0" y2="1">
@@ -192,9 +194,9 @@
       <p class="lead">それぞれの柱の、くわしい考えと取り組みはこちらから。</p>
     </div>
     <ul class="pbars">
-      <li class="pbar" data-pillar="kosodate"><div class="pbar__link"><span class="pbar__bg" aria-hidden="true"><img src="/assets/top/img/pillar-kosodate.svg" width="1600" height="800" alt="" loading="lazy" decoding="async" data-photo="pillar-kosodate"></span><span class="pbar__body"><span class="pillar__no">柱 1<span>子育て</span></span><span class="pillar__h">子育てを、まちの力に。</span><span class="pillar__msg">高齢化が進む今こそ、次の世代を支える子育ての政策が必要です。</span><span class="pbar__go" hidden>子育ての政策を読む<i aria-hidden="true"></i></span></span></div></li>
-      <li class="pbar" data-pillar="chusho"><div class="pbar__link"><span class="pbar__bg" aria-hidden="true"><img src="/assets/top/img/pillar-chusho.svg" width="1600" height="800" alt="" loading="lazy" decoding="async" data-photo="pillar-chusho"></span><span class="pbar__body"><span class="pillar__no">柱 2<span>中小企業</span></span><span class="pillar__h">中小企業を、大阪の柱に。</span><span class="pillar__msg">仕事と賃上げの土台は、まちの中小企業にあります。</span><span class="pbar__go" hidden>中小企業の政策を読む<i aria-hidden="true"></i></span></span></div></li>
-      <li class="pbar" data-pillar="osakashi"><div class="pbar__link"><span class="pbar__bg" aria-hidden="true"><img src="/assets/top/img/pillar-osakashi.svg" width="1600" height="800" alt="" loading="lazy" decoding="async" data-photo="pillar-osakashi"></span><span class="pbar__body"><span class="pillar__no">柱 3<span>大阪市存続</span></span><span class="pillar__h">大阪市存続で、西区を伸ばす。</span><span class="pillar__msg">大阪市の力で、西区の暮らしの土台を<span class="nw">強くする</span>道を選びます。</span><span class="pbar__go" hidden>大阪市存続の考えを読む<i aria-hidden="true"></i></span></span></div></li>
+      <li class="pbar" data-pillar="kosodate"><div class="pbar__link"><span class="pbar__bg" aria-hidden="true"><img src="/assets/top/img/pillar-kosodate.webp" width="1376" height="768" alt="" loading="lazy" decoding="async" data-photo="pillar-kosodate"></span><span class="pbar__body"><span class="pillar__no">柱 1<span>子育て</span></span><span class="pillar__h">子育てを、まちの力に。</span><span class="pillar__msg">高齢化が進む今こそ、次の世代を支える子育ての政策が必要です。</span><span class="pbar__go" hidden>子育ての政策を読む<i aria-hidden="true"></i></span></span></div></li>
+      <li class="pbar" data-pillar="chusho"><div class="pbar__link"><span class="pbar__bg" aria-hidden="true"><img src="/assets/top/img/pillar-chusho.webp" width="1376" height="768" alt="" loading="lazy" decoding="async" data-photo="pillar-chusho"></span><span class="pbar__body"><span class="pillar__no">柱 2<span>中小企業</span></span><span class="pillar__h">中小企業を、大阪の柱に。</span><span class="pillar__msg">仕事と賃上げの土台は、まちの中小企業にあります。</span><span class="pbar__go" hidden>中小企業の政策を読む<i aria-hidden="true"></i></span></span></div></li>
+      <li class="pbar" data-pillar="osakashi"><div class="pbar__link"><span class="pbar__bg" aria-hidden="true"><img src="/assets/top/img/pillar-osakashi.webp" width="1376" height="768" alt="" loading="lazy" decoding="async" data-photo="pillar-osakashi"></span><span class="pbar__body"><span class="pillar__no">柱 3<span>大阪市存続</span></span><span class="pillar__h">大阪市存続で、西区を伸ばす。</span><span class="pillar__msg">大阪市の力で、西区の暮らしの土台を<span class="nw">強くする</span>道を選びます。</span><span class="pbar__go" hidden>大阪市存続の考えを読む<i aria-hidden="true"></i></span></span></div></li>
     </ul>
     <p class="pillars__soon" data-pillar-soon hidden>（確認用：柱のページは次の段階で作ります。押しても移動しません）</p>
   </div>
