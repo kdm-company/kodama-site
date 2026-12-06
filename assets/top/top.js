@@ -10,7 +10,7 @@
     pillarUrls: { kosodate: '/policy/kosodate/', chusho: '/policy/chusho/', osakashi: '/policy/osakashi/' },
     // 地区ごとのページ。URL を入れると、地図の窓に「〇〇のページへ」が出る（案：/nishiku/horie/ など）
     areaUrls: { utsubo: '/nishiku/utsubo/', shinmachi: '/nishiku/shinmachi/', horie: '/nishiku/horie/', kujo: '/nishiku/kujo/', honden: '/nishiku/honden/' },
-    // SNS。url を入れると本物のリンクになる
+    // SNS。url を入れると本物のリンクになる（空のあいだは「準備中」と出る。12/07 本人「SNS はまだできていないので準備中に」）
     sns: [
       { id: 'instagram', name: 'Instagram', sub: '写真と動画', url: '' },
       { id: 'x', name: 'X', sub: '日々の動き', url: '' },
@@ -21,6 +21,22 @@
     newsUrl: '/news/index.json',
     newsCount: 3
   };
+
+  /* ---------- アクセス解析（GA4。12/07：本番 kodama-yuuki.jp だけ。最初の表示を遅くしないよう、読み終わってから読み込む） ---------- */
+  var GA_ID = 'G-2YM9XBDZNJ';
+  if (/(^|\.)kodama-yuuki\.jp$/.test(location.hostname)) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID);
+    var loadGa = function () {
+      var g = document.createElement('script');
+      g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+      document.head.appendChild(g);
+    };
+    if (document.readyState === 'complete') setTimeout(loadGa, 0);
+    else window.addEventListener('load', function () { setTimeout(loadGa, 0); });
+  }
 
   var doc = document.documentElement;
   doc.classList.add('js');
@@ -620,7 +636,8 @@
       var li = document.createElement('li');
       var el = document.createElement(s.url ? 'a' : 'span');
       el.className = 'sns-btn'; el.setAttribute('data-sns', s.id);
-      el.innerHTML = ICONS[s.id] + '<span>' + s.name + '<small>' + s.sub + '</small></span>';
+      el.innerHTML = ICONS[s.id] + '<span>' + s.name + '<small>' + (s.url ? s.sub : '準備中') + '</small></span>';
+      if (!s.url) el.setAttribute('aria-label', s.name + '（準備中）');
       if (s.url) { el.href = s.url; el.target = '_blank'; el.rel = 'noopener'; } else pending = true;
       li.appendChild(el); snsBox.appendChild(li);
     });

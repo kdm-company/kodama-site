@@ -717,6 +717,21 @@ a.sns-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(27,4
 @media (hover: hover) { .more-link a:hover { text-decoration-color: var(--navy); } .more-link a:hover .more-link__a { transform: translateX(3px); } }
 .vision .more-link, .profile .more-link { text-align: center; }
 @media (min-width: 900px) { .more-link { margin-top: 36px; } .nishiku .more-link { text-align: center; } }
+/* 西区くらしの手引きの入口（12/07。箱は敷かず、章の色の小さな丸と文字だけ。1回押せば章へ） */
+.nk-guide { margin-top: 40px; padding-top: 32px; border-top: 1px solid rgba(27,43,75,.12); }
+.nk-guide__h { font-size: 19px; font-weight: 700; letter-spacing: .04em; }
+.nk-guide__h a { color: var(--navy); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; text-decoration-color: rgba(27,43,75,.35); }
+.nk-guide__t { margin-top: 10px; font-size: 14.5px; line-height: 1.8; color: var(--g1); }
+.nk-guide__l { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+.nk-guide__l a { display: flex; align-items: center; gap: 9px; min-height: 44px; font-size: 15px; font-weight: 700; color: var(--navy); text-decoration: none; white-space: nowrap; }
+.nk-guide__l a::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--gc); }
+@media (hover: hover) { .nk-guide__l a:hover { text-decoration: underline; text-underline-offset: 5px; } .nk-guide__h a:hover { text-decoration-color: var(--navy); } }
+@media (min-width: 900px) {
+  .nk-guide { grid-column: 1 / -1; margin-top: 20px; display: grid; grid-template-columns: 360px 1fr; column-gap: 56px; align-items: start; }
+  .nk-guide__h { font-size: 22px; }
+  .nk-guide__t { grid-column: 1; }
+  .nk-guide__l { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; grid-template-columns: repeat(4, 1fr); row-gap: 4px; }
+}
 
 /* ---------- マスコットの流れ（12/07 本人決定：写真の代わりに、ブロックの人形のこだまゆうきが台に立って横へ流れる） ----------
    流れは top.js（ゆっくり左へ・ゆるく上下）。人形ごとに、ときどき跳ねる・宙返り・首をふる・のぞきこむ・2回跳ねる・まばたき・カメラのフラッシュ。
