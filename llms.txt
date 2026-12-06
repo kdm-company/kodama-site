@@ -1,0 +1,44 @@
+# こだまゆうき（大阪市西区）
+
+> 大阪市西区で活動するこだまゆうきの情報発信サイトです。考えと政策（子育て・中小企業・大阪市存続の3つの柱）、大阪市西区の暮らしの窓口と公式の情報の調べ方をまとめた「西区くらしの手引き」、大阪府と大阪市の仕事の分け方や府の予算のしくみを説明する「府政のきほん」を載せています。手引きと府政のきほんは、大阪市・西区役所・大阪府・国の公式の情報をもとに書き、各ページに出典と確認した日を付けています。
+
+運営：こだまゆうき（大阪市西区で活動）
+
+## こだまゆうきについて
+- [プロフィール](https://kodama-yuuki.jp/profile/): 経歴と仕事のこと
+- [次の世代に残せる政治](https://kodama-yuuki.jp/vision/): 目指す政治
+- [政策（3つの柱）](https://kodama-yuuki.jp/policy/): 子育て・中小企業・大阪市存続
+
+## 政策
+- [子育ての政策](https://kodama-yuuki.jp/policy/kosodate/)
+- [中小企業の政策](https://kodama-yuuki.jp/policy/chusho/)
+- [中小企業が使える府の支え](https://kodama-yuuki.jp/policy/chusho/sasae/): 融資・採用・賃上げ・事業承継・技術相談
+- [大阪市存続の考え](https://kodama-yuuki.jp/policy/osakashi/)
+
+## 西区くらしの手引き
+- [手引きの目次](https://kodama-yuuki.jp/nishiku/guide/)
+- [西区に引っ越したら](https://kodama-yuuki.jp/nishiku/guide/hikkoshi/): 転入届などの届け出の順番
+- [子どもが生まれたら](https://kodama-yuuki.jp/nishiku/guide/shussan/): 出生届・児童手当・健診の順番
+- [子育て](https://kodama-yuuki.jp/nishiku/guide/kosodate/): 子育ての窓口・保育の申込み・預け先
+- [学校](https://kodama-yuuki.jp/nishiku/guide/gakko/): 小学校・中学校と学校選択制
+- [防災](https://kodama-yuuki.jp/nishiku/guide/bousai/): 避難所・ハザードマップ・津波の備え
+- [ごみの出し方・粗大ごみ](https://kodama-yuuki.jp/nishiku/guide/gomi/)
+- [休日・夜間の医療](https://kodama-yuuki.jp/nishiku/guide/iryo/)
+- [区役所の手続き](https://kodama-yuuki.jp/nishiku/guide/tetsuzuki/)
+
+## 大阪市西区を知る
+- [大阪市西区を知る](https://kodama-yuuki.jp/nishiku/): 人口・なりたち・5つの地域
+- [西区のデータ](https://kodama-yuuki.jp/nishiku/data/): 人口・世帯・年齢と推移
+- [靱公園・阿波座](https://kodama-yuuki.jp/nishiku/utsubo/)
+- [新町・西長堀](https://kodama-yuuki.jp/nishiku/shinmachi/)
+- [堀江](https://kodama-yuuki.jp/nishiku/horie/)
+- [九条・ドーム前](https://kodama-yuuki.jp/nishiku/kujo/)
+- [本田・川口](https://kodama-yuuki.jp/nishiku/honden/)
+
+## 府政のきほん
+- [大阪府と大阪市の違い](https://kodama-yuuki.jp/kihon/fu-to-shi/)
+- [大阪府の予算のしくみ](https://kodama-yuuki.jp/kihon/yosan/)
+
+## このサイトについて
+- [このサイトについて](https://kodama-yuuki.jp/about/): 運営者と書き方の決まり
+- [プライバシーポリシー](https://kodama-yuuki.jp/privacy/)
