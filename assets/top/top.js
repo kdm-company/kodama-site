@@ -174,6 +174,12 @@
       window.addEventListener('scroll', function () { var y = window.scrollY; sv = Math.min(160, sv + Math.abs(y - lastY) * .9); lastY = y; }, { passive: true });
       strip.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') slow = 1; });
       strip.addEventListener('pointerleave', function () { slow = 0; });
+      // マスコットを押すと、大きく跳ねて回る（12/07）
+      strip.addEventListener('click', function (e) {
+        var m = e.target.closest ? e.target.closest('.mascot') : null; if (!m || m.classList.contains('is-tap')) return;
+        m.classList.add('is-tap');
+        setTimeout(function () { m.classList.remove('is-tap'); }, 950);
+      });
       window.addEventListener('resize', measure);
       $$('img', track).forEach(function (im) { if (!im.complete) im.addEventListener('load', measure); });
       measure();

@@ -717,3 +717,59 @@ a.sns-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(27,4
 @media (hover: hover) { .more-link a:hover { text-decoration-color: var(--navy); } .more-link a:hover .more-link__a { transform: translateX(3px); } }
 .vision .more-link, .profile .more-link { text-align: center; }
 @media (min-width: 900px) { .more-link { margin-top: 36px; } .nishiku .more-link { text-align: center; } }
+
+/* ---------- マスコットの流れ（12/07 本人決定：写真の代わりに、ブロックの人形のこだまゆうきが台に立って横へ流れる） ----------
+   流れは top.js（ゆっくり左へ・ゆるく上下）。人形ごとに、ときどき跳ねる・宙返り・首をふる・のぞきこむ・2回跳ねる・まばたき・カメラのフラッシュ。
+   押すと大きく跳ねて回る。動きを減らす設定では止まったまま並ぶ */
+.strip--mascot { margin-top: 0; }
+/* 跳ねても頭が欠けないよう、上に余白をとる（流れの両はしをぼかすマスクの外は見えなくなるため） */
+.strip--mascot .strip__track { gap: 4px; padding: 76px 0 16px; }
+.strip--mascot .strip__item { height: 200px; }
+.mascot__float { position: relative; height: 100%; aspect-ratio: 440 / 600; }
+.mascot__stand { position: absolute; left: 17%; right: 17%; bottom: 7%; height: 12%; border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 35%, rgba(255,255,255,.95), rgba(226,238,250,.9) 70%); border: 1.5px solid rgba(160,186,214,.7);
+  box-shadow: 0 7px 10px -6px rgba(27,43,75,.35); transform-origin: 50% 50%; }
+.mascot__fig { position: absolute; left: 0; right: 0; top: 0; height: 93.3%; transform-origin: 50% 89%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.strip__item .mascot__fig img { display: block; width: 100%; height: 100%; max-width: none; border-radius: 0; background: none; box-shadow: none; }
+/* まばたき：目の上に肌の色を一瞬かぶせ、細い線（閉じた目）を見せる */
+.mascot__eye { position: absolute; top: 41.4%; height: 2.9%; width: 8.6%; background: #F2CFAE; opacity: 0; pointer-events: none; }
+.mascot__eye--l { left: 35.4%; } .mascot__eye--r { left: 56.2%; }
+.mascot__eye::after { content: ""; position: absolute; left: 0; right: 0; top: 42%; height: 26%; background: #231B18; border-radius: 2px; }
+.mascot__flash { position: absolute; left: 50%; top: 71.6%; width: 30%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, #fff 0 22%, rgba(255,255,255,.85) 38%, rgba(255,246,200,0) 70%); }
+@media (min-width: 900px) {
+  .strip--mascot { margin-top: 0; }
+  .strip--mascot .strip__item { height: 240px; }
+  .strip--mascot .strip__track { gap: 10px; padding: 96px 0 22px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mascot__fig { animation: var(--act) 10s var(--d, 0s) infinite both; }
+  .mascot__stand { animation: var(--sh, none) 10s var(--d, 0s) infinite both; }
+  .mascot__eye { animation: m-blink 5.4s var(--b, 0s) infinite; }
+  .mascot[data-act="hop"] { --act: m-hop; --sh: m-shadow; }
+  .mascot[data-act="hop2"] { --act: m-hop2; --sh: m-shadow2; }
+  .mascot[data-act="spin"] { --act: m-spin; --sh: m-shadow; }
+  .mascot[data-act="wobble"] { --act: m-wobble; }
+  .mascot[data-act="peek"] { --act: m-peek; }
+  .mascot__flash { animation: m-flash 10s calc(var(--d, 0s) - 3s) infinite; }
+  .mascot.is-tap .mascot__fig { animation: m-tap .9s cubic-bezier(.3,.7,.4,1) both; }
+  .mascot.is-tap .mascot__stand { animation: m-shadow-tap .9s both; }
+  .mascot.is-tap .mascot__eye { animation: m-tap-eye .9s both; }
+}
+/* 跳ねる：かがんで→伸びて跳び→着地でつぶれて戻る */
+@keyframes m-hop { 0%, 70%, 100% { transform: none; } 73% { transform: scale(1.1, .88); } 79% { transform: translateY(-24%) scale(.94, 1.07); } 85% { transform: none; } 88% { transform: scale(1.08, .92); } 92% { transform: none; } }
+@keyframes m-hop2 { 0%, 64%, 100% { transform: none; } 66% { transform: scale(1.08, .9); } 70% { transform: translateY(-14%) scale(.96, 1.05); } 74% { transform: scale(1.06, .93); } 77% { transform: translateY(-16%) scale(.96, 1.05); } 81% { transform: scale(1.07, .92); } 85% { transform: none; } }
+/* 宙返り：跳んでくるっと横に回る */
+@keyframes m-spin { 0%, 66%, 100% { transform: none; } 70% { transform: scale(1.1, .88); } 78% { transform: translateY(-28%) rotateY(180deg); } 86% { transform: translateY(0) rotateY(360deg); } 89% { transform: scale(1.08, .92) rotateY(360deg); } 93% { transform: rotateY(360deg); } }
+/* 首をふる：小刻みに左右へゆれる */
+@keyframes m-wobble { 0%, 70%, 100% { transform: none; } 73% { transform: rotate(-9deg); } 77% { transform: rotate(8deg); } 81% { transform: rotate(-6deg); } 85% { transform: rotate(4deg); } 89% { transform: rotate(-2deg); } 92% { transform: none; } }
+/* のぞきこむ：前（流れていく向き）へ身を乗り出して、びよんと戻る */
+@keyframes m-peek { 0%, 66%, 100% { transform: none; } 72% { transform: rotate(-15deg); } 82% { transform: rotate(-15deg) translateX(-5%); } 87% { transform: rotate(6deg); } 91% { transform: rotate(-3deg); } 94% { transform: rotate(1deg); } 96% { transform: none; } }
+@keyframes m-shadow { 0%, 72%, 100% { transform: none; opacity: 1; } 79% { transform: scale(.78); opacity: .7; } 86% { transform: none; opacity: 1; } }
+@keyframes m-shadow2 { 0%, 66%, 100% { transform: none; } 70%, 77% { transform: scale(.86); } 74%, 81% { transform: none; } }
+@keyframes m-blink { 0%, 92%, 100% { opacity: 0; } 93.5%, 96% { opacity: 1; } }
+@keyframes m-flash { 0%, 54%, 62%, 100% { opacity: 0; transform: scale(.4); } 56% { opacity: 1; transform: scale(1.3); } }
+/* 押したとき：大きく跳ねて1回転、目はにっこり閉じる */
+@keyframes m-tap { 0% { transform: none; } 14% { transform: scale(1.14, .84); } 46% { transform: translateY(-40%) rotateY(360deg) scale(.95, 1.08); } 74% { transform: translateY(0) rotateY(360deg) scale(1.12, .88); } 88% { transform: scale(.97, 1.04) rotateY(360deg); } 100% { transform: rotateY(360deg); } }
+@keyframes m-shadow-tap { 0%, 100% { transform: none; } 46% { transform: scale(.62); opacity: .6; } }
+@keyframes m-tap-eye { 0%, 100% { opacity: 0; } 12%, 86% { opacity: 1; } }
