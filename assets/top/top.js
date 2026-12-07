@@ -474,6 +474,9 @@
       b.y = (Math.floor(i / cols) + .5 + (rnd(i, 9) - .5) * .6) * H / rows;
     });
     var drag = null;
+    // 12/07 本人「スクロールする意図で動かしたら泡が動いてしまう」：スマホの触れ方の案を確認用だけで試す（?pond=a タップだけ／b 長押しで動かす／c 横に動かしたときだけ）。付けなければ今の動き
+    var pondMode = isPreview ? (params.get('pond') || '') : '';
+    if (pondMode) pond.setAttribute('data-touch', pondMode); else pond.removeAttribute('data-touch');
     function step(t) {
       var cx = W / 2, cy = H / 2;
       bs.forEach(function (b) {
@@ -523,24 +526,41 @@
     bs.forEach(function (b) {
       b.el.addEventListener('pointerdown', function (e) {
         if (reduce) return;
-        drag = { b: b, sx: e.clientX, sy: e.clientY, ox: b.x - e.clientX, oy: b.y - e.clientY, moved: 0 };
+        var mode = e.pointerType !== 'mouse' ? pondMode : '';
+        // live：指の動きに泡がついてくるか（a は動かない、b は長押しのあとから）
+        drag = { b: b, sx: e.clientX, sy: e.clientY, ox: b.x - e.clientX, oy: b.y - e.clientY, moved: 0, mode: mode, live: mode !== 'a' && mode !== 'b', held: false };
         if (!openItem) b.mt = 1.1;
-        b.el.setPointerCapture(e.pointerId); kick();
+        if (drag.live) b.el.setPointerCapture(e.pointerId);
+        if (mode === 'b') {
+          var pid = e.pointerId;
+          drag.timer = setTimeout(function () {
+            if (!drag || drag.b !== b || drag.moved >= 8) return;
+            drag.live = drag.held = true; b.mt = 1.25; b.el.classList.add('is-grab');
+            try { b.el.setPointerCapture(pid); } catch (_) {}
+            if (navigator.vibrate) navigator.vibrate(12);
+          }, 450);
+        }
+        kick();
       });
       b.el.addEventListener('pointermove', function (e) {
         if (!drag || drag.b !== b) return;
         drag.moved = Math.max(drag.moved, Math.abs(e.clientX - drag.sx) + Math.abs(e.clientY - drag.sy));
+        if (!drag.live) return;
         var nx = e.clientX + drag.ox, ny = e.clientY + drag.oy;
         b.vx = (nx - b.x) * .4; b.vy = (ny - b.y) * .4; b.x = nx; b.y = ny;
       });
+      // 長押しでつかんだあとは、画面がスクロールしないようにする（b）
+      b.el.addEventListener('touchmove', function (e) { if (drag && drag.b === b && drag.held) e.preventDefault(); }, { passive: false });
+      function release() { if (drag && drag.timer) clearTimeout(drag.timer); b.el.classList.remove('is-grab'); }
       function end() {
         if (!drag || drag.b !== b) return;
-        var tap = drag.moved < 8; drag = null;
+        release();
+        var tap = drag.moved < 8 && !drag.held; drag = null;
         if (tap) { b.mt = 1.3; kick(); setTimeout(function () { openCard(b.w, b.el); }, 260); }
         else if (!openItem) b.mt = 1;
       }
       b.el.addEventListener('pointerup', end);
-      b.el.addEventListener('pointercancel', function () { drag = null; if (!openItem) b.mt = 1; });
+      b.el.addEventListener('pointercancel', function () { release(); drag = null; if (!openItem) b.mt = 1; });
       // キーボードと「動きを減らす」設定では、押したらそのまま開く
       b.el.addEventListener('click', function (e) { if (e.detail === 0 || reduce) openCard(b.w, b.el); });
     });

@@ -522,6 +522,9 @@ a.atlas__pop-link:hover::after { transform: translateX(3px); }
 }
 @keyframes film { to { rotate: 360deg; } }
 .w-bubble.is-sel, .w-bubble[aria-expanded="true"] { background-color: rgba(255,255,255,.55); }
+/* 12/07 泡の触れ方の案（確認用 ?pond=a|b|c）：泡の上でも、縦のスワイプで画面がスクロールする */
+.pond[data-touch] .w-bubble { touch-action: pan-y; -webkit-touch-callout: none; }
+.w-bubble.is-grab { box-shadow: 0 0 0 5px rgba(46,69,112,.28), 0 10px 24px rgba(27,43,75,.18); }
 .w-bubble:focus-visible { outline: 3px solid var(--navy-mid); outline-offset: 3px; }
 /* 地を小さな泡がゆっくり昇る（押せない飾り） */
 .pond__bg { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
