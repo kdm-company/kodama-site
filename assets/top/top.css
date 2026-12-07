@@ -649,6 +649,8 @@ a.sns-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(27,4
 .sns-btn[data-sns="x"] { --tint: #EEEFF2; }
 .sns-btn[data-sns="youtube"] { --tint: #FDECEC; }
 .sns-btn[data-sns="tiktok"] { --tint: linear-gradient(135deg, #E8F7F8, #FCEBF0); }
+.sns-btn[data-sns="note"] { --tint: #EEF3EF; }
+.sns__list > li:nth-child(odd):last-child { grid-column: 1 / -1; } /* 12/07 note を足して5つになったので、最後の1つは横いっぱいに */
 .sns__note { margin-top: 14px; font-size: 14px; color: var(--g1); }
 .chara { position: relative; }
 .sns__text { position: relative; padding-right: 96px; }

@@ -15,7 +15,9 @@
       { id: 'instagram', name: 'Instagram', sub: '写真と動画', url: '' },
       { id: 'x', name: 'X', sub: '日々の動き', url: '' },
       { id: 'youtube', name: 'YouTube', sub: '動画', url: '' },
-      { id: 'tiktok', name: 'TikTok', sub: '短い動画', url: '' }
+      { id: 'tiktok', name: 'TikTok', sub: '短い動画', url: '' },
+      // 12/07 本人「ノートは今できているものがあるので、それを登録しておいて」
+      { id: 'note', name: 'note', sub: '文章', url: 'https://note.com/kodama_yuuki' }
     ],
     // 新着記事の一覧。無い・空なら枠ごと出さない
     newsUrl: '/news/index.json',
@@ -627,6 +629,7 @@
     instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig-g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#F9A13A"/><stop offset=".5" stop-color="#E1306C"/><stop offset="1" stop-color="#833AB4"/></linearGradient></defs><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4" fill="none" stroke="url(#ig-g)" stroke-width="2.2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="url(#ig-g)" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#C13584"/></svg>',
     x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 3h5.1l4.3 5.9L17.6 3h3l-6.6 7.7L21 21h-5.1l-4.7-6.4L5.6 21h-3l7.2-8.3z" fill="#111"/></svg>',
     youtube: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4.4" fill="#E62117"/><path d="M10 9.1l5.1 2.9-5.1 2.9z" fill="#fff"/></svg>',
+    note: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#222"/><path d="M7.4 17V8.2h5.4c2.4 0 3.8 1.3 3.8 3.6V17h-2.7v-4.9c0-1.1-.5-1.6-1.6-1.6h-2.2V17z" fill="#fff"/></svg>',
     tiktok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.2 3h3c.3 2.2 1.7 3.7 3.9 4v3c-1.5 0-2.9-.5-3.9-1.2V15a6 6 0 1 1-6-6v3.1a2.9 2.9 0 1 0 3 2.9z" fill="#25F4EE" transform="translate(-.8 .6)"/><path d="M14.2 3h3c.3 2.2 1.7 3.7 3.9 4v3c-1.5 0-2.9-.5-3.9-1.2V15a6 6 0 1 1-6-6v3.1a2.9 2.9 0 1 0 3 2.9z" fill="#FE2C55" transform="translate(.8 -.4)"/><path d="M14.2 3h3c.3 2.2 1.7 3.7 3.9 4v3c-1.5 0-2.9-.5-3.9-1.2V15a6 6 0 1 1-6-6v3.1a2.9 2.9 0 1 0 3 2.9z" fill="#111"/></svg>'
   };
   var snsBox = $('[data-sns]');
