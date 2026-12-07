@@ -522,3 +522,54 @@ main .sec[id] { scroll-margin-top: var(--head); }
 .pf-mascot__stand { position: absolute; left: 17%; right: 17%; bottom: 3%; height: 11%; border-radius: 50%;
   background: radial-gradient(ellipse at 50% 35%, rgba(255,255,255,.95), rgba(226,238,250,.9) 70%); border: 1.5px solid rgba(160,186,214,.7); box-shadow: 0 7px 10px -6px rgba(27,43,75,.35); }
 @media (min-width: 900px) { .pf-mascot { width: 240px; margin-top: 8px; } }
+
+/* ---------- 記事（12/07 SEO。/news/ と /news/<スラッグ>/。飾りの線・色帯は使わない） ---------- */
+.nw-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 13.5px; color: var(--g1); }
+.nw-meta a { display: inline-flex; align-items: center; min-height: 32px; padding: 2px 12px; border-radius: 999px; background: var(--cream); color: var(--navy); font-weight: 700; text-decoration: none; }
+.nw-answer { margin-top: 22px; padding: 20px 20px 22px; border-radius: 16px; background: var(--cream); }
+.nw-answer__h { font-size: 13px; font-weight: 700; letter-spacing: .12em; color: var(--g1); }
+.nw-answer .sp-prose { margin-top: 8px; }
+.nw-answer .sp-prose p { font-weight: 500; }
+.nw-h2 { margin-top: 56px; scroll-margin-top: calc(var(--head, 64px) + 16px); }
+.sp-nw .toc { margin-top: 32px; }
+.nw-body .sp-h3 { margin-top: 1.8em; }
+.nw-list { margin: 1em 0 0 1.4em; font-size: 15.5px; line-height: 1.95; color: var(--ink); }
+.nw-list li + li { margin-top: .3em; }
+ol.nw-list { list-style: decimal; } ul.nw-list { list-style: disc; }
+.nw-quote { margin: 1.2em 0 0; padding: 14px 18px; border-radius: 12px; background: #F4F6F9; }
+.nw-quote p { font-size: 15.5px; line-height: 1.95; color: var(--navy); }
+.nw-fig { margin-top: 1.4em; }
+.nw-fig img { width: 100%; height: auto; border-radius: 14px; }
+.nw-fig figcaption { margin-top: 8px; font-size: 13px; color: var(--g1); }
+.nw-video { margin-top: 24px; }
+.nw-video a { position: relative; display: block; overflow: hidden; border-radius: 16px; background: #000; aspect-ratio: 16 / 9; text-decoration: none; }
+.nw-video img { width: 100%; height: 100%; object-fit: cover; opacity: .85; }
+.nw-video__play { position: absolute; left: 50%; top: 50%; width: 68px; height: 48px; margin: -24px 0 0 -34px; border-radius: 14px; background: #E52D27; }
+.nw-video__play::after { content: ""; position: absolute; left: 28px; top: 14px; border-style: solid; border-width: 10px 0 10px 16px; border-color: transparent transparent transparent #fff; }
+.nw-video__t { position: absolute; left: 14px; bottom: 12px; padding: 4px 10px; border-radius: 8px; background: rgba(0,0,0,.6); color: #fff; font-size: 13px; font-weight: 700; }
+.nw-opinion { margin-top: 56px; padding: 4px 20px 24px; border-radius: 18px; background: var(--cream); }
+.nw-opinion .nw-h2 { margin-top: 24px; }
+.nw-faq { margin-top: 18px; }
+.nw-faq > div { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.nw-faq > div:first-child { border-top: 1px solid var(--line); }
+.nw-faq dt { font-size: 16.5px; font-weight: 700; line-height: 1.6; color: var(--navy); }
+.nw-faq dt::before { content: "Q. "; }
+.nw-faq dd.sp-prose { margin-top: 6px; }
+.nw-author { display: flex; align-items: center; gap: 16px; margin-top: 56px; padding: 18px; border-radius: 16px; background: #F4F6F9; }
+.nw-author img { flex: none; width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; }
+.nw-author__h { font-size: 12.5px; font-weight: 700; letter-spacing: .12em; color: var(--g1); }
+.nw-author__n { margin-top: 2px; font-size: 15px; color: var(--ink); }
+.nw-author a { display: inline-flex; align-items: center; min-height: 40px; font-size: 14.5px; font-weight: 700; color: var(--navy); }
+.nw-cats ul { display: flex; flex-wrap: wrap; gap: 8px; }
+.nw-cats a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 16px; border-radius: 999px; background: #F4F6F9; color: var(--navy); font-size: 14.5px; font-weight: 700; text-decoration: none; }
+.nw-cats a[aria-current] { background: var(--navy); color: #fff; }
+.nw-items { margin-top: 26px; }
+.nw-items a { gap: 4px; }
+.nw-item__d { font-size: 14px; line-height: 1.75; color: var(--g1); }
+.nw-item__c { font-size: 12.5px; font-weight: 700; color: var(--g2); }
+@media (min-width: 900px) {
+  .nw-answer { padding: 26px 30px 28px; }
+  .nw-opinion { padding: 8px 32px 30px; }
+  .nw-items a { grid-template-columns: 140px 1fr; }
+  .nw-items a > :not(time) { grid-column: 2; }
+}
