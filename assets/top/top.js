@@ -451,7 +451,8 @@
     var area = 0;
     var bs = shown.map(function (w, i) {
       var f = fs(w), lines = w.word.split('\n'), len = Math.max.apply(null, lines.map(function (l) { return l.length; }));
-      var base = (pc ? { l: 104, m: 88, s: 76 } : { l: 94, m: 80, s: 70 })[w.size] * k * (0.94 + rnd(i, 1) * 0.14);
+      // 12/07 本人「E案」：スマホは泡を少し小さく（短い言葉の泡だけ。長い言葉は文字の幅で決まる）
+      var base = (pc ? { l: 104, m: 88, s: 76 } : { l: 86, m: 74, s: 64 })[w.size] * k * (0.94 + rnd(i, 1) * 0.14);
       var d = Math.max(base, len * f + (pc ? 34 : 28) * k, lines.length > 1 ? lines.length * f * 1.32 + 44 * k : 0);
       var r0 = d / 2;
       area += Math.PI * (r0 + 4) * (r0 + 4);
@@ -464,8 +465,8 @@
       return { el: el, w: w, r0: r0, r: r0, m: 1, mt: 1, x: 0, y: 0, vx: 0, vy: 0, i: i,
         bw: .0007 + rnd(i, 4) * .0007, bp: rnd(i, 5) * 6.28, ww: .0011 + rnd(i, 6) * .0008, wp: rnd(i, 7) * 6.28 };
     });
-    // 泡の数に合わせて高さを決める（ぎゅうぎゅうにも、すかすかにもならないように）
-    H = Math.round(Math.max(pc ? 560 : 620, Math.min(pc ? 820 : 1100, area / W / (pc ? .5 : .62))));
+    // 泡の数に合わせて高さを決める（ぎゅうぎゅうにも、すかすかにもならないように）。12/07 E案：スマホは詰めて短く（.62→.74、最低 620→460、最大 1100→860）
+    H = Math.round(Math.max(pc ? 560 : 460, Math.min(pc ? 820 : 860, area / W / (pc ? .5 : .74))));
     pond.style.setProperty('--ph', H + 'px');
     // 最初は全体に散らして置く
     var cols = Math.max(3, Math.round(Math.sqrt(bs.length * W / H))), rows = Math.ceil(bs.length / cols);
@@ -474,9 +475,6 @@
       b.y = (Math.floor(i / cols) + .5 + (rnd(i, 9) - .5) * .6) * H / rows;
     });
     var drag = null;
-    // 12/07 本人「スクロールする意図で動かしたら泡が動いてしまう」：スマホの触れ方の案を確認用だけで試す（?pond=a タップだけ／b 長押しで動かす／c 横に動かしたときだけ）。付けなければ今の動き
-    var pondMode = isPreview ? (params.get('pond') || '') : '';
-    if (pondMode) pond.setAttribute('data-touch', pondMode); else pond.removeAttribute('data-touch');
     function step(t) {
       var cx = W / 2, cy = H / 2;
       bs.forEach(function (b) {
@@ -526,41 +524,24 @@
     bs.forEach(function (b) {
       b.el.addEventListener('pointerdown', function (e) {
         if (reduce) return;
-        var mode = e.pointerType !== 'mouse' ? pondMode : '';
-        // live：指の動きに泡がついてくるか（a は動かない、b は長押しのあとから）
-        drag = { b: b, sx: e.clientX, sy: e.clientY, ox: b.x - e.clientX, oy: b.y - e.clientY, moved: 0, mode: mode, live: mode !== 'a' && mode !== 'b', held: false };
+        drag = { b: b, sx: e.clientX, sy: e.clientY, ox: b.x - e.clientX, oy: b.y - e.clientY, moved: 0 };
         if (!openItem) b.mt = 1.1;
-        if (drag.live) b.el.setPointerCapture(e.pointerId);
-        if (mode === 'b') {
-          var pid = e.pointerId;
-          drag.timer = setTimeout(function () {
-            if (!drag || drag.b !== b || drag.moved >= 8) return;
-            drag.live = drag.held = true; b.mt = 1.25; b.el.classList.add('is-grab');
-            try { b.el.setPointerCapture(pid); } catch (_) {}
-            if (navigator.vibrate) navigator.vibrate(12);
-          }, 450);
-        }
-        kick();
+        b.el.setPointerCapture(e.pointerId); kick();
       });
       b.el.addEventListener('pointermove', function (e) {
         if (!drag || drag.b !== b) return;
         drag.moved = Math.max(drag.moved, Math.abs(e.clientX - drag.sx) + Math.abs(e.clientY - drag.sy));
-        if (!drag.live) return;
         var nx = e.clientX + drag.ox, ny = e.clientY + drag.oy;
         b.vx = (nx - b.x) * .4; b.vy = (ny - b.y) * .4; b.x = nx; b.y = ny;
       });
-      // 長押しでつかんだあとは、画面がスクロールしないようにする（b）
-      b.el.addEventListener('touchmove', function (e) { if (drag && drag.b === b && drag.held) e.preventDefault(); }, { passive: false });
-      function release() { if (drag && drag.timer) clearTimeout(drag.timer); b.el.classList.remove('is-grab'); }
       function end() {
         if (!drag || drag.b !== b) return;
-        release();
-        var tap = drag.moved < 8 && !drag.held; drag = null;
+        var tap = drag.moved < 8; drag = null;
         if (tap) { b.mt = 1.3; kick(); setTimeout(function () { openCard(b.w, b.el); }, 260); }
         else if (!openItem) b.mt = 1;
       }
       b.el.addEventListener('pointerup', end);
-      b.el.addEventListener('pointercancel', function () { release(); drag = null; if (!openItem) b.mt = 1; });
+      b.el.addEventListener('pointercancel', function () { drag = null; if (!openItem) b.mt = 1; });
       // キーボードと「動きを減らす」設定では、押したらそのまま開く
       b.el.addEventListener('click', function (e) { if (e.detail === 0 || reduce) openCard(b.w, b.el); });
     });

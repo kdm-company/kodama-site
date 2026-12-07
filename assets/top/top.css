@@ -491,7 +491,7 @@ a.atlas__pop-link:hover::after { transform: translateX(3px); }
   position: absolute; left: 0; top: 0; width: var(--d); height: var(--d); padding: 0; border: 0; border-radius: 50%;
   display: grid; place-items: center; text-align: center; font-size: var(--fs); line-height: 1.32; white-space: pre-line; font-feature-settings: "palt";
   color: var(--navy); font-weight: 700; letter-spacing: .04em; cursor: pointer; -webkit-tap-highlight-color: transparent;
-  user-select: none; -webkit-user-select: none; touch-action: none; will-change: transform;
+  user-select: none; -webkit-user-select: none; touch-action: pan-y; -webkit-touch-callout: none; will-change: transform; /* 12/07 本人「C案」：縦のスワイプは画面のスクロール、横に動かしたときだけ泡がついてくる */
   /* 膜：中ほどは透け、縁へいくほど色と白が濃くなる。下側は膜が厚く、少し色が濃い */
   background:
     radial-gradient(closest-side, rgba(255,255,255,.10) 0 52%, rgba(255,255,255,.04) 64%, rgba(170,210,255,.20) 80%, rgba(206,190,255,.28) 90%, rgba(255,255,255,.78) 99%, rgba(255,255,255,0) 100%),
@@ -522,9 +522,6 @@ a.atlas__pop-link:hover::after { transform: translateX(3px); }
 }
 @keyframes film { to { rotate: 360deg; } }
 .w-bubble.is-sel, .w-bubble[aria-expanded="true"] { background-color: rgba(255,255,255,.55); }
-/* 12/07 泡の触れ方の案（確認用 ?pond=a|b|c）：泡の上でも、縦のスワイプで画面がスクロールする */
-.pond[data-touch] .w-bubble { touch-action: pan-y; -webkit-touch-callout: none; }
-.w-bubble.is-grab { box-shadow: 0 0 0 5px rgba(46,69,112,.28), 0 10px 24px rgba(27,43,75,.18); }
 .w-bubble:focus-visible { outline: 3px solid var(--navy-mid); outline-offset: 3px; }
 /* 地を小さな泡がゆっくり昇る（押せない飾り） */
 .pond__bg { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
