@@ -8,7 +8,7 @@ const HOST = 'kodama-yuuki.jp';
 // ページを消さずに Retry-After の日時のあとに来直す（noindex・404・パスワードより、公開に戻したあとの回復が早い）。
 // robots.txt・sitemap.xml・Search Console の確認用ファイル・IndexNow の鍵・画像などはそのまま返す。
 // 公開に戻すときは PAUSE を false にして出し直し、IndexNow とサイトマップを送り直す。
-const PAUSE = false;
+const PAUSE = true; // 12/07 本人「おすすめにしておいて」：13日まで止める
 const RETRY_AFTER = 'Sat, 12 Dec 2026 15:00:00 GMT'; // 2026年12月13日 0時（日本時間）
 const PASS = ['/robots.txt', '/sitemap.xml', '/llms.txt', '/google62452ecbb5083985.html', '/google62452ecbb5083985', '/b81b75fd6a8e6dead04d5b3be5209f9c.txt'];
 const PAUSE_HTML = `<!DOCTYPE html>
