@@ -437,8 +437,9 @@ main .sec[id] { scroll-margin-top: var(--head); }
 .gd-defs { margin: 22px 0 0; display: grid; gap: 0; max-width: 52em; }
 .gd-defs > div { display: grid; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .gd-defs > div:first-child { border-top: 1px solid var(--line); }
-.gd-defs dt { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.gd-defs dt b { font-size: 16.5px; color: var(--navy); }
+.gd-defs dt { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
+/* 12/14 名前の欄は数字に押されて縮まない（入りきらないときは数字を次の行へ）。本人「改行崩れを直して」 */
+.gd-defs dt b { flex: 1 0 auto; max-width: 100%; font-size: 16.5px; color: var(--navy); }
 .gd-defs dt span { font-size: 20px; font-weight: 800; color: var(--navy); font-feature-settings: "tnum"; white-space: nowrap; }
 .gd-defs dd { margin: 0; font-size: 14.5px; line-height: 1.8; color: var(--g1); }
 @media (min-width: 900px) { .gd-defs > div { grid-template-columns: 300px 1fr; gap: 28px; align-items: baseline; } .gd-defs dt span { font-size: 22px; } }
