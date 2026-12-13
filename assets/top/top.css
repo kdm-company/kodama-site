@@ -246,21 +246,20 @@ html.no-glass .gnav__panel { background: #fff; }
   .hero__area { font-size: clamp(24px, 2.22vw, 36px); }
   .hero__fullname { font-size: clamp(80px, min(6.95vw, 11.7vh), 108px); text-shadow: 0 0 10px rgba(8,22,44,.85), 0 0 28px rgba(8,22,44,.72); }
 }
-/* 12/14 本人「H3 のストロークや色を提案して」：確認用で ?name=1〜4（top.js が html に data-hname を付ける）。位置・大きさは変えない */
+/* 12/14 本人「3の方向性で小さい文字は色つけない。名前の方はストロークを変えてください。色も」：確認用で ?name=1〜4。
+   上の「大阪市西区」はどの案も白い字に紺の縁。名前はネクタイの水色（写真から測った #85ADE3、濃い所 #698ABE）をもとに縁と色を変える */
 @media (min-width: 900px) {
   [data-hname] .hero__fullname, [data-hname] .hero__area { paint-order: stroke fill; }
-  /* 1 紺の細い縁：字はそのまま白。縁は細めで品よく */
-  [data-hname="1"] .hero__fullname { -webkit-text-stroke: .045em #13213D; text-shadow: 0 .03em .09em rgba(8,22,44,.5); }
-  [data-hname="1"] .hero__area { -webkit-text-stroke: .12em #13213D; text-shadow: 0 1px 4px rgba(8,22,44,.5); }
-  /* 2 紺の縁＋上を朝日の黄：キャッチの「希望」の朝日の色を「大阪市西区」に */
-  [data-hname="2"] .hero__fullname { -webkit-text-stroke: .055em #13213D; text-shadow: 0 .03em .09em rgba(8,22,44,.5); }
-  [data-hname="2"] .hero__area { color: #F6DE97; -webkit-text-stroke: .13em #13213D; text-shadow: 0 1px 4px rgba(8,22,44,.5); }
-  /* 3 紺の縁＋上をネクタイの水色 */
-  [data-hname="3"] .hero__fullname { -webkit-text-stroke: .055em #13213D; text-shadow: 0 .03em .09em rgba(8,22,44,.5); }
-  [data-hname="3"] .hero__area { color: #A9D2F5; -webkit-text-stroke: .13em #13213D; text-shadow: 0 1px 4px rgba(8,22,44,.5); }
-  /* 4 名前を淡いクリーム＋紺の縁、上は朝日の黄：白いシャツと名前の白が重ならないよう、名前をほんのり温かい色に */
-  [data-hname="4"] .hero__fullname { color: #FFF4D6; -webkit-text-stroke: .06em #13213D; text-shadow: 0 .035em .1em rgba(8,22,44,.55); }
-  [data-hname="4"] .hero__area { color: #F6DE97; -webkit-text-stroke: .13em #13213D; text-shadow: 0 1px 4px rgba(8,22,44,.5); }
+  [data-hname] .hero__area { -webkit-text-stroke: .13em #13213D; text-shadow: 0 1px 4px rgba(8,22,44,.5); }
+  /* 1 白い字＋ネクタイの水色の縁 */
+  [data-hname="1"] .hero__fullname { -webkit-text-stroke: .06em #85ADE3; text-shadow: 0 .03em .1em rgba(8,22,44,.6); }
+  /* 2 白い字＋深い青の縁（紺とネクタイの間の青） */
+  [data-hname="2"] .hero__fullname { -webkit-text-stroke: .06em #2E5C9E; text-shadow: 0 .03em .1em rgba(8,22,44,.55); }
+  /* 3 白い字＋二重の縁（内側にネクタイの水色、外側に紺） */
+  [data-hname="3"] .hero__fullname { -webkit-text-stroke: .09em #85ADE3;
+    text-shadow: .065em 0 0 #13213D, -.065em 0 0 #13213D, 0 .065em 0 #13213D, 0 -.065em 0 #13213D, .046em .046em 0 #13213D, -.046em .046em 0 #13213D, .046em -.046em 0 #13213D, -.046em -.046em 0 #13213D, 0 .07em .14em rgba(8,22,44,.55); }
+  /* 4 ほんのり水色の白い字＋紺の縁 */
+  [data-hname="4"] .hero__fullname { color: #EAF3FD; -webkit-text-stroke: .06em #13213D; text-shadow: 0 .03em .1em rgba(8,22,44,.5); }
 }
 /* 幅の狭い PC：キャッチの終わりが顔にかからないよう、人物を少し右へ */
 @media (min-width: 900px) and (max-width: 1180px) { .hero__photo { left: 74%; } }
