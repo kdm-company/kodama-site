@@ -50,8 +50,8 @@
   if (reduce || mq('(prefers-reduced-transparency: reduce)') || !glassOk || weak) doc.classList.add('no-glass');
   var params = new URLSearchParams(location.search);
   var isPreview = !!window.KODAMA_PREVIEW;
-  // 12/14 PC のトップの名前の見やすさの案（確認用だけ ?name=a|b|c）
-  if (isPreview && /^[abc]$/.test(params.get('name') || '')) doc.setAttribute('data-hname', params.get('name'));
+  // 12/14 PC のトップの名前の縁と色の案（確認用だけ ?name=1〜4）
+  if (isPreview && /^[1-4]$/.test(params.get('name') || '')) doc.setAttribute('data-hname', params.get('name'));
 
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }

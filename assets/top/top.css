@@ -107,9 +107,9 @@ ul, ol { list-style: none; }
 .site-head { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--head); background: #fff; color: var(--navy); box-shadow: 0 1px 0 var(--line); }
 .site-head__in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: calc(1280px + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); }
 .logo { display: flex; flex-direction: column; text-decoration: none; color: var(--navy); line-height: 1.15; }
-.logo__sub { font-size: 11.5px; font-weight: 700; letter-spacing: .14em; color: var(--g1); white-space: nowrap; }
+.logo__sub { font-size: 13.5px; font-weight: 700; letter-spacing: .14em; color: var(--g1); white-space: nowrap; }
 .logo__ja { font-family: var(--display); font-weight: 800; font-size: 25px; letter-spacing: .06em; white-space: nowrap; margin-left: -.13em; } /* 12/14 本人「重みで左揃え」：「こ」は字の箱の中で右に寄っているので、黒い部分の重さの左端（全体の1割が入る位置）を上の「大」とそろえる。実測でスマホ 3.25px・PC 3.6px ＝ 0.13em */
-@media (min-width: 900px) { .logo__sub { font-size: 12px; } .logo__ja { font-size: 28px; } }
+@media (min-width: 900px) { .logo__sub { font-size: 14.5px; } .logo__ja { font-size: 28px; } } /* 12/14 本人「L1」：上の「大阪市西区」を大きく（12→14.5px。スマホは 11.5→13.5px） */
 .gnav__list { display: flex; gap: 4px; }
 .gnav a { display: block; padding: 10px 12px; text-decoration: none; font-size: 15px; font-weight: 700; white-space: nowrap; position: relative; }
 .gnav a[aria-current="true"]::after, .gnav a[aria-current="page"]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; background: var(--shu); }
@@ -242,23 +242,25 @@ html.no-glass .gnav__panel { background: #fff; }
   }
   .hero__col + .hero__col { padding-top: 0; }
   .hero__id { position: absolute; left: 50%; bottom: 7%; translate: -50% 0; text-align: center; }
-  .hero__area { font-size: clamp(20px, 1.8vw, 28px); }
-  .hero__fullname { font-size: clamp(88px, min(8vw, 13.5vh), 124px); text-shadow: 0 0 10px rgba(8,22,44,.85), 0 0 28px rgba(8,22,44,.72); }
+  /* 12/14 本人「H3」：上の「大阪市西区」を大きく、名前を少し小さく（1440×900 で 約26→32px・115→100px） */
+  .hero__area { font-size: clamp(24px, 2.22vw, 36px); }
+  .hero__fullname { font-size: clamp(80px, min(6.95vw, 11.7vh), 108px); text-shadow: 0 0 10px rgba(8,22,44,.85), 0 0 28px rgba(8,22,44,.72); }
 }
-/* 12/14 本人「PC トップの名前は位置は変えずに縁取りなどで視認性を高めて。複数案」：確認用で ?name=a|b|c（top.js が html に data-hname を付ける）。位置・大きさ・字は変えない */
+/* 12/14 本人「H3 のストロークや色を提案して」：確認用で ?name=1〜4（top.js が html に data-hname を付ける）。位置・大きさは変えない */
 @media (min-width: 900px) {
-  /* A：くっきり縁取り（縁は文字の外側だけに付け、字を細らせない） */
-  [data-hname="a"] .hero__fullname, [data-hname="c"] .hero__fullname { -webkit-text-stroke: .075em #13213D; paint-order: stroke fill; text-shadow: 0 .035em .09em rgba(8,22,44,.55); }
-  [data-hname="a"] .hero__area, [data-hname="c"] .hero__area { -webkit-text-stroke: .16em #13213D; paint-order: stroke fill; text-shadow: 0 1px 4px rgba(8,22,44,.6); }
-  [data-hname="c"] .hero__fullname { -webkit-text-stroke-width: .055em; }
-  [data-hname="c"] .hero__area { -webkit-text-stroke-width: .12em; }
-  /* B：名前の後ろだけ、楕円にぼかして暗くする（文字は今の白と影のまま） */
-  [data-hname="b"] .hero__id::before, [data-hname="c"] .hero__id::before {
-    content: ""; position: absolute; z-index: -1; left: -16%; right: -16%; top: -22%; bottom: -26%; border-radius: 50%;
-    background: radial-gradient(closest-side, rgba(12,24,48,.66), rgba(12,24,48,.42) 58%, rgba(12,24,48,0)); pointer-events: none;
-  }
-  [data-hname="c"] .hero__id::before { background: radial-gradient(closest-side, rgba(12,24,48,.5), rgba(12,24,48,.3) 58%, rgba(12,24,48,0)); }
-  [data-hname] .hero__id { isolation: isolate; }
+  [data-hname] .hero__fullname, [data-hname] .hero__area { paint-order: stroke fill; }
+  /* 1 紺の細い縁：字はそのまま白。縁は細めで品よく */
+  [data-hname="1"] .hero__fullname { -webkit-text-stroke: .045em #13213D; text-shadow: 0 .03em .09em rgba(8,22,44,.5); }
+  [data-hname="1"] .hero__area { -webkit-text-stroke: .12em #13213D; text-shadow: 0 1px 4px rgba(8,22,44,.5); }
+  /* 2 紺の縁＋上を朝日の黄：キャッチの「希望」の朝日の色を「大阪市西区」に */
+  [data-hname="2"] .hero__fullname { -webkit-text-stroke: .055em #13213D; text-shadow: 0 .03em .09em rgba(8,22,44,.5); }
+  [data-hname="2"] .hero__area { color: #F6DE97; -webkit-text-stroke: .13em #13213D; text-shadow: 0 1px 4px rgba(8,22,44,.5); }
+  /* 3 紺の縁＋上をネクタイの水色 */
+  [data-hname="3"] .hero__fullname { -webkit-text-stroke: .055em #13213D; text-shadow: 0 .03em .09em rgba(8,22,44,.5); }
+  [data-hname="3"] .hero__area { color: #A9D2F5; -webkit-text-stroke: .13em #13213D; text-shadow: 0 1px 4px rgba(8,22,44,.5); }
+  /* 4 名前を淡いクリーム＋紺の縁、上は朝日の黄：白いシャツと名前の白が重ならないよう、名前をほんのり温かい色に */
+  [data-hname="4"] .hero__fullname { color: #FFF4D6; -webkit-text-stroke: .06em #13213D; text-shadow: 0 .035em .1em rgba(8,22,44,.55); }
+  [data-hname="4"] .hero__area { color: #F6DE97; -webkit-text-stroke: .13em #13213D; text-shadow: 0 1px 4px rgba(8,22,44,.5); }
 }
 /* 幅の狭い PC：キャッチの終わりが顔にかからないよう、人物を少し右へ */
 @media (min-width: 900px) and (max-width: 1180px) { .hero__photo { left: 74%; } }
