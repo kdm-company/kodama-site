@@ -574,3 +574,7 @@ ol.nw-list { list-style: decimal; } ul.nw-list { list-style: disc; }
   .nw-items a { grid-template-columns: 140px 1fr; }
   .nw-items a > :not(time) { grid-column: 2; }
 }
+
+/* はじめての方へ（12/14 夜）：手引きの入口は、PC では3列（6つを 3＋3 に。4列だと右に穴が空く） */
+.sp-first .nk-guide__l { margin-top: 18px; }
+@media (min-width: 900px) { .sp-first .nk-guide__l { grid-template-columns: repeat(3, 1fr); max-width: 760px; } }

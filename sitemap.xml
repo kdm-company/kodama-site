@@ -2,9 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://kodama-yuuki.jp/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://kodama-yuuki.jp/policy/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://kodama-yuuki.jp/hajimete/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://kodama-yuuki.jp/about/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://kodama-yuuki.jp/privacy/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://kodama-yuuki.jp/nishiku/guide/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://kodama-yuuki.jp/nishiku/guide/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://kodama-yuuki.jp/nishiku/guide/gakko/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://kodama-yuuki.jp/nishiku/guide/bousai/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://kodama-yuuki.jp/nishiku/guide/kosodate/</loc><lastmod>2026-12-05</lastmod></url>
@@ -16,6 +17,10 @@
   <url><loc>https://kodama-yuuki.jp/nishiku/guide/kaigo/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://kodama-yuuki.jp/nishiku/guide/hoiku/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://kodama-yuuki.jp/nishiku/guide/okuyami/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://kodama-yuuki.jp/nishiku/guide/mansion/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://kodama-yuuki.jp/nishiku/guide/koen/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://kodama-yuuki.jp/nishiku/guide/ninshin/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://kodama-yuuki.jp/nishiku/guide/gakudo/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://kodama-yuuki.jp/nishiku/data/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://kodama-yuuki.jp/kihon/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://kodama-yuuki.jp/kihon/fu-to-shi/</loc><lastmod>2026-12-05</lastmod></url>
@@ -37,6 +42,7 @@
   <url><loc>https://kodama-yuuki.jp/topics/futoko/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://kodama-yuuki.jp/topics/hitode-busoku/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://kodama-yuuki.jp/topics/atotsugi/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://kodama-yuuki.jp/topics/kokuho/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://kodama-yuuki.jp/policy/chusho/sasae/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://kodama-yuuki.jp/policy/kosodate/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://kodama-yuuki.jp/policy/chusho/</loc><lastmod>2026-12-07</lastmod></url>

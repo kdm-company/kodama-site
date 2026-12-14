@@ -6,6 +6,7 @@
 
 ## こだまゆうきについて
 - [プロフィール](https://kodama-yuuki.jp/profile/): 経歴と仕事のこと
+- [はじめての方へ](https://kodama-yuuki.jp/hajimete/): どんな人で、何に取り組んでいるかの短いまとめ
 - [次の世代に残せる政治](https://kodama-yuuki.jp/vision/): 目指す政治
 - [政策（3つの柱）](https://kodama-yuuki.jp/policy/): 子育て・中小企業・大阪市存続
 
@@ -18,11 +19,15 @@
 ## 西区くらしの手引き
 - [手引きの目次](https://kodama-yuuki.jp/nishiku/guide/)
 - [西区に引っ越したら](https://kodama-yuuki.jp/nishiku/guide/hikkoshi/): 転入届などの届け出の順番
+- [妊娠がわかったら](https://kodama-yuuki.jp/nishiku/guide/ninshin/): 妊娠届・妊婦健診・給付金・保険料の届け出
 - [子どもが生まれたら](https://kodama-yuuki.jp/nishiku/guide/shussan/): 出生届・児童手当・健診の順番
 - [介護が必要になったら](https://kodama-yuuki.jp/nishiku/guide/kaigo/): 地域包括支援センター・介護保険の申請・見守り
 - [子育て](https://kodama-yuuki.jp/nishiku/guide/kosodate/): 子育ての窓口・保育の申込み・預け先
 - [学校](https://kodama-yuuki.jp/nishiku/guide/gakko/): 小学校・中学校と学校選択制
+- [学童・放課後](https://kodama-yuuki.jp/nishiku/guide/gakudo/): いきいきと放課後児童クラブの時間・料金・申込み
+- [公園](https://kodama-yuuki.jp/nishiku/guide/koen/): 公園の窓口・決まり・行事で使うとき
 - [防災](https://kodama-yuuki.jp/nishiku/guide/bousai/): 避難所・ハザードマップ・津波の備え
+- [マンションの防災](https://kodama-yuuki.jp/nishiku/guide/mansion/): 災害のときの動き方・備え・管理組合の支え
 - [ごみの出し方・粗大ごみ](https://kodama-yuuki.jp/nishiku/guide/gomi/)
 - [休日・夜間の医療](https://kodama-yuuki.jp/nishiku/guide/iryo/)
 - [区役所の手続き](https://kodama-yuuki.jp/nishiku/guide/tetsuzuki/)
@@ -59,6 +64,7 @@
 - [不登校](https://kodama-yuuki.jp/topics/futoko/): 大阪市の人数と、学びの場・相談先
 - [人手不足](https://kodama-yuuki.jp/topics/hitode-busoku/): 大阪の求人の数字と、使える支え
 - [後継ぎ](https://kodama-yuuki.jp/topics/atotsugi/): 事業承継の相談先と、税の特例の期限
+- [国保](https://kodama-yuuki.jp/topics/kokuho/): 府内で同じ保険料の決まり方と、問い合わせ先
 
 ## このサイトについて
 - [このサイトについて](https://kodama-yuuki.jp/about/): 運営者と書き方の決まり
