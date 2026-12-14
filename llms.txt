@@ -39,7 +39,11 @@
 ## 府政のきほん
 - [大阪府と大阪市の違い](https://kodama-yuuki.jp/kihon/fu-to-shi/)
 - [大阪府の予算のしくみ](https://kodama-yuuki.jp/kihon/yosan/)
-- [府議選のきほん（西区）](https://kodama-yuuki.jp/kihon/senkyo/): 次の大阪府議会議員選挙の日程・西区で選ぶ人数・投票のしかた
+- [大阪市西区の選挙 2027](https://kodama-yuuki.jp/kihon/senkyo/): 2027年4月11日の4つの選挙の日程・西区で選ぶ人数・投票のしかた
+- [西区の投票所](https://kodama-yuuki.jp/kihon/senkyo/tohyojo/): 15か所の場所と、自分の投票所の調べ方
+- [期日前投票・不在者投票](https://kodama-yuuki.jp/kihon/senkyo/kijitsumae/): 投票日に行けないときの場所・時間・持ち物
+- [大阪府議会議員選挙（西区）](https://kodama-yuuki.jp/kihon/senkyo/fugisen/): 西区で選ぶ人数・府議会の定数・府議会議員の仕事
+- [西区のこれまでの選挙](https://kodama-yuuki.jp/kihon/senkyo/kekka/): 府議会議員選挙・市議会議員選挙の結果と投票率
 - [大阪都構想の住民投票](https://kodama-yuuki.jp/kihon/jumin-tohyo/): いつ行われるか・何を決めるか・投票できる人・結果の決まり方
 - [都構想で西区はどうなるか](https://kodama-yuuki.jp/kihon/tokubetsuku-nishiku/): 西区が入る特別区・西区役所の窓口・仕事の担当（案）
 - [過去2回の住民投票の結果](https://kodama-yuuki.jp/kihon/jumin-tohyo-kako/): 2015年・2020年の票数と投票率
