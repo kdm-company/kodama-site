@@ -48,6 +48,18 @@
 - [都構想で西区はどうなるか](https://kodama-yuuki.jp/kihon/tokubetsuku-nishiku/): 西区が入る特別区・西区役所の窓口・仕事の担当（案）
 - [過去2回の住民投票の結果](https://kodama-yuuki.jp/kihon/jumin-tohyo-kako/): 2015年・2020年の票数と投票率
 
+## 暮らしの気になる
+
+- [暮らしの気になる（一覧）](https://kodama-yuuki.jp/topics/): 言葉ごとに、公的な数字と、こだまゆうきの考え
+- [介護保険](https://kodama-yuuki.jp/topics/kaigo-hoken/): 大阪市の介護保険料が全国で最も高い理由と、西区の相談先
+- [水道](https://kodama-yuuki.jp/topics/suido/): 大阪市の水道管の古さと、更新の計画
+- [防災](https://kodama-yuuki.jp/topics/bousai/): 西区の津波・高潮の想定と、三大水門の建て替え
+- [保育](https://kodama-yuuki.jp/topics/hoiku/): 西区の利用保留の人数と、保育士の確保
+- [学童保育](https://kodama-yuuki.jp/topics/gakudo/): 西区の放課後の居場所と、時間・料金
+- [不登校](https://kodama-yuuki.jp/topics/futoko/): 大阪市の人数と、学びの場・相談先
+- [人手不足](https://kodama-yuuki.jp/topics/hitode-busoku/): 大阪の求人の数字と、使える支え
+- [後継ぎ](https://kodama-yuuki.jp/topics/atotsugi/): 事業承継の相談先と、税の特例の期限
+
 ## このサイトについて
 - [このサイトについて](https://kodama-yuuki.jp/about/): 運営者と書き方の決まり
 - [プライバシーポリシー](https://kodama-yuuki.jp/privacy/)
