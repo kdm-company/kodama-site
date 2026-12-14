@@ -383,9 +383,7 @@
   var words = $('#words');
   var stopWords = function () {};
   var shown = WORDS.filter(function (w) { return w.approved || isPreview; });
-  // 12/14 本人 OK：トップの泡は、言葉ごとのページ（page）がある言葉だけに絞る（1つも無ければ今までどおり全部）
-  var paged = shown.filter(function (w) { return w.page; });
-  if (paged.length) shown = paged;
+  // 12/14：いったん page のある8語に絞ったが、本人「泡減らしすぎ。数戻して」で全部（28語）に戻した。page のある言葉は、窓に「くわしく読む」が出る
   if (window.KODAMA_WORDS && !shown.length) {
     // 本番で確認済みの言葉が1つも無いときは、欄ごと出さない（言葉のファイルを読むトップだけで判断する。下層ページはリンクをそのまま出す）
     if (words) words.hidden = true;
