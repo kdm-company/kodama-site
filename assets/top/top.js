@@ -383,6 +383,9 @@
   var words = $('#words');
   var stopWords = function () {};
   var shown = WORDS.filter(function (w) { return w.approved || isPreview; });
+  // 12/14 本人 OK：トップの泡は、言葉ごとのページ（page）がある言葉だけに絞る（1つも無ければ今までどおり全部）
+  var paged = shown.filter(function (w) { return w.page; });
+  if (paged.length) shown = paged;
   if (window.KODAMA_WORDS && !shown.length) {
     // 本番で確認済みの言葉が1つも無いときは、欄ごと出さない（言葉のファイルを読むトップだけで判断する。下層ページはリンクをそのまま出す）
     if (words) words.hidden = true;
@@ -424,6 +427,8 @@
       var pl = w.pillar ? w.pillar.replace(/^\d\s*/, '') : '';
       $('[data-pond-pillar]', card).textContent = pl ? '3つの柱：' + pl : '';
       $('[data-pond-badge]', card).hidden = !!w.approved;
+      var more = $('[data-pond-more]', card);
+      if (more) { more.hidden = !w.page; if (w.page) $('[data-pond-link]', more).setAttribute('href', w.page); }
       card.hidden = false; veil.hidden = false;
       card.style.animation = 'none'; void card.offsetWidth; card.style.animation = '';
       pond.classList.add('is-still');
@@ -466,7 +471,7 @@
         bw: .0007 + rnd(i, 4) * .0007, bp: rnd(i, 5) * 6.28, ww: .0011 + rnd(i, 6) * .0008, wp: rnd(i, 7) * 6.28 };
     });
     // 泡の数に合わせて高さを決める（ぎゅうぎゅうにも、すかすかにもならないように）。12/07 E案：スマホは詰めて短く（.62→.74、最低 620→460、最大 1100→860）
-    H = Math.round(Math.max(pc ? 560 : 460, Math.min(pc ? 820 : 860, area / W / (pc ? .5 : .74))));
+    H = Math.round(Math.max(pc ? 440 : 380, Math.min(pc ? 820 : 860, area / W / (pc ? .5 : .74))));
     pond.style.setProperty('--ph', H + 'px');
     // 最初は全体に散らして置く
     var cols = Math.max(3, Math.round(Math.sqrt(bs.length * W / H))), rows = Math.ceil(bs.length / cols);
