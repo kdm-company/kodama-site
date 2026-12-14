@@ -267,13 +267,14 @@ html.no-glass .gnav__panel { background: #fff; }
 .letter { --bg: #fff; overflow: hidden; }
 .letter__in { text-align: center; }
 .letter__h { font-family: var(--mincho); font-weight: 700; font-size: 25px; line-height: 1.6; letter-spacing: .14em; padding-left: .14em; color: var(--navy); }
-.letter__body { margin: 30px auto 0; max-width: 34em; font-family: var(--mincho); font-weight: 500; font-size: clamp(15px, 4.15vw, 18px); line-height: 2.1; letter-spacing: .07em; color: #2A3347; font-feature-settings: "palt"; }
-.letter__body p + p { margin-top: 1.5em; }
+/* 12/14 本人：見出し「西区で暮らすあなたへ」は外す。「行間あけすぎ」→ 行間 2.1→1.8、段落の間 1.5em→.85em（PC は 2.2→1.85、1.4em→.9em） */
+.letter__body { margin: 0 auto; max-width: 34em; font-family: var(--mincho); font-weight: 500; font-size: clamp(15px, 4.15vw, 18px); line-height: 1.8; letter-spacing: .07em; color: #2A3347; font-feature-settings: "palt"; }
+.letter__body p + p { margin-top: .85em; }
 .ln { display: block; text-wrap: balance; }
 @media (min-width: 900px) {
   .letter__h { font-size: 32px; }
-  .letter__body { margin-top: 40px; font-size: 19px; line-height: 2.2; }
-  .letter__body p + p { margin-top: 1.4em; }
+  .letter__body { margin-top: 0; font-size: 19px; line-height: 1.85; }
+  .letter__body p + p { margin-top: .9em; }
 }
 
 /* 写真の流れ（取引先のロゴを流す見せ方を写真で。川に浮かぶように、流れながらゆるく上下する） */
